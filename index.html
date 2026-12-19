@@ -1779,6 +1779,16 @@ input.seek-range{height:44px!important}
         <div class="stat-col"><b id="statDoneVoices">۰</b><span>شنیده‌شده</span></div>
         <div class="stat-col"><b id="statListenTime">۰ دقیقه</b><span>زمان گوش دادن</span></div>
       </div>
+      <section class="dstreak" id="dstreakCard" aria-label="استریک روزانه">
+        <div class="dstreak-hero">
+          <div class="dstreak-flame" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44"><defs><linearGradient id="dstreakGrad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f97316"/><stop offset=".55" stop-color="#e8b949"/><stop offset="1" stop-color="#fde68a"/></linearGradient></defs><path fill="url(#dstreakGrad)" d="M12 2.2c.6 3.4-.7 5.2-2.1 7C8.6 10.9 7.4 12.5 7.4 15a4.9 4.9 0 0 0 9.8 0c0-1.7-.7-3-1.6-4.3-.3 1-.9 1.8-1.9 2.3.5-3.6-.4-7.7-1.7-10.8zM12 22a7.4 7.4 0 0 1-7.4-7.4c0-3.1 1.7-5.4 3.2-7.4C9.4 5 10.9 3 10.7.6c3.4 2.3 5.4 6 5.2 9.9.8-.6 1.4-1.5 1.8-2.6 1.7 1.9 2.7 4.2 2.7 6.7A7.4 7.4 0 0 1 12 22z" opacity=".28"/><path fill="url(#dstreakGrad)" d="M12 2.6c.4 3-.8 4.7-2 6.4C8.8 10.7 7.8 12.2 7.8 14.6a4.4 4.4 0 0 0 8.8 0c0-1.5-.6-2.7-1.4-3.9-.3.9-.8 1.6-1.7 2.1.4-3.3-.3-7-1.5-10.2z"/></svg></div>
+          <div class="dstreak-num" id="dstreakNum">۰</div>
+          <div class="dstreak-label">روز متوالی</div>
+          <p class="dstreak-msg" id="dstreakMsg">امروز ۵ دقیقه گوش بده تا شعله‌ت روشن شه.</p>
+        </div>
+        <div class="dstreak-week" id="dstreakWeek" aria-label="فعالیت این هفته"></div>
+        <div class="dstreak-best"><span>بهترین رکوردت</span><b id="dstreakBest">۰ روز</b></div>
+      </section>
       <!-- Continue Listening Card -->
       <div class="continue-card" id="continueCard" style="--resume-c:#e8b34b">
         <img class="continue-cover" id="contCover" src="covers/farsi.webp" alt="" />
@@ -2002,7 +2012,7 @@ input.seek-range{height:44px!important}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261219-centerfix-v3";
+    const APP_VERSION = "20261219-streak-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3009,6 +3019,91 @@ var tries=0;(function addHelp(){
 })();
 </script>
 <!-- dars-tour-v2 dars-centerfix-v3 -->
+<style id="dars-streak-v1">
+.dstreak{margin:0 0 12px;padding:18px 16px 14px;border-radius:20px;background:radial-gradient(320px 180px at 50% -40px,rgba(232,185,73,.16),transparent 70%),rgba(255,255,255,.04);border:1px solid rgba(232,185,73,.22);text-align:center}
+.dstreak-hero{display:flex;flex-direction:column;align-items:center;gap:2px}
+.dstreak-flame{filter:drop-shadow(0 6px 18px rgba(249,115,22,.45));animation:dstreak-flicker 2.6s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes dstreak-flicker{0%,100%{transform:scale(1)}50%{transform:scale(1.05) rotate(-1deg)}}
+.dstreak-num{font-size:52px;font-weight:900;line-height:1.05;color:#f8fafc;font-variant-numeric:tabular-nums}
+.dstreak-label{font-size:14px;font-weight:700;color:#e8b949}
+.dstreak-msg{margin:4px 0 0;font-size:13px;color:rgba(255,255,255,.68);line-height:1.8}
+.dstreak-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:16px 0 12px}
+.dstreak-day{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.5)}
+.dstreak-dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:transparent;transition:all .35s ease}
+.dstreak-day.done .dstreak-dot{background:linear-gradient(145deg,#f5c451,#e8b949);border-color:#e8b949;color:#0b0f17;box-shadow:0 4px 14px rgba(232,185,73,.4)}
+.dstreak-day.today{color:#f8fafc;font-weight:800}
+.dstreak-day.today .dstreak-dot{border:2px solid #e8b949}
+.dstreak-best{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:rgba(255,255,255,.6)}
+.dstreak-best b{color:#f8fafc}
+.dstreak.celebrate .dstreak-flame{animation:dstreak-pop .7s ease}
+.dstreak.celebrate .dstreak-num{animation:dstreak-pop .7s ease}
+@keyframes dstreak-pop{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
+.dstreak-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:1150;background:rgba(16,19,28,.95);border:1px solid rgba(232,185,73,.5);color:#f8fafc;padding:12px 18px;border-radius:16px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:all .35s ease;box-shadow:0 12px 32px rgba(0,0,0,.5);max-width:88vw;text-align:center}
+.dstreak-toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.dstreak-flame,.dstreak.celebrate .dstreak-flame,.dstreak.celebrate .dstreak-num{animation:none}.dstreak-dot,.dstreak-toast{transition:none}}
+</style><script id="dars-streak-v1-js">
+(function(){
+var KEY='dars-streak-v1',GOAL=300;
+function fa(n){return Number(n).toLocaleString('fa-IR')}
+function tehranToday(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}}
+function shift(ds,n){var p=ds.split('-').map(Number);var d=new Date(Date.UTC(p[0],p[1]-1,p[2]+n));return d.toISOString().slice(0,10)}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'{}');return{current:o.current|0,longest:o.longest|0,last:o.last||'',dates:Array.isArray(o.dates)?o.dates:[],todaySeconds:+o.todaySeconds||0,todayDate:o.todayDate||''}}catch(e){return{current:0,longest:0,last:'',dates:[],todaySeconds:0,todayDate:''}}}
+var st=load(),today=tehranToday();
+if(st.todayDate!==today){st.todayDate=today;st.todaySeconds=0}
+if(st.last&&st.last!==today&&st.last!==shift(today,-1))st.current=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var NAMES=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+function render(){
+ var num=document.getElementById('dstreakNum'),msg=document.getElementById('dstreakMsg'),week=document.getElementById('dstreakWeek'),best=document.getElementById('dstreakBest');
+ if(!num)return;
+ num.textContent=fa(st.current);
+ best.textContent=fa(st.longest)+' روز';
+ var doneToday=st.dates.indexOf(today)>=0;
+ msg.textContent=doneToday?(st.current>1?fa(st.current)+' روزه که برای پیشرفت خودت وقت می‌ذاری. ادامه بده!':'امروز هم به هدفت رسیدی! ادامه بده!'):(st.current>0?'امروز ۵ دقیقه گوش بده تا زنجیره‌ت نشکنه.':'امروز ۵ دقیقه گوش بده تا شعله‌ت روشن شه.');
+ // Persian week: Saturday start. JS UTC day of date string: Sat=6
+ var p=today.split('-').map(Number),dow=new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay();
+ var sinceSat=(dow+1)%7, sat=shift(today,-sinceSat),html='';
+ for(var i=0;i<7;i++){var ds=shift(sat,i),done=st.dates.indexOf(ds)>=0;
+  html+='<div class="dstreak-day'+(done?' done':'')+(ds===today?' today':'')+'"><span>'+NAMES[i]+'</span><span class="dstreak-dot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></div>';}
+ week.innerHTML=html;
+}
+function toast(t){var el=document.querySelector('.dstreak-toast');if(!el){el=document.createElement('div');el.className='dstreak-toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;requestAnimationFrame(function(){el.classList.add('show')});setTimeout(function(){el.classList.remove('show')},3400)}
+function qualify(){
+ today=tehranToday();
+ if(st.dates.indexOf(today)>=0)return;
+ st.current=(st.last===shift(today,-1))?st.current+1:1;
+ st.longest=Math.max(st.longest,st.current);
+ st.last=today;st.dates.push(today);save();render();
+ var card=document.getElementById('dstreakCard');if(card){card.classList.remove('celebrate');void card.offsetWidth;card.classList.add('celebrate')}
+ toast('امروز هم به هدفت رسیدی! 🔥');
+ try{window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback&&Telegram.WebApp.HapticFeedback.notificationOccurred('success')}catch(e){}
+}
+var audio=document.getElementById('globalAudio'),lastWall=0,trackListened=0,lastSrc='';
+if(audio){
+ audio.addEventListener('playing',function(){lastWall=performance.now();if(audio.currentSrc!==lastSrc){lastSrc=audio.currentSrc;trackListened=0}});
+ audio.addEventListener('pause',function(){lastWall=0;save()});
+ audio.addEventListener('timeupdate',function(){
+  if(audio.paused||audio.readyState<2){lastWall=performance.now();return}
+  var now=performance.now();if(!lastWall){lastWall=now;return}
+  var delta=Math.min(2,(now-lastWall)/1000);lastWall=now;
+  if(delta<=0)return;
+  var t=tehranToday();
+  if(t!==today){today=t;st.todayDate=t;st.todaySeconds=0;if(st.last&&st.last!==today&&st.last!==shift(today,-1))st.current=0;render()}
+  st.todaySeconds+=delta;trackListened+=delta;
+  if(st.todaySeconds>=GOAL)qualify();
+  if(!audio._streakSave||now-audio._streakSave>5000){audio._streakSave=now;save()}
+ });
+ audio.addEventListener('ended',function(){
+  var dur=audio.duration||0;
+  if(dur>0&&dur<GOAL&&trackListened>=Math.min(dur-1,dur*0.8))qualify();
+  trackListened=0;lastWall=0;save();
+ });
+}
+save();render();
+window.__darsStreak={state:function(){return JSON.parse(JSON.stringify(st))},qualify:qualify,render:render};
+})();
+</script>
+<!-- dars-streak-v1 -->
 </body>
 </html>
 
