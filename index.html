@@ -1688,7 +1688,7 @@ input.seek-range{height:44px!important}
 .lyr-controls .transport button{width:54px;height:54px}
 .lyr-controls .bottom-actions button{width:100%}
 #btnBackToLine{bottom:calc(320px + env(safe-area-inset-bottom))!important}
-</style><style id="dars-loop-r3">.track-card{--tc:#e8b949!important}.note-del{min-width:44px;min-height:44px}.stats-glass{grid-template-columns:repeat(3,minmax(0,1fr))!important}.stat-col b{font-size:15px}</style><style id="dars-loop-r4">.continue-play{background:#e8b949!important;color:#0b0f17!important}:root{--pc:#e8b949;--tint-rgb:232,185,73}.stat-col{overflow:hidden}.stat-col b{overflow:hidden;text-overflow:ellipsis}.toast{z-index:1040!important}</style></head>
+</style><style id="dars-loop-r3">.track-card{--tc:#e8b949!important}.note-del{min-width:44px;min-height:44px}.stats-glass{grid-template-columns:repeat(3,minmax(0,1fr))!important}.stat-col b{font-size:15px}</style><style id="dars-loop-r4">.continue-play{background:#e8b949!important;color:#0b0f17!important}:root{--pc:#e8b949;--tint-rgb:232,185,73}.stat-col{overflow:hidden}.stat-col b{overflow:hidden;text-overflow:ellipsis}.toast{z-index:1040!important}</style><style id="dars-loop-r5">*{--card-c:#e8b949!important;--hero-c:#e8b949!important;--resume-c:#e8b949!important}.continue-play{box-shadow:0 8px 22px rgba(232,185,73,.35)!important}.brand-kicker{color:#e8b949!important}.voice-chip{color:#e8b949!important}.lock-input:focus{border-color:#e8b949!important}#lockScreen{background:radial-gradient(560px 380px at 85% -5%,rgba(232,185,73,.22),transparent 62%),#07080d!important}.notes-modal{visibility:hidden}.notes-modal.open{visibility:visible}</style></head>
 <body>
   <!-- ============================================================
        LOCK SCREEN (PASSCODE: yosef + NEW USERNAME)
@@ -1718,7 +1718,7 @@ input.seek-range{height:44px!important}
   <!-- ============================================================
        MAIN APP SHELL
        ============================================================ -->
-  <div class="app-frame">
+  <div class="app-frame" inert>
     <!-- VIEW 1: HOME -->
     <section class="view active" id="viewHome">
       <div class="topbar-lark">
@@ -1961,7 +1961,7 @@ input.seek-range{height:44px!important}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261219-loop-r4";
+    const APP_VERSION = "20261219-loop-r5";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -1994,7 +1994,7 @@ input.seek-range{height:44px!important}
     async function loadRealData(){
       const d=await fetch('data.json?v='+APP_VERSION,{cache:'no-store'}).then(r=>r.json());
       LYRICS={};
-      window.__lyricsLoaded=false;fetch('lyrics.json?v='+APP_VERSION).then(r=>r.json()).then(l=>{window.__lyricsLoaded=true;LYRICS=l;COURSES.forEach(c=>c.chapters.forEach(ch=>ch.tracks.forEach(t=>{t.lines=LYRICS[t.file.split('/').pop()]||[]})));if(state.playingTrack){state.playingTrack.lines=LYRICS[state.playingTrack.file.split('/').pop()]||state.playingTrack.lines||[];if(lyrView.classList.contains('open'))renderLyrics();}}).catch(()=>{window.__lyricsError=true;if(lyrView.classList.contains("open"))renderLyrics();});
+      window.__lyricsLoaded=false;fetch('lyrics.json?v='+APP_VERSION).then(r=>r.json()).then(l=>{window.__lyricsLoaded=true;LYRICS=l;COURSES.forEach(c=>c.chapters.forEach(ch=>ch.tracks.forEach(t=>{t.lines=LYRICS[t.file.split('/').pop()]||[]})));if(state.playingTrack){state.playingTrack.lines=LYRICS[state.playingTrack.file.split('/').pop()]||state.playingTrack.lines||[];if(lyrView.classList.contains('open'))renderLyrics._f="";renderLyrics();}}).catch(()=>{window.__lyricsError=true;if(lyrView.classList.contains("open"))renderLyrics._f="";renderLyrics();});
       const subs=d.levels[0].grades[0].subjects;
       COURSES=subs.map(s=>{
         const chapters=s.chapters.map(ch=>{
@@ -2043,7 +2043,7 @@ input.seek-range{height:44px!important}
     const playerBar = $("player");
     function setPlayerMode(mode){state.playerMode=mode;document.documentElement.dataset.playerMode=mode;document.body.classList.toggle("modal-open",mode==="full"||mode==="lyrics");document.body.classList.toggle("has-mini-player",mode==="mini");if(typeof syncTgBack==="function")syncTgBack();}
     window.__setPlayerMode=setPlayerMode;
-    function optimisticPlay(){const reqId=++state.playRequestId;state.isBuffering=true;updatePlayerUI();const pr=audio.play();if(pr&&pr.then)pr.then(()=>{if(reqId===state.playRequestId){state.isBuffering=false;updatePlayerUI();}});if(pr&&pr.catch)pr.catch(err=>{if(reqId!==state.playRequestId||err?.name==="AbortError")return;state.isBuffering=false;updatePlayerUI();showToast("خطا در پخش صدا — دوباره تلاش کنید");});}
+    function optimisticPlay(){const reqId=++state.playRequestId;state.isBuffering=true;updatePlayerUI();const pr=audio.play();if(pr&&pr.then)pr.then(()=>{if(reqId===state.playRequestId){state.isBuffering=false;updatePlayerUI();}});if(pr&&pr.then)pr.then(()=>{if(reqId===state.playRequestId){state.isBuffering=false;updatePlayerUI();}});if(pr&&pr.catch)pr.catch(err=>{if(reqId!==state.playRequestId||err?.name==="AbortError")return;state.isBuffering=false;updatePlayerUI();showToast("خطا در پخش صدا — دوباره تلاش کنید");});}
     function togglePlay(){if(audio.paused)optimisticPlay();else{state.playRequestId++;state.isBuffering=false;audio.pause();}}
     window.__togglePlay=togglePlay;
     document.documentElement.dataset.playerMode="hidden";
@@ -2349,7 +2349,7 @@ function lightWords(el,frac,line,now){
       const _f=state.playingTrack?state.playingTrack.file:""; if(renderLyrics._f===_f && lyrLines.querySelector(".lyr-line")){updateActiveLine(true);return;} renderLyrics._f=_f;
       const lines = state.playingTrack ? state.playingTrack.lines : [];
       seenFormulas=new Set();
-      if(!lines.length){lyrLines.innerHTML='<div class="lyr-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="56" height="56" style="opacity:.35"><path d="M4 6h16M4 12h12M4 18h8"/></svg><h3>'+(window.__lyricsLoaded?"متن همگام برای این فایل موجود نیست":(window.__lyricsError?"بارگذاری متن ناموفق بود":"در حال بارگذاری متن…"))+'</h3><p>در صورت آماده شدن، به‌صورت خودکار اینجا نمایش داده می‌شود.</p><div><button class="pill-btn" onclick="closeLyricsView();goView(\'home\')">جستجوی متن</button> <button class="pill-btn" onclick="openNotesModal()">افزودن متن دستی یا گزارش</button></div></div>';return}
+      if(!lines.length){lyrLines.innerHTML='<div class="lyr-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="56" height="56" style="opacity:.35"><path d="M4 6h16M4 12h12M4 18h8"/></svg><h3>'+(window.__lyricsLoaded?"متن همگام برای این فایل موجود نیست":(window.__lyricsError?"بارگذاری متن ناموفق بود":"در حال بارگذاری متن…"))+'</h3><p>در صورت آماده شدن، به‌صورت خودکار اینجا نمایش داده می‌شود.</p><div><button class="pill-btn" onclick="closeLyricsView();goView(\'home\')">برگشت به خانه</button> <button class="pill-btn" onclick="openNotesModal()">نکات من</button></div></div>';return}
       lyrLines.innerHTML = lines.map((l, i) => {
           const marked = state.savedNotes.some((n) => n.trackId === state.playingTrack.id && n.lineIdx === i);
           const exam=/نکته|امتحان|دام|مراقب|اشتباه رایج/.test(l.text)?' exam':'';
@@ -2412,7 +2412,7 @@ function lightWords(el,frac,line,now){
     function setAppVh(){const tg=window.Telegram?.WebApp;const h=(tg&&(tg.viewportStableHeight||tg.viewportHeight))||window.innerHeight;if(h)document.documentElement.style.setProperty('--app-vh',h+'px');}
     setAppVh(); window.addEventListener('resize',setAppVh);
     window.Telegram?.WebApp?.onEvent?.('viewportChanged',setAppVh);
-    function openLyricsView() { if(state.playingTrack)renderLyrics();
+    function openLyricsView() { if(state.playingTrack)renderLyrics._f="";renderLyrics();
       if(!LYRICS_ENABLED){ showToast("🎧 متن همگام — در حال ساخت"); return; }
       setAppVh(); document.body.classList.add('lyrics-open');
       lyrView.classList.add("open"); setPlayerMode("lyrics");
@@ -2436,7 +2436,7 @@ function lightWords(el,frac,line,now){
     function fmtListen(sec){
       const fa=n=>Number(n).toLocaleString('fa-IR');
       const m=Math.floor(sec/60), hr=Math.floor(m/60), rm=m%60;
-      if(hr>0) return fa(hr)+' ساعت'+(rm?' و '+fa(rm)+' دقیقه':'');
+      if(hr>0) return fa(hr)+':'+fa(String(rm).padStart(2,'0'))+' ساعت';
       if(m>0) return fa(m)+' دقیقه';
       return fa(Math.floor(sec))+' ثانیه';
     }
@@ -2507,7 +2507,7 @@ function lightWords(el,frac,line,now){
         });
         localStorage.setItem(NOTES_KEY, JSON.stringify(state.savedNotes));
       }
-      renderLyrics();
+      renderLyrics._f="";renderLyrics();
       updatePlayerUI();
       showToast(type === "note" ? "نکته امتحانی ذخیره شد ⚡" : "جمله نشان شد ✦");
     }
@@ -2535,7 +2535,7 @@ function lightWords(el,frac,line,now){
               state.savedNotes = state.savedNotes.filter((x) => x.id !== Number(e.target.closest("[data-del]")?.dataset.del));
               localStorage.setItem(NOTES_KEY, JSON.stringify(state.savedNotes));
               openNotesModal();
-              renderLyrics();
+              renderLyrics._f="";renderLyrics();
               updatePlayerUI();
               return;
             }
