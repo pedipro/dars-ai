@@ -1718,7 +1718,7 @@ input.seek-range{height:44px!important}
 #btnBackToLine{bottom:calc(210px + env(safe-area-inset-bottom))!important}
 </style><style id="dars-lyrics-gemini-v1">
 /* Gemini exact lyrics layout; preserves dars-lyrics-low-v1 height + dars-speed2-v1 */
-#lyricsView #lyrLines{padding-top:18vh!important;padding-bottom:38vh!important;padding-inline:22px!important;scroll-padding-top:25vh!important;scroll-padding-bottom:25vh!important;display:flex!important;flex-direction:column!important;gap:20px!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 84%,transparent 100%)!important;mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 84%,transparent 100%)!important}
+#lyricsView #lyrLines{padding-top:44vh!important;padding-bottom:44vh!important;padding-inline:22px!important;scroll-padding-top:0!important;scroll-padding-bottom:0!important;display:flex!important;flex-direction:column!important;gap:20px!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 84%,transparent 100%)!important;mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 84%,transparent 100%)!important}
 #lyricsView #lyrLines.lyr-en{direction:ltr!important;text-align:left!important}
 #lyricsView #lyrLines.lyr-fa{direction:rtl!important;text-align:right!important}
 #lyricsView .lyr-line{margin:0!important;padding:0!important;opacity:.45!important;filter:none!important;transform:none!important;color:#f8fafc!important;font-size:clamp(1.15rem,4.6vw,1.5rem)!important;line-height:1.65!important;font-weight:700!important}
@@ -2002,7 +2002,7 @@ input.seek-range{height:44px!important}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261219-tour-v2";
+    const APP_VERSION = "20261219-centerfix-v3";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -2430,7 +2430,7 @@ function lightWords(el,frac,line,now){
 
       if ((changed || forceScroll) && !state.userScrolling && nodes[idx]) {
         state.autoScrolling = true;
-        nodes[idx].scrollIntoView({ behavior: "smooth", block: "center" });
+        lyrLines.scrollTo({top:Math.max(0,nodes[idx].offsetTop-lyrLines.clientHeight/2+nodes[idx].offsetHeight/2),behavior:"smooth"});
         clearTimeout(state.autoScrollTimer);
         state.autoScrollTimer = setTimeout(() => { state.autoScrolling = false; }, 650);
       }
@@ -2677,7 +2677,7 @@ function lightWords(el,frac,line,now){
       const commit=()=>{state.scrubbing=false;const dur=audio.duration||state.playingTrack?.duration||0;
         if(dur){audio.currentTime=Math.max(0,Math.min(Math.max(0,dur-0.1),dur*r.value/100));state.currentTime=audio.currentTime;}updateActiveLine(true);updatePlayerUI();};
       r.addEventListener("change",commit);r.addEventListener("pointerup",commit);r.addEventListener("pointercancel",commit);});
-    async function forceReloadApp(){try{if("caches" in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}}catch(e){}
+    async function forceReloadApp(){try{if("serviceWorker" in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}}catch(e){} try{if("caches" in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}}catch(e){}
       const u=new URL(location.href);u.searchParams.set("reload",String(Date.now()));location.replace(u.toString());}
     $("btnForceReload").addEventListener("click",forceReloadApp);
     try{const tg=window.Telegram?.WebApp;tg?.disableVerticalSwipes?.();tg?.setHeaderColor?.("#06070c");tg?.setBackgroundColor?.("#06070c");}catch(e){}
@@ -3008,7 +3008,7 @@ var tries=0;(function addHelp(){
 })();
 })();
 </script>
-<!-- dars-tour-v2 -->
+<!-- dars-tour-v2 dars-centerfix-v3 -->
 </body>
 </html>
 
