@@ -1706,7 +1706,7 @@ input.seek-range{height:44px!important}
 #lyricsView .bottom-actions{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:2px!important}
 #lyricsView .act-btn{font-size:9px!important;padding:4px 0!important;min-height:44px!important}
 @media(max-width:380px){#lyricsView .lyr-line{font-size:21px!important}#lyricsView .lyr-line[data-dist="0"],#lyricsView .lyr-line.active{font-size:24px!important}#lyricsView #lyrLines{padding-inline:18px!important}}
-</style><style id="dars-subject-colors-v1">.track-card.type-prereq{--tc:#ffcf3f}.track-card.type-summary{--tc:#00c2a8}.track-card.type-comp{--tc:#7c5cff}</style></head>
+</style><style id="dars-lyrics-center-v1">#lyricsView #lyrLines{padding-top:40vh!important;padding-bottom:40vh!important;scroll-padding-top:40vh!important}</style><style id="dars-subject-colors-v1">.track-card.type-prereq{--tc:#ffcf3f}.track-card.type-summary{--tc:#00c2a8}.track-card.type-comp{--tc:#7c5cff}</style></head>
 <body>
   <!-- ============================================================
        LOCK SCREEN (PASSCODE: yosef + NEW USERNAME)
@@ -2400,7 +2400,7 @@ function lightWords(el,frac,line,now){
       nodes.forEach((n, i) => { n.dataset.dist = String(Math.min(3, Math.abs(i - idx))); n.classList.toggle("active", i === idx); });
 
       if ((changed || forceScroll) && !state.userScrolling && nodes[idx]) {
-        const top = (nodes[idx].offsetTop - lyrLines.offsetTop) - lyrLines.clientHeight * 0.38;
+        const top = (nodes[idx].offsetTop - lyrLines.offsetTop) - lyrLines.clientHeight * 0.5 + nodes[idx].offsetHeight / 2;
         state.autoScrolling = true;
         lyrLines.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
         clearTimeout(state.autoScrollTimer);
