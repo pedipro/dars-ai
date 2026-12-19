@@ -2002,7 +2002,7 @@ input.seek-range{height:44px!important}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261219-lyricsfix2-colors";
+    const APP_VERSION = "20261219-tour-v2";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -2784,6 +2784,7 @@ function lightWords(el,frac,line,now){
     if (window.Telegram?.WebApp) {
       window.Telegram.WebApp.expand();
       window.Telegram.WebApp.BackButton.onClick(() => {
+        if(window.__darsTourOpen&&window.__darsTourOpen()){window.__darsTourFinish(false);return;}
         if (notesModal.classList.contains("open")) {notesModal.classList.remove("open");document.body.classList.remove("notes-open");if(typeof syncTgBack==="function")syncTgBack();}
         else if (lyrView.classList.contains("open")) closeLyricsView();
         else if (window.__nowOpen&&window.__nowOpen()) window.__closeNow();
@@ -2869,7 +2870,146 @@ function lightWords(el,frac,line,now){
 <script id="dars-fastplay-v1">/* preload next track metadata so next voice opens instantly */
 (function(){var a=document.getElementById('globalAudio');if(!a)return;var pre=new Audio();pre.preload='auto';
 a.addEventListener('playing',function(){try{var q=window.__queue||[];var i=window.__qIndex;if(q[i+1]&&q[i+1].file){pre.src=q[i+1].file;try{fetch(q[i+1].file,{headers:{Range:'bytes=0-262143'},priority:'low'}).catch(function(){});}catch(e){}}}catch(e){}});})();
-</script><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script><!-- dars-speed2-v1 --></body>
+</script><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script><!-- dars-speed2-v1 --><style id="dars-tour-v2">
+body.dtour-open{overflow:hidden!important}
+.dtour-help{width:40px;height:40px;min-width:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#e8b949;display:grid;place-items:center;cursor:pointer;padding:0}
+.dtour-root{position:fixed;inset:0;z-index:1200;direction:rtl;font-family:inherit}
+.dtour-root[hidden]{display:none!important}
+.dtour-blocker{position:absolute;inset:0}
+.dtour-spotlight{position:fixed;border:2px solid #e8b949;border-radius:18px;box-shadow:0 0 0 9999px rgba(5,7,12,.82),0 0 28px rgba(232,185,73,.45);pointer-events:none;transition:all 360ms cubic-bezier(.22,1,.36,1);z-index:1201}
+.dtour-spotlight::after{content:"";position:absolute;inset:-8px;border-radius:24px;border:2px solid rgba(232,185,73,.55);animation:dtour-pulse 1.6s ease-out infinite}
+@keyframes dtour-pulse{0%{opacity:.9;transform:scale(.98)}100%{opacity:0;transform:scale(1.06)}}
+.dtour-ripple{position:absolute;width:18px;height:18px;border-radius:50%;background:#e8b949;inset-inline-end:-7px;top:-7px;box-shadow:0 0 0 0 rgba(232,185,73,.6);animation:dtour-ripple 1.4s infinite}
+@keyframes dtour-ripple{70%{box-shadow:0 0 0 14px rgba(232,185,73,0)}100%{box-shadow:0 0 0 0 rgba(232,185,73,0)}}
+.dtour-tip{position:fixed;z-index:1202;width:min(340px,calc(100vw - 32px));background:rgba(16,19,28,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.55);padding:16px;color:#f8fafc;transition:top 360ms cubic-bezier(.22,1,.36,1),left 360ms cubic-bezier(.22,1,.36,1)}
+.dtour-caret{position:absolute;width:14px;height:14px;background:inherit;border-left:1px solid rgba(255,255,255,.12);border-top:1px solid rgba(255,255,255,.12);transform:translateX(-50%) rotate(45deg)}
+.dtour-tip.below .dtour-caret{top:-8px}.dtour-tip.above .dtour-caret{bottom:-8px;transform:translateX(-50%) rotate(225deg)}
+.dtour-segs{display:flex;gap:5px;margin-bottom:10px}.dtour-segs i{height:4px;flex:1;border-radius:99px;background:rgba(255,255,255,.16)}.dtour-segs i.on{background:#e8b949}
+.dtour-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.dtour-count{font-size:12px;color:#cbd5e1}
+.dtour-close{width:44px;height:44px;border:0;background:transparent;color:#e2e8f0;font-size:22px;cursor:pointer;margin:-10px -12px -10px 0}
+.dtour-tip h3{margin:4px 0 6px;font-size:19px}.dtour-tip p{margin:0;color:#dbe4f0;line-height:1.9;font-size:14.5px}
+.dtour-actions{display:flex;gap:8px;margin-top:14px;align-items:center}
+.dtour-btn{min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}
+.dtour-btn.primary{background:#e8b949;color:#111827;border-color:#e8b949;flex:1}
+.dtour-btn:disabled{opacity:.35}.dtour-skip{margin-inline-start:auto;background:none;border:0;color:#cbd5e1;min-height:48px;font:inherit;cursor:pointer;padding:0 6px}
+.dtour-welcome{position:fixed;inset:0;z-index:1203;display:grid;place-items:center;padding:20px;background:rgba(5,7,12,.72);backdrop-filter:blur(10px)}
+.dtour-welcome[hidden]{display:none!important}
+.dtour-card{width:min(360px,100%);text-align:center;background:rgba(16,19,28,.94);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:26px 22px;color:#f8fafc;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.dtour-card img{width:86px;height:86px;border-radius:22px;object-fit:cover;box-shadow:0 0 44px rgba(232,185,73,.5)}
+.dtour-card h2{font-size:22px;margin:16px 0 8px}.dtour-card p{color:#dbe4f0;line-height:1.9;margin:0 0 20px}
+.dtour-card .dtour-btn{width:100%}.dtour-card .dtour-skip{width:100%}
+.dtour-spark{position:fixed;z-index:1204;width:7px;height:7px;border-radius:50%;background:#e8b949;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.dtour-spotlight,.dtour-tip{transition:none}.dtour-spotlight::after,.dtour-ripple{animation:none}}
+</style>
+<script id="dars-tour-v2-js">
+(function(){
+"use strict";
+var KEY='dars_tour_v2_done',fa=function(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})};
+var tg=function(){return window.Telegram&&window.Telegram.WebApp};
+var haptic=function(){try{tg().HapticFeedback.impactOccurred('light')}catch(e){}};
+var steps=[
+ {sel:'#featuredTerm1',t:'ترم اول، آماده امتحان',p:'خلاصه‌ها و درس‌های جامع محدوده امتحان دی‌ماه اینجا جمع شدن؛ از همین‌جا سریع شروع کن.'},
+ {sel:'#filterTabs',t:'فیلتر درس‌ها',p:'با این دکمه‌ها سریع بین درس‌های تخصصی، عمومی و زبان جابه‌جا شو.'},
+ {sel:'#courseGrid .course-card',t:'درس‌ها و فصل‌ها',p:'هر درس رو بزنی فصل‌ها و ویس‌های پیش‌نیاز، خلاصه و جامع باز می‌شن.'},
+ {sel:'#btnHomeNotes',t:'نکات من',p:'نکته‌ها و جمله‌های مهم امتحانی که نشان‌دار می‌کنی همیشه اینجا دم دستتن.'},
+ {sel:'#continueCard',fb:'#featuredTerm1',t:'پخش و متن همگام',p:'روی نوار پخش بزنی پلیر تمام‌صفحه با متن همگام با صدا، تنظیم سرعت و پرش سریع باز می‌شه.'}
+];
+var root,spot,tip,welcome,idx=-1,open=false;
+function el(html){var d=document.createElement('div');d.innerHTML=html;return d.firstElementChild}
+function build(){
+ if(root)return;
+ root=el('<div class="dtour-root" hidden role="dialog" aria-modal="true" aria-label="راهنمای اپ"><div class="dtour-blocker"></div><div class="dtour-spotlight"><span class="dtour-ripple"></span></div>'+
+ '<div class="dtour-tip"><span class="dtour-caret"></span><div class="dtour-segs">'+steps.map(function(){return '<i></i>'}).join('')+'</div>'+
+ '<div class="dtour-head"><span class="dtour-count"></span><button class="dtour-close" aria-label="بستن تور">×</button></div><h3></h3><p></p>'+
+ '<div class="dtour-actions"><button class="dtour-btn dtour-prev">قبلی</button><button class="dtour-btn primary dtour-next">بعدی</button><button class="dtour-skip">رد کردن</button></div></div></div>');
+ welcome=el('<div class="dtour-welcome" hidden role="dialog" aria-modal="true" aria-label="خوش‌آمدگویی"><div class="dtour-card"><img src="covers/header.webp" alt="12 Ai"><h2>به کتابخانه صوتی 12 Ai خوش اومدی</h2><p>درس‌های دوازدهم رو با ویس، متن همگام و نکات امتحانی توی ۳۰ ثانیه یاد بگیر چطور سریع‌تر بخونی.</p><button class="dtour-btn primary dtour-start">شروع تور (۴۰ ثانیه)</button><button class="dtour-skip dtour-wskip">رد کردن</button></div></div>');
+ document.body.appendChild(root);document.body.appendChild(welcome);
+ spot=root.querySelector('.dtour-spotlight');tip=root.querySelector('.dtour-tip');
+ root.querySelector('.dtour-next').onclick=function(){haptic();idx>=steps.length-1?finish(true):show(idx+1)};
+ root.querySelector('.dtour-prev').onclick=function(){haptic();show(idx-1)};
+ root.querySelector('.dtour-close').onclick=function(){finish(false)};
+ root.querySelector('.dtour-skip').onclick=function(){finish(false)};
+ welcome.querySelector('.dtour-start').onclick=function(){haptic();welcome.hidden=true;root.hidden=false;show(0)};
+ welcome.querySelector('.dtour-wskip').onclick=function(){finish(false)};
+}
+function target(s){var e=document.querySelector(s.sel);if(!e||!e.getBoundingClientRect().width)e=s.fb?document.querySelector(s.fb):null;return e&&e.getBoundingClientRect().width?e:null}
+function place(e){
+ var r=e.getBoundingClientRect(),pad=6;
+ spot.style.left=(r.left-pad)+'px';spot.style.top=(r.top-pad)+'px';spot.style.width=(r.width+pad*2)+'px';spot.style.height=(r.height+pad*2)+'px';
+ var below=r.top<innerHeight/2,tw=tip.offsetWidth,th=tip.offsetHeight;
+ var left=Math.max(16,Math.min(r.left+r.width/2-tw/2,innerWidth-tw-16));
+ var top=below?r.bottom+16:r.top-th-16;
+ top=Math.max(12,Math.min(top,innerHeight-th-12));
+ tip.className='dtour-tip '+(below?'below':'above');tip.style.left=left+'px';tip.style.top=top+'px';
+ tip.querySelector('.dtour-caret').style.left=Math.max(24,Math.min(r.left+r.width/2-left,tw-24))+'px';
+}
+function show(i){
+ while(i>=0&&i<steps.length&&!target(steps[i]))i+=(i>idx?1:-1);
+ if(i<0||i>=steps.length){finish(true);return}
+ idx=i;var s=steps[i],e=target(s);
+ tip.querySelector('h3').textContent=s.t;tip.querySelector('p').textContent=s.p;
+ tip.querySelector('.dtour-count').textContent=fa(i+1)+' از '+fa(steps.length);
+ tip.querySelectorAll('.dtour-segs i').forEach(function(x,j){x.className=j<=i?'on':''});
+ tip.querySelector('.dtour-prev').disabled=i===0;
+ tip.querySelector('.dtour-next').textContent=i===steps.length-1?'بریم شروع کنیم!':'بعدی';
+ e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+ setTimeout(function(){if(open)place(e)},380);requestAnimationFrame(function(){place(e)});
+ tip.querySelector('.dtour-next').focus({preventScroll:true});
+}
+function sparkle(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(var i=0;i<30;i++){var s=document.createElement('span');s.className='dtour-spark';s.style.left='50%';s.style.top='55%';document.body.appendChild(s);
+  var a=Math.random()*6.28,d=70+Math.random()*150;
+  s.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d-60)+'px)',opacity:0}],{duration:1100,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=(function(x){return function(){x.remove()}})(s);}
+}
+function finish(done){
+ try{localStorage.setItem(KEY,'1')}catch(e){}
+ open=false;if(root)root.hidden=true;if(welcome)welcome.hidden=true;document.body.classList.remove('dtour-open');
+ try{tg().BackButton.hide()}catch(e){}
+ if(done){sparkle();try{tg().HapticFeedback.notificationOccurred('success')}catch(e){}
+  if(window.showToast)showToast('همه‌چیز آماده‌ست، موفق باشی!');}
+}
+function start(){
+ build();open=true;document.body.classList.add('dtour-open');welcome.hidden=false;root.hidden=true;
+ try{tg().BackButton.show()}catch(e){}
+ welcome.querySelector('.dtour-start').focus({preventScroll:true});
+}
+window.__darsTourStart=start;window.__darsTourFinish=finish;window.__darsTourOpen=function(){return open};
+document.addEventListener('keydown',function(e){
+ if(!open)return;
+ if(e.key==='Escape')finish(false);
+ else if(e.key==='ArrowLeft'&&idx>=0)show(idx+1);
+ else if(e.key==='ArrowRight'&&idx>0)show(idx-1);
+});
+addEventListener('resize',function(){if(open&&idx>=0&&target(steps[idx]))place(target(steps[idx]))});
+addEventListener('orientationchange',function(){setTimeout(function(){if(open&&idx>=0&&target(steps[idx]))place(target(steps[idx]))},250)});
+// help button in topbar
+var tries=0;(function addHelp(){
+ var bar=document.querySelector('.top-actions');
+ if(bar&&!document.getElementById('dtourHelp')){
+  var b=document.createElement('button');b.id='dtourHelp';b.className='dtour-help';b.setAttribute('aria-label','راهنمای اپ');
+  b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/></svg>';
+  b.onclick=start;bar.insertBefore(b,bar.firstChild);
+ }else if(!bar&&tries++<40)setTimeout(addHelp,250);
+})();
+// first time: only after unlock + home rendered
+(function auto(){
+ var done=false;try{done=!!localStorage.getItem(KEY)}catch(e){}
+ if(done)return;
+ var check=function(){
+  var lock=document.getElementById('lockScreen');
+  var unlocked=!lock||lock.hidden||lock.classList.contains('unlocked');
+  var home=document.getElementById('viewHome');
+  if(unlocked&&home&&home.classList.contains('active')&&document.querySelector('#courseGrid .course-card')){
+   (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){requestAnimationFrame(function(){if(!localStorage.getItem(KEY))start()})});
+  }else setTimeout(check,600);
+ };
+ setTimeout(check,900);
+})();
+})();
+</script>
+<!-- dars-tour-v2 -->
+</body>
 </html>
 
 <!-- dars-free-access-v1 password entry; aef+download free for everyone -->
