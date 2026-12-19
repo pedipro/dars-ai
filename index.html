@@ -1688,7 +1688,7 @@ input.seek-range{height:44px!important}
 .lyr-controls .transport button{width:54px;height:54px}
 .lyr-controls .bottom-actions button{width:100%}
 #btnBackToLine{bottom:calc(320px + env(safe-area-inset-bottom))!important}
-</style><style id="dars-loop-r3">.track-card{--tc:#e8b949!important}.note-del{min-width:44px;min-height:44px}.stats-glass{grid-template-columns:repeat(3,minmax(0,1fr))!important}.stat-col b{font-size:15px}</style></head>
+</style><style id="dars-loop-r3">.track-card{--tc:#e8b949!important}.note-del{min-width:44px;min-height:44px}.stats-glass{grid-template-columns:repeat(3,minmax(0,1fr))!important}.stat-col b{font-size:15px}</style><style id="dars-loop-r4">.continue-play{background:#e8b949!important;color:#0b0f17!important}:root{--pc:#e8b949;--tint-rgb:232,185,73}.stat-col{overflow:hidden}.stat-col b{overflow:hidden;text-overflow:ellipsis}.toast{z-index:1040!important}</style></head>
 <body>
   <!-- ============================================================
        LOCK SCREEN (PASSCODE: yosef + NEW USERNAME)
@@ -1961,7 +1961,7 @@ input.seek-range{height:44px!important}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261219-loop-r3";
+    const APP_VERSION = "20261219-loop-r4";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -1994,7 +1994,7 @@ input.seek-range{height:44px!important}
     async function loadRealData(){
       const d=await fetch('data.json?v='+APP_VERSION,{cache:'no-store'}).then(r=>r.json());
       LYRICS={};
-      window.__lyricsLoaded=false;fetch('lyrics.json?v='+APP_VERSION).then(r=>r.json()).then(l=>{window.__lyricsLoaded=true;LYRICS=l;COURSES.forEach(c=>c.chapters.forEach(ch=>ch.tracks.forEach(t=>{t.lines=LYRICS[t.file.split('/').pop()]||[]})));if(state.playingTrack){state.playingTrack.lines=LYRICS[state.playingTrack.file.split('/').pop()]||state.playingTrack.lines||[];if(lyrView.classList.contains('open'))renderLyrics();}}).catch(()=>{});
+      window.__lyricsLoaded=false;fetch('lyrics.json?v='+APP_VERSION).then(r=>r.json()).then(l=>{window.__lyricsLoaded=true;LYRICS=l;COURSES.forEach(c=>c.chapters.forEach(ch=>ch.tracks.forEach(t=>{t.lines=LYRICS[t.file.split('/').pop()]||[]})));if(state.playingTrack){state.playingTrack.lines=LYRICS[state.playingTrack.file.split('/').pop()]||state.playingTrack.lines||[];if(lyrView.classList.contains('open'))renderLyrics();}}).catch(()=>{window.__lyricsError=true;if(lyrView.classList.contains("open"))renderLyrics();});
       const subs=d.levels[0].grades[0].subjects;
       COURSES=subs.map(s=>{
         const chapters=s.chapters.map(ch=>{
@@ -2055,7 +2055,7 @@ input.seek-range{height:44px!important}
     }
     function setSpeed(idx){state.speedIdx=(idx+SPEEDS.length)%SPEEDS.length;audio.playbackRate=SPEEDS[state.speedIdx];try{localStorage.setItem("dars_ai_playback_rate_v1",String(SPEEDS[state.speedIdx]))}catch(e){}
       $("miniSpeedBtn").textContent=fmtSpeed(SPEEDS[state.speedIdx]);
-      if(state.playingTrack)$("btnSpeed").textContent=`${state.playingTrack.badge.replace(/^[^\s]+\s/,"")} · ${fmtSpeed(SPEEDS[state.speedIdx])}`;}
+      if(state.playingTrack)$("btnSpeed").textContent=`${state.playingTrack.badge} · ${fmtSpeed(SPEEDS[state.speedIdx])}`;}
     function syncMediaSession(){try{if(!("mediaSession" in navigator))return;const t=state.playingTrack;
       navigator.mediaSession.metadata=t?new MediaMetadata({title:t.title,artist:state.playingCourse?.title||"12 Ai",album:"پایه دوازدهم",artwork:state.playingCourse?[{src:new URL(state.playingCourse.cover,location.href).href,sizes:"512x512",type:"image/webp"}]:[]}):null;
       navigator.mediaSession.playbackState=t?(audio.paused?"paused":"playing"):"none";}catch(e){}}
@@ -2121,7 +2121,7 @@ input.seek-range{height:44px!important}
       $("courseHero").innerHTML = `
         <img src="${c.cover}" alt="${c.title}" />
         <div>
-          <h2>${c.title}</h2>
+          <h2 dir="auto">${toFa(c.title)}</h2>
           <p>${toFa(c.desc)}</p>
           <div class="hero-badges">
             <span class="hero-badge">${toFa(c.chaptersCount)} ${c.id.startsWith("american")?"یونیت":"فصل"}</span>
@@ -2346,13 +2346,14 @@ function lightWords(el,frac,line,now){
 }
 
     function renderLyrics() {
+      const _f=state.playingTrack?state.playingTrack.file:""; if(renderLyrics._f===_f && lyrLines.querySelector(".lyr-line")){updateActiveLine(true);return;} renderLyrics._f=_f;
       const lines = state.playingTrack ? state.playingTrack.lines : [];
       seenFormulas=new Set();
-      if(!lines.length){lyrLines.innerHTML='<div class="lyr-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="56" height="56" style="opacity:.35"><path d="M4 6h16M4 12h12M4 18h8"/></svg><h3>${window.__lyricsLoaded?"متن همگام برای این فایل موجود نیست":"در حال بارگذاری متن…"}</h3><p>در صورت آماده شدن، به‌صورت خودکار اینجا نمایش داده می‌شود.</p><div><button class="pill-btn" onclick="closeLyricsView();goView(\'home\')">جستجوی متن</button> <button class="pill-btn" onclick="openNotesModal()">افزودن متن دستی یا گزارش</button></div></div>';return}
+      if(!lines.length){lyrLines.innerHTML='<div class="lyr-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="56" height="56" style="opacity:.35"><path d="M4 6h16M4 12h12M4 18h8"/></svg><h3>'+(window.__lyricsLoaded?"متن همگام برای این فایل موجود نیست":(window.__lyricsError?"بارگذاری متن ناموفق بود":"در حال بارگذاری متن…"))+'</h3><p>در صورت آماده شدن، به‌صورت خودکار اینجا نمایش داده می‌شود.</p><div><button class="pill-btn" onclick="closeLyricsView();goView(\'home\')">جستجوی متن</button> <button class="pill-btn" onclick="openNotesModal()">افزودن متن دستی یا گزارش</button></div></div>';return}
       lyrLines.innerHTML = lines.map((l, i) => {
           const marked = state.savedNotes.some((n) => n.trackId === state.playingTrack.id && n.lineIdx === i);
           const exam=/نکته|امتحان|دام|مراقب|اشتباه رایج/.test(l.text)?' exam':'';
-          return `<div class="lyr-line${exam} ${marked ? "has-bookmark" : ""}" data-idx="${i}" data-dist="3">${renderLineHtml(l.text)}</div>`;
+          return `<div dir="auto" class="lyr-line${exam} ${marked ? "has-bookmark" : ""}" data-idx="${i}" data-dist="3">${renderLineHtml(l.text)}</div>`;
         }).join("");
       lyrLines.querySelectorAll(".lyr-line").forEach((el) => {
         el.addEventListener("click", () => {
@@ -2375,6 +2376,7 @@ function lightWords(el,frac,line,now){
       const changed = idx !== state.activeIdx;
       state.activeIdx = idx;
 
+      if(!changed && !forceScroll) return;
       const nodes = lyrLines.querySelectorAll(".lyr-line");
       nodes.forEach((n, i) => { n.dataset.dist = String(Math.min(3, Math.abs(i - idx))); n.classList.toggle("active", i === idx); });
 
@@ -2529,8 +2531,8 @@ function lightWords(el,frac,line,now){
           .join("");
         list.querySelectorAll(".note-item").forEach((el) => {
           el.addEventListener("click", (e) => {
-            if (e.target.dataset.del) {
-              state.savedNotes = state.savedNotes.filter((x) => x.id !== Number(e.target.dataset.del));
+            if (e.target.closest("[data-del]")?.dataset.del) {
+              state.savedNotes = state.savedNotes.filter((x) => x.id !== Number(e.target.closest("[data-del]")?.dataset.del));
               localStorage.setItem(NOTES_KEY, JSON.stringify(state.savedNotes));
               openNotesModal();
               renderLyrics();
@@ -2750,7 +2752,7 @@ function lightWords(el,frac,line,now){
       lockScreen.classList.add("unlocked"); window.__lockHideT=setTimeout(()=>{lockScreen.hidden=true;lockScreen.inert=true;document.querySelector(".app-frame").inert=false;},450);
       applyUser(autoId || savedAuth.username || "مهمان");
     } else {
-      lockScreen.classList.remove("unlocked");
+      lockScreen.classList.remove("unlocked"); document.querySelector(".app-frame").inert=true;
       applyUser(autoId || "مهمان".replace("@",""));
       setTimeout(()=>inpPasscode.focus(), 350);
     }
@@ -2767,17 +2769,17 @@ function lightWords(el,frac,line,now){
       function closeNow(){nowView.hidden=true;nowView.style.transform="";nowView.style.opacity="";setPlayerMode(state.playingTrack?"mini":"hidden");}
       window.__closeNow=closeNow; window.__nowOpen=()=>!nowView.hidden;
       function syncNow(){const t=state.playingTrack,c=state.playingCourse;if(!t||!c)return;
-        $("nowCover").src=c.cover;$("nowTitle").textContent=toFa(t.title);$("nowSubtitle").textContent=c.title+" · "+t.badge.replace(/^[^\s]+\s/,"");
+        $("nowCover").src=c.cover;$("nowTitle").textContent=toFa(t.title);$("nowSubtitle").textContent=c.title+" · "+t.badge;
         $("nowCourseLabel").textContent=c.title;
         const dur=audio.duration||t.duration||1,pct=Math.min(100,Math.max(0,audio.currentTime/dur*100));
         const r=$("nowSeekRange");if(!window.__nowScrubbing){r.value=pct;r.style.setProperty("--progress",pct+"%");}
-        $("nowElapsed").textContent=fmtTime(audio.currentTime);$("nowDuration").textContent=fmtTime(dur);
+        if(!window.__nowScrubbing)$("nowElapsed").textContent=fmtTime(audio.currentTime);$("nowDuration").textContent=fmtTime(dur);
         const _ni=state.isBuffering?ICON_SPIN:(audio.paused?ICON_PLAY_LG:ICON_PAUSE_LG);if($("nowPlayBtn")._ic!==_ni){$("nowPlayBtn")._ic=_ni;$("nowPlayBtn").innerHTML=_ni;}
         $("nowSpeedBtn").innerHTML='<span dir="ltr">'+fmtSpeed(SPEEDS[state.speedIdx])+"</span>";
         const all=c.chapters.flatMap(ch=>ch.tracks),i=all.findIndex(x=>x.id===t.id);
         $("nowPrevBtn").disabled=i<=0;$("nowNextBtn").disabled=i<0||i>=all.length-1;
         $("nowRepeatBtn").classList.toggle("active",state.loopTrack);
-        if(syncNow._cover!==c.cover){syncNow._cover=c.cover;tintFromCover(c.cover);}
+        if(syncNow._cover!==c.cover){syncNow._cover=c.cover;/* gold tint pinned */}
       }
       setInterval(()=>{if(!nowView.hidden)syncNow();},300);
       audio.addEventListener("play",syncNow);audio.addEventListener("pause",syncNow);
@@ -2795,7 +2797,7 @@ function lightWords(el,frac,line,now){
       $("nowMoreBtn").addEventListener("click",()=>{downloadTrack(state.playingTrack);});
       const nr=$("nowSeekRange");
       nr.addEventListener("input",()=>{nr.style.setProperty("--progress",nr.value+"%");const dur=audio.duration||state.playingTrack?.duration||0;$("nowElapsed").textContent=fmtTime(dur*nr.value/100);});
-      nr.addEventListener("pointerdown",()=>window.__nowScrubbing=true);nr.addEventListener("pointerup",()=>window.__nowScrubbing=false);nr.addEventListener("pointercancel",()=>window.__nowScrubbing=false);nr.addEventListener("change",()=>window.__nowScrubbing=false);nr.addEventListener("change",()=>{const dur=audio.duration||state.playingTrack?.duration||0;if(dur)audio.currentTime=Math.max(0,Math.min(dur,dur*nr.value/100));updateActiveLine(true);});
+      nr.addEventListener("pointerdown",()=>window.__nowScrubbing=true);nr.addEventListener("lostpointercapture",()=>window.__nowScrubbing=false);nr.addEventListener("pointercancel",()=>window.__nowScrubbing=false);nr.addEventListener("change",()=>window.__nowScrubbing=false);nr.addEventListener("change",()=>{const dur=audio.duration||state.playingTrack?.duration||0;if(dur)audio.currentTime=Math.max(0,Math.min(dur,dur*nr.value/100));updateActiveLine(true);});
       // lyrics close -> back to now playing (State3 -> State2)
       $("btnLyrClose").addEventListener("click",e=>{if(window.__nowOpen()){e.stopImmediatePropagation();closeLyricsView();}},true);
       // swipe down now playing
