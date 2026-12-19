@@ -2012,7 +2012,7 @@ input.seek-range{height:44px!important}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261219-streak-v1";
+    const APP_VERSION = "20261219-tour-v3-streak";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -2880,7 +2880,7 @@ function lightWords(el,frac,line,now){
 <script id="dars-fastplay-v1">/* preload next track metadata so next voice opens instantly */
 (function(){var a=document.getElementById('globalAudio');if(!a)return;var pre=new Audio();pre.preload='auto';
 a.addEventListener('playing',function(){try{var q=window.__queue||[];var i=window.__qIndex;if(q[i+1]&&q[i+1].file){pre.src=q[i+1].file;try{fetch(q[i+1].file,{headers:{Range:'bytes=0-262143'},priority:'low'}).catch(function(){});}catch(e){}}}catch(e){}});})();
-</script><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script><!-- dars-speed2-v1 --><style id="dars-tour-v2">
+</script><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script><!-- dars-speed2-v1 --><style id="dars-tour-v3">
 body.dtour-open{overflow:hidden!important}
 .dtour-help{width:40px;height:40px;min-width:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#e8b949;display:grid;place-items:center;cursor:pointer;padding:0}
 .dtour-root{position:fixed;inset:0;z-index:1200;direction:rtl;font-family:inherit}
@@ -2911,10 +2911,10 @@ body.dtour-open{overflow:hidden!important}
 .dtour-spark{position:fixed;z-index:1204;width:7px;height:7px;border-radius:50%;background:#e8b949;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.dtour-spotlight,.dtour-tip{transition:none}.dtour-spotlight::after,.dtour-ripple{animation:none}}
 </style>
-<script id="dars-tour-v2-js">
+<script id="dars-tour-v3-js">
 (function(){
 "use strict";
-var KEY='dars_tour_v2_done',fa=function(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})};
+var KEY='dars_tour_v3_done',fa=function(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})};
 var tg=function(){return window.Telegram&&window.Telegram.WebApp};
 var haptic=function(){try{tg().HapticFeedback.impactOccurred('light')}catch(e){}};
 var steps=[
@@ -2922,7 +2922,8 @@ var steps=[
  {sel:'#filterTabs',t:'فیلتر درس‌ها',p:'با این دکمه‌ها سریع بین درس‌های تخصصی، عمومی و زبان جابه‌جا شو.'},
  {sel:'#courseGrid .course-card',t:'درس‌ها و فصل‌ها',p:'هر درس رو بزنی فصل‌ها و ویس‌های پیش‌نیاز، خلاصه و جامع باز می‌شن.'},
  {sel:'#btnHomeNotes',t:'نکات من',p:'نکته‌ها و جمله‌های مهم امتحانی که نشان‌دار می‌کنی همیشه اینجا دم دستتن.'},
- {sel:'#continueCard',fb:'#featuredTerm1',t:'پخش و متن همگام',p:'روی نوار پخش بزنی پلیر تمام‌صفحه با متن همگام با صدا، تنظیم سرعت و پرش سریع باز می‌شه.'}
+ {sel:'#continueCard',fb:'#featuredTerm1',t:'پخش و متن همگام',p:'روی نوار پخش بزنی پلیر تمام‌صفحه با متن همگام با صدا، تنظیم سرعت و پرش سریع باز می‌شه.'},
+ {sel:'#dstreakCard',fb:'#featuredTerm1',t:'استریک روزانه 🔥',p:'هر روز فقط ۵ دقیقه گوش بده تا شعله‌ت روشن بمونه و زنجیره‌ت بزرگ‌تر شه؛ یه روز جا بندازی از اول شروع می‌شه!'}
 ];
 var root,spot,tip,welcome,idx=-1,open=false;
 function el(html){var d=document.createElement('div');d.innerHTML=html;return d.firstElementChild}
@@ -3018,7 +3019,7 @@ var tries=0;(function addHelp(){
 })();
 })();
 </script>
-<!-- dars-tour-v2 dars-centerfix-v3 -->
+<!-- dars-tour-v3 dars-centerfix-v3 -->
 <style id="dars-streak-v1">
 .dstreak{margin:0 0 12px;padding:18px 16px 14px;border-radius:20px;background:radial-gradient(320px 180px at 50% -40px,rgba(232,185,73,.16),transparent 70%),rgba(255,255,255,.04);border:1px solid rgba(232,185,73,.22);text-align:center}
 .dstreak-hero{display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -3103,7 +3104,7 @@ save();render();
 window.__darsStreak={state:function(){return JSON.parse(JSON.stringify(st))},qualify:qualify,render:render};
 })();
 </script>
-<!-- dars-streak-v1 -->
+<!-- dars-streak-v1 --><!-- dars-tour-v3-streak-step -->
 </body>
 </html>
 
