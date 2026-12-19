@@ -1688,7 +1688,25 @@ input.seek-range{height:44px!important}
 .lyr-controls .transport button{width:54px;height:54px}
 .lyr-controls .bottom-actions button{width:100%}
 #btnBackToLine{bottom:calc(320px + env(safe-area-inset-bottom))!important}
-</style><style id="dars-loop-r3">.track-card{--tc:#e8b949!important}.note-del{min-width:44px;min-height:44px}.stats-glass{grid-template-columns:repeat(3,minmax(0,1fr))!important}.stat-col b{font-size:15px}</style><style id="dars-loop-r4">.continue-play{background:#e8b949!important;color:#0b0f17!important}:root{--pc:#e8b949;--tint-rgb:232,185,73}.stat-col{overflow:hidden}.stat-col b{overflow:hidden;text-overflow:ellipsis}.toast{z-index:1040!important}</style><style id="dars-loop-r5">*{--card-c:#e8b949!important;--hero-c:#e8b949!important;--resume-c:#e8b949!important}.continue-play{box-shadow:0 8px 22px rgba(232,185,73,.35)!important}.brand-kicker{color:#e8b949!important}.voice-chip{color:#e8b949!important}.lock-input:focus{border-color:#e8b949!important}#lockScreen{background:radial-gradient(560px 380px at 85% -5%,rgba(232,185,73,.22),transparent 62%),#07080d!important}.notes-modal{visibility:hidden}.notes-modal.open{visibility:visible}</style><style id="dars-loop-r6">.voice-chip{background:rgba(232,185,73,.13)!important;border:1px solid rgba(232,185,73,.42)!important;color:#e8b949!important}.now-cover{width:min(80vw,340px,36dvh)!important}@media(max-height:700px){.now-cover{width:min(72vw,300px,32dvh)!important}.now-body{gap:8px!important}}.track-card.type-prereq .track-tag{border-style:dashed!important}.track-card.type-summary .track-tag{background:rgba(232,185,73,.2)!important}.track-card.type-comp .track-tag{box-shadow:inset 0 0 0 1px rgba(232,185,73,.65)}.lyrics-soon-badge{font-family:inherit;cursor:pointer;min-height:32px}.lyrics-soon-badge[disabled]{opacity:.55;cursor:default}.note-item{width:100%;text-align:right}html,body,button,input,select,textarea{font-family:"Vazirmatn",Tahoma,system-ui,-apple-system,"Segoe UI",sans-serif!important}button,input,select,textarea{font-family:inherit!important}</style><style id="dars-loop-r7">.app-frame{background:radial-gradient(560px 380px at 85% -5%,rgba(232,185,73,.18),transparent 62%),radial-gradient(520px 360px at 8% 12%,rgba(232,185,73,.08),transparent 60%),#07090e!important}.lock-logo,.brand-logo{box-shadow:0 10px 30px rgba(232,185,73,.28)!important}.lock-input:focus{background:rgba(232,185,73,.1)!important;border-color:#e8b949!important}.lyrics-soon-badge{min-height:44px!important;padding:6px 12px!important}</style></head>
+</style><style id="dars-loop-r3">.track-card{--tc:#e8b949!important}.note-del{min-width:44px;min-height:44px}.stats-glass{grid-template-columns:repeat(3,minmax(0,1fr))!important}.stat-col b{font-size:15px}</style><style id="dars-loop-r4">.continue-play{background:#e8b949!important;color:#0b0f17!important}:root{--pc:#e8b949;--tint-rgb:232,185,73}.stat-col{overflow:hidden}.stat-col b{overflow:hidden;text-overflow:ellipsis}.toast{z-index:1040!important}</style><style id="dars-loop-r5">*{--card-c:#e8b949!important;--hero-c:#e8b949!important;--resume-c:#e8b949!important}.continue-play{box-shadow:0 8px 22px rgba(232,185,73,.35)!important}.brand-kicker{color:#e8b949!important}.voice-chip{color:#e8b949!important}.lock-input:focus{border-color:#e8b949!important}#lockScreen{background:radial-gradient(560px 380px at 85% -5%,rgba(232,185,73,.22),transparent 62%),#07080d!important}.notes-modal{visibility:hidden}.notes-modal.open{visibility:visible}</style><style id="dars-loop-r6">.voice-chip{background:rgba(232,185,73,.13)!important;border:1px solid rgba(232,185,73,.42)!important;color:#e8b949!important}.now-cover{width:min(80vw,340px,36dvh)!important}@media(max-height:700px){.now-cover{width:min(72vw,300px,32dvh)!important}.now-body{gap:8px!important}}.track-card.type-prereq .track-tag{border-style:dashed!important}.track-card.type-summary .track-tag{background:rgba(232,185,73,.2)!important}.track-card.type-comp .track-tag{box-shadow:inset 0 0 0 1px rgba(232,185,73,.65)}.lyrics-soon-badge{font-family:inherit;cursor:pointer;min-height:32px}.lyrics-soon-badge[disabled]{opacity:.55;cursor:default}.note-item{width:100%;text-align:right}html,body,button,input,select,textarea{font-family:"Vazirmatn",Tahoma,system-ui,-apple-system,"Segoe UI",sans-serif!important}button,input,select,textarea{font-family:inherit!important}</style><style id="dars-loop-r7">.app-frame{background:radial-gradient(560px 380px at 85% -5%,rgba(232,185,73,.18),transparent 62%),radial-gradient(520px 360px at 8% 12%,rgba(232,185,73,.08),transparent 60%),#07090e!important}.lock-logo,.brand-logo{box-shadow:0 10px 30px rgba(232,185,73,.28)!important}.lock-input:focus{background:rgba(232,185,73,.1)!important;border-color:#e8b949!important}.lyrics-soon-badge{min-height:44px!important;padding:6px 12px!important}</style><style id="dars-lyrics-fix-v2">
+/* header separate opaque, lyrics below, no overlap/clipping */
+#lyricsView{background:#07090e!important}
+#lyricsView .lyr-sheet{display:flex!important;flex-direction:column!important;height:var(--app-vh,100dvh)!important;max-height:var(--app-vh,100dvh)!important;overflow:hidden!important;background:#07090e!important}
+#lyricsView .lyr-ambient,#lyricsView .lyr-scrim{display:none!important}
+#lyricsView .lyr-top-wrap{flex:0 0 auto!important;position:relative!important;z-index:30!important;background:#0b0d13!important;border-bottom:1px solid rgba(255,255,255,.09)!important;padding:calc(8px + env(safe-area-inset-top)) 16px 10px!important}
+#lyricsView .lyr-grabber{margin:0 auto 8px!important}
+#lyricsView #lyrLines{flex:1 1 auto!important;min-height:0!important;position:relative!important;z-index:5!important;overflow-y:auto!important;overflow-x:hidden!important;padding:28px 22px 48px!important;scroll-padding-top:28px!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0,black 24px,black calc(100% - 24px),transparent 100%)!important;mask-image:linear-gradient(to bottom,transparent 0,black 24px,black calc(100% - 24px),transparent 100%)!important}
+#lyricsView .lyr-line{font-size:23px!important;line-height:1.75!important;padding:10px 0!important}
+#lyricsView .lyr-line[data-dist="0"],#lyricsView .lyr-line.active{font-size:26px!important;opacity:1!important;filter:none!important}
+#lyricsView .lyr-line[data-dist="1"]{opacity:.58!important;filter:blur(.6px)!important}
+#lyricsView .lyr-line[data-dist="2"]{opacity:.4!important;filter:blur(1.2px)!important}
+#lyricsView .lyr-line[data-dist="3"]{opacity:.28!important;filter:blur(1.8px)!important}
+#lyricsView .lyr-controls{flex:0 0 auto!important;position:relative!important;z-index:30!important;background:#0b0d13!important;border-top:1px solid rgba(255,255,255,.09)!important;padding:6px 16px calc(10px + env(safe-area-inset-bottom))!important}
+#lyricsView .transport{gap:28px!important}
+#lyricsView .bottom-actions{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:2px!important}
+#lyricsView .act-btn{font-size:9px!important;padding:4px 0!important;min-height:44px!important}
+@media(max-width:380px){#lyricsView .lyr-line{font-size:21px!important}#lyricsView .lyr-line[data-dist="0"],#lyricsView .lyr-line.active{font-size:24px!important}#lyricsView #lyrLines{padding-inline:18px!important}}
+</style></head>
 <body>
   <!-- ============================================================
        LOCK SCREEN (PASSCODE: yosef + NEW USERNAME)
@@ -1961,7 +1979,7 @@ input.seek-range{height:44px!important}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261219-loop-r7-final";
+    const APP_VERSION = "20261219-lyricsfix1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -2382,7 +2400,7 @@ function lightWords(el,frac,line,now){
       nodes.forEach((n, i) => { n.dataset.dist = String(Math.min(3, Math.abs(i - idx))); n.classList.toggle("active", i === idx); });
 
       if ((changed || forceScroll) && !state.userScrolling && nodes[idx]) {
-        const top = nodes[idx].offsetTop - lyrLines.clientHeight * 0.28;
+        const top = (nodes[idx].offsetTop - lyrLines.offsetTop) - lyrLines.clientHeight * 0.38;
         state.autoScrolling = true;
         lyrLines.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
         clearTimeout(state.autoScrollTimer);
