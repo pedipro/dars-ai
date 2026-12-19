@@ -1707,7 +1707,16 @@ input.seek-range{height:44px!important}
 #lyricsView .bottom-actions{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:2px!important}
 #lyricsView .act-btn{font-size:9px!important;padding:4px 0!important;min-height:44px!important}
 @media(max-width:380px){#lyricsView .lyr-line{font-size:21px!important}#lyricsView .lyr-line[data-dist="0"],#lyricsView .lyr-line.active{font-size:24px!important}#lyricsView #lyrLines{padding-inline:18px!important}}
-</style><style id="dars-lyrics-center-v1">#lyricsView #lyrLines{padding-top:40vh!important;padding-bottom:40vh!important;scroll-padding-top:40vh!important}</style><style id="dars-subject-colors-v1">.track-card.type-prereq{--tc:#ffcf3f}.track-card.type-summary{--tc:#00c2a8}.track-card.type-comp{--tc:#7c5cff}</style></head>
+</style><style id="dars-lyrics-center-v1">#lyricsView #lyrLines{padding-top:40vh!important;padding-bottom:40vh!important;scroll-padding-top:40vh!important}</style><style id="dars-subject-colors-v1">.track-card.type-prereq{--tc:#ffcf3f}.track-card.type-summary{--tc:#00c2a8}.track-card.type-comp{--tc:#7c5cff}</style><style id="dars-lyrics-low-v1">
+#lyricsView{height:var(--app-vh,100dvh)!important;max-height:var(--app-vh,100dvh)!important}
+#lyricsView .lyr-sheet{height:100%!important;max-height:100%!important}
+#lyricsView #lyrLines{padding-top:calc(var(--app-vh,100dvh)*.50)!important;padding-bottom:calc(var(--app-vh,100dvh)*.42)!important;scroll-padding-top:calc(var(--app-vh,100dvh)*.50)!important}
+#lyricsView .lyr-controls{padding:2px 16px calc(8px + env(safe-area-inset-bottom))!important}
+#lyricsView .transport{gap:34px!important;margin:0!important}
+#lyricsView .transport .t-btn{min-width:48px!important;min-height:48px!important}
+#lyricsView .scrub-wrap{margin-bottom:2px!important}
+#btnBackToLine{bottom:calc(210px + env(safe-area-inset-bottom))!important}
+</style></head>
 <body>
   <!-- ============================================================
        LOCK SCREEN (PASSCODE: yosef + NEW USERNAME)
@@ -2401,7 +2410,7 @@ function lightWords(el,frac,line,now){
       nodes.forEach((n, i) => { n.dataset.dist = String(Math.min(3, Math.abs(i - idx))); n.classList.toggle("active", i === idx); });
 
       if ((changed || forceScroll) && !state.userScrolling && nodes[idx]) {
-        const top = (nodes[idx].offsetTop - lyrLines.offsetTop) - lyrLines.clientHeight * 0.5 + nodes[idx].offsetHeight / 2;
+        const top = (nodes[idx].offsetTop - lyrLines.offsetTop) - lyrLines.clientHeight * 0.58 + nodes[idx].offsetHeight / 2;
         state.autoScrolling = true;
         lyrLines.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
         clearTimeout(state.autoScrollTimer);
@@ -2429,7 +2438,7 @@ function lightWords(el,frac,line,now){
       $("notesCountBadge").textContent = toFa(state.savedNotes.length);
     }
 
-    function setAppVh(){const tg=window.Telegram?.WebApp;const h=(tg&&(tg.viewportStableHeight||tg.viewportHeight))||window.innerHeight;if(h)document.documentElement.style.setProperty('--app-vh',h+'px');}
+    function setAppVh(){const tg=window.Telegram?.WebApp;const h=Math.min((tg&&tg.viewportHeight)||window.innerHeight,window.innerHeight)||window.innerHeight;if(h)document.documentElement.style.setProperty('--app-vh',h+'px');}
     setAppVh(); window.addEventListener('resize',setAppVh);
     window.Telegram?.WebApp?.onEvent?.('viewportChanged',setAppVh);
     function openLyricsView() { if(state.playingTrack)renderLyrics._f="";renderLyrics();
