@@ -1961,7 +1961,7 @@ input.seek-range{height:44px!important}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261219-loop-r7";
+    const APP_VERSION = "20261219-loop-r7-final";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -1994,7 +1994,7 @@ input.seek-range{height:44px!important}
     async function loadRealData(){
       const d=await fetch('data.json?v='+APP_VERSION,{cache:'no-store'}).then(r=>r.json());
       LYRICS={};
-      window.__lyricsLoaded=false;fetch('lyrics.json?v='+APP_VERSION).then(r=>r.json()).then(l=>{window.__lyricsLoaded=true;LYRICS=l;COURSES.forEach(c=>c.chapters.forEach(ch=>ch.tracks.forEach(t=>{t.lines=LYRICS[t.file.split('/').pop()]||[]})));if(state.playingTrack){state.playingTrack.lines=LYRICS[state.playingTrack.file.split('/').pop()]||state.playingTrack.lines||[];if(lyrView.classList.contains('open'))renderLyrics._f="";renderLyrics();if(state.currentView==='tracks'&&state.selectedCourse&&state.selectedChapter){const _y=window.scrollY;openChapter(state.selectedCourse,state.selectedChapter);window.scrollTo(0,_y);}}}).catch(()=>{window.__lyricsError=true;if(lyrView.classList.contains("open"))renderLyrics._f="";renderLyrics();});
+      window.__lyricsLoaded=false;fetch('lyrics.json?v='+APP_VERSION).then(r=>r.json()).then(l=>{window.__lyricsLoaded=true;LYRICS=l;COURSES.forEach(c=>c.chapters.forEach(ch=>ch.tracks.forEach(t=>{t.lines=LYRICS[t.file.split('/').pop()]||[]})));if(state.playingTrack){state.playingTrack.lines=LYRICS[state.playingTrack.file.split('/').pop()]||state.playingTrack.lines||[];}if(lyrView.classList.contains('open'))renderLyrics._f="";renderLyrics();if(state.currentView==='tracks'&&state.selectedCourse&&state.selectedChapter){const _y=window.scrollY;openChapter(state.selectedCourse,state.selectedChapter);window.scrollTo(0,_y);}}).catch(()=>{window.__lyricsError=true;window.__lyricsLoaded=true;if(lyrView.classList.contains("open"))renderLyrics._f="";renderLyrics();if(state.currentView==="tracks"&&state.selectedCourse&&state.selectedChapter){const _y=window.scrollY;openChapter(state.selectedCourse,state.selectedChapter);window.scrollTo(0,_y);}});
       const subs=d.levels[0].grades[0].subjects;
       COURSES=subs.map(s=>{
         const chapters=s.chapters.map(ch=>{
@@ -2683,6 +2683,7 @@ function lightWords(el,frac,line,now){
       if (dy > 90) closeLyricsView();
       else lyrSheet.style.transform = "";
     });
+    $("lyrDragZone").addEventListener("pointercancel", () => { dragY=null; lyrView.classList.remove("dragging"); lyrSheet.style.transform=""; });
 
     // Lock Screen Logic
     const lockScreen = $("lockScreen");
