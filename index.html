@@ -1970,7 +1970,7 @@ input.seek-range{height:44px!important}
   </div>
 
   <div class="toast" id="toast"></div>
-  <audio id="globalAudio" preload="metadata" playsinline></audio>
+  <audio id="globalAudio" preload="auto" playsinline></audio>
 
   <script>
     // =========================================================================
@@ -2838,7 +2838,10 @@ function lightWords(el,frac,line,now){
 <!-- dars-american-file-3-v1 -->
 <!-- dars-music-v1 -->
 <!-- dars-fullfix-stage1-v1 dars-speed-v1 dars-lark-player-v1 dars-home-header-v1 dars-p0-fix-v1 -->
-</body>
+<script id="dars-fastplay-v1">/* preload next track metadata so next voice opens instantly */
+(function(){var a=document.getElementById('globalAudio');if(!a)return;var pre=new Audio();pre.preload='metadata';
+a.addEventListener('playing',function(){try{var q=window.__queue||[];var i=window.__qIndex;if(q[i+1]&&q[i+1].file){pre.src=q[i+1].file;}}catch(e){}});})();
+</script></body>
 </html>
 
 <!-- dars-free-access-v1 password entry; aef+download free for everyone -->
