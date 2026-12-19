@@ -1237,7 +1237,7 @@
 .lyr-line.active .w{background:linear-gradient(to left,#fff var(--p,0%),rgba(255,255,255,.38) var(--p,0%));
   -webkit-background-clip:text;background-clip:text;color:transparent;opacity:1}
 .lyr-line.exam{border-inline-start:4px solid #ffd60a;padding-inline-start:14px;border-radius:6px}
-.lyr-line.exam::before{content:"⚡ نکته امتحانی";display:block;font-size:12px;font-weight:900;color:#ffd60a;margin-bottom:2px}
+.lyr-line.exam::before{content:"نکته امتحانی";display:block;font-size:12px;font-weight:900;color:#ffd60a;margin-bottom:2px}
 .lyr-tools{display:flex;gap:6px;justify-content:center;margin-top:2px}
 .lyr-tools button{border:none;background:transparent;color:rgba(255,255,255,.62);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:50%;padding:0}
 .lyr-tools button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -1677,7 +1677,18 @@ html[data-player-mode="lyrics"] #lyricsView{display:flex!important}
 body.notes-open{overflow:hidden!important}
 :root{--gold:#e8b949;--c:#e8b949;--c2:#e8b949;--purple:#e8b949;--teal:#e8b949}
 </style>
-</head>
+<style id="dars-loop-r2">
+.track-play-btn{background:#e8b949!important;color:#0b0f17!important}
+.eq-bars i{background:#e8b949!important}
+.lock-submit{background:#e8b949!important;color:#0b0f17!important}
+.f-tab,.pill-btn{min-width:44px}
+input.seek-range{height:44px!important}
+.now-handle-zone{min-height:44px}
+.lyr-controls button{width:auto;height:auto}
+.lyr-controls .transport button{width:54px;height:54px}
+.lyr-controls .bottom-actions button{width:100%}
+#btnBackToLine{bottom:calc(320px + env(safe-area-inset-bottom))!important}
+</style></head>
 <body>
   <!-- ============================================================
        LOCK SCREEN (PASSCODE: yosef + NEW USERNAME)
@@ -1685,7 +1696,7 @@ body.notes-open{overflow:hidden!important}
   <div id="lockScreen">
     <form class="lock-card" id="lockForm" autocomplete="off">
       <img class="lock-logo" src="covers/header.webp" alt="12 Ai" />
-      <div class="lock-badge">🔒 ورود و فعال‌سازی</div>
+      <div class="lock-badge">ورود و فعال‌سازی</div>
       <h2>کتابخانه صوتی 12 Ai</h2>
       <p>آیدی تلگرامت خودکار نشسته؛ فقط رمز ورود رو بزن تا همه بخش‌ها باز بشن.</p>
 
@@ -1974,7 +1985,7 @@ body.notes-open{overflow:hidden!important}
     let COURSES=[]; let LYRICS={};
     const COVER={term1:'covers/term1.webp',hesaban:'covers/hesaban.webp',hendese:'covers/hendese.webp',gosaste:'covers/gosaste.webp',fizik:'covers/fizik.webp',shimi:'covers/shimi.webp',farsi:'covers/farsi.webp',arabi:'covers/arabi.webp',dini:'covers/dini.webp',zaban:'covers/zaban.webp',salamat:'covers/salamat.webp',hoviyat:'covers/hoviyat.webp',test:'covers/test.webp','american-file-1':'covers/american-file-1.webp','american-file-2':'covers/american-file-2.webp','american-file-3':'covers/american-file-3.webp',music:'covers/music.webp'};
     const CAT={hesaban:'spec',hendese:'spec',gosaste:'spec',fizik:'spec',shimi:'spec','american-file-1':'lang','american-file-2':'lang','american-file-3':'lang',music:'lang'};
-    const BADGE={grammar:"🎓 گرامر",vocabulary:"📚 واژگان",practical:"🗣️ کاربردی",prerequisite:'🧩 پیش‌نیاز',summary:'⚡ خلاصه سریع',comprehensive:'🎓 درس جامع',teaching:'🎓 آموزش'};
+    const BADGE={grammar:"گرامر",vocabulary:"واژگان",practical:"کاربردی",prerequisite:'پیش‌نیاز',summary:'خلاصه سریع',comprehensive:'درس جامع',teaching:'آموزش'};
     const audio=document.getElementById('globalAudio');
     const PROG_KEY='dars-progress';
     const progressStore=JSON.parse(localStorage.getItem(PROG_KEY)||'{}');
@@ -2086,7 +2097,7 @@ body.notes-open{overflow:hidden!important}
               <img class="card-icon" src="${c.cover}" alt="${c.title}" loading="lazy" />
               <span class="card-pct">${c.progress ? toFa(c.progress) + "٪" : "جدید"}</span>
             </div>
-            <h3>${c.title}</h3>
+            <h3>${toFa(c.title)}</h3>
             <div class="course-sub">${toFa(c.chaptersCount)} فصل · ${c.progress ? "در حال مطالعه" : "هنوز شروع نشده"}</div>
             <div class="card-bar"><span style="width:${c.progress}%"></span></div>
             <div class="card-footer">
@@ -2111,7 +2122,7 @@ body.notes-open{overflow:hidden!important}
         <img src="${c.cover}" alt="${c.title}" />
         <div>
           <h2>${c.title}</h2>
-          <p>${c.desc}</p>
+          <p>${toFa(c.desc)}</p>
           <div class="hero-badges">
             <span class="hero-badge">${toFa(c.chaptersCount)} فصل</span>
             <span class="hero-badge">${toFa(c.voicesCount)} ویس</span>
@@ -2161,14 +2172,14 @@ const tracks = chapter.tracks;
         .map(
           (t, i) => `
           <div class="track-card type-${t.type}${state.playingTrack&&state.playingTrack.file===t.file&&!audio.paused?" playing":""}" data-file="${t.file}">
-            <div class="track-top"><span class="track-tag">${t.badge}</span><span class="track-dur">⏱ ${t.durLabel}</span></div>
+            <div class="track-top"><span class="track-tag">${t.badge}</span><span class="track-dur">${t.durLabel}</span></div>
             <div class="track-title">${toFa(t.title)}</div>
             <div class="track-progress"><span class="tp-track"><span class="tp-fill" style="display:block;width:${t.progress}%"></span></span></div>
             <div class="track-meta"><span class="tp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tp-status">${t.progress>=100?"✓ تمام‌شده":t.progress?`${toFa(t.progress)}٪ شنیده‌شده · ${toFa(Math.max(1,Math.round(t.duration*(100-t.progress)/100/60)))} دقیقه مانده`:"شروع نشده"}</span><span class="lyrics-soon-badge">متن همگام</span></div>
             <div class="track-foot"><button class="track-play-btn" data-tidx="${i}"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg> پخش ویس</button><button class="track-dl-btn" data-dlidx="${i}" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button></div>
           </div>`
         )
-        .join("") : `<div class="track-card"><div class="track-title">🎓 آموزش — در حال آماده‌سازی</div><div class="track-status">این ویس هنوز در حال آماده‌سازی است.</div>${(chapter.sections||[]).map(s=>`<div class="track-status" style="margin-top:10px"><b>${s.title}</b><br>${s.desc}</div>`).join("")}</div>`;
+        .join("") : `<div class="track-card"><div class="track-title">آموزش — در حال آماده‌سازی</div><div class="track-status">این ویس هنوز در حال آماده‌سازی است.</div>${(chapter.sections||[]).map(s=>`<div class="track-status" style="margin-top:10px"><b>${toFa(s.title)}</b><br>${toFa(s.desc)}</div>`).join("")}</div>`;
 
       $("trackList").querySelectorAll(".track-dl-btn").forEach((btn) => {
         btn.addEventListener("click", () => downloadTrack(tracks[Number(btn.dataset.dlidx)]));
@@ -2199,13 +2210,13 @@ const tracks = chapter.tracks;
       if(autoplay){const pr=audio.play();if(pr&&pr.catch)pr.catch(err=>{if(reqId!==state.playRequestId||err?.name==="AbortError")return;state.isBuffering=false;updatePlayerUI();showToast("خطا در پخش صدا — دوباره تلاش کنید");});} else {state.isBuffering=false;audio.pause();}
       state.playing = autoplay;
 
-      document.documentElement.style.setProperty("--c", course.color);
-      document.documentElement.style.setProperty("--c2", course.color2);
+      document.documentElement.style.setProperty("--c","#e8b949");
+      document.documentElement.style.setProperty("--c2","#e8b949");
 
       $("pCover").src = course.cover;
       $("lyrCover").src = course.cover;
       $("lyrAmbientCover").style.backgroundImage = `url('${course.cover}')`;
-      $("miniTitle").textContent = toFa(track.title);
+      $("miniTitle").textContent = toFa(track.title);$("miniTitle").dir="auto";$("lyrTitle").dir="auto";
       $("miniSub").textContent = toFa(course.title);
       $("lyrTitle").textContent = toFa(track.title);
       $("lyrSub").textContent = `${course.title} · ${track.badge.replace(/^[^\s]+\s/, "")}`;
@@ -2218,7 +2229,7 @@ const tracks = chapter.tracks;
       $("contTitle").textContent = toFa(track.title);
 
       requestAnimationFrame(()=>{if(reqId===state.playRequestId)renderLyrics();});
-      updatePlayerUI(); syncTrackCards(); if(window.__syncNow)window.__syncNow();
+      updatePlayerUI(); syncTrackCards(); if(window.__syncNow)window.__syncNow(); audio.addEventListener('loadedmetadata',()=>{if(reqId===state.playRequestId){syncTrackCards();updatePlayerUI();}},{once:true});
       playerBar.classList.remove("hidden");
       if(lyrView.classList.contains("open")) setPlayerMode("lyrics");
       else if (openFull) (window.__openNow?window.__openNow():openLyricsView());
@@ -2390,8 +2401,8 @@ function lightWords(el,frac,line,now){
       $("contTime").textContent = `از ${fmtTime(state.currentTime)} ادامه بده`;
       $("timeElapsed").textContent = fmtTime(state.currentTime);
       $("timeRemain").textContent = `-${fmtTime(dur - state.currentTime)}`;
-      $("btnPlayPause").innerHTML = state.isBuffering ? ICON_SPIN : (state.playing ? ICON_PAUSE_LG : ICON_PLAY_LG);
-      $("miniPlayBtn").innerHTML = state.isBuffering ? ICON_SPIN : (state.playing ? ICON_PAUSE : ICON_PLAY);
+      const _ic1=state.isBuffering?ICON_SPIN:(state.playing?ICON_PAUSE_LG:ICON_PLAY_LG);if($("btnPlayPause")._ic!==_ic1){$("btnPlayPause")._ic=_ic1;$("btnPlayPause").innerHTML=_ic1;}
+      const _ic2=state.isBuffering?ICON_SPIN:(state.playing?ICON_PAUSE:ICON_PLAY);if($("miniPlayBtn")._ic!==_ic2){$("miniPlayBtn")._ic=_ic2;$("miniPlayBtn").innerHTML=_ic2;}
       $("miniEq").classList.toggle("paused", !state.playing);
       $("notesCountBadge").textContent = toFa(state.savedNotes.length);
     }
@@ -2399,7 +2410,7 @@ function lightWords(el,frac,line,now){
     function setAppVh(){const tg=window.Telegram?.WebApp;const h=(tg&&(tg.viewportStableHeight||tg.viewportHeight))||window.innerHeight;if(h)document.documentElement.style.setProperty('--app-vh',h+'px');}
     setAppVh(); window.addEventListener('resize',setAppVh);
     window.Telegram?.WebApp?.onEvent?.('viewportChanged',setAppVh);
-    function openLyricsView() {
+    function openLyricsView() { if(state.playingTrack)renderLyrics();
       if(!LYRICS_ENABLED){ showToast("🎧 متن همگام — در حال ساخت"); return; }
       setAppVh(); document.body.classList.add('lyrics-open');
       lyrView.classList.add("open"); setPlayerMode("lyrics");
@@ -2444,7 +2455,7 @@ function lightWords(el,frac,line,now){
           const nextStart=state.activeIdx+1<lines.length?lines[state.activeIdx+1].t:(audio.duration||state.playingTrack.duration);
           if(state.currentTime>=nextStart-0.08) audio.currentTime=lines[state.activeIdx].t;
         }
-        updateActiveLine(false); updatePlayerUI();
+        updateActiveLine(false); if(!tick._u||now-tick._u>250){tick._u=now;updatePlayerUI();}
         if(now-lastSave>5000){lastSave=now;saveProgress();}
       }
       /* dars-free-access-v1: download free for everyone after password */
@@ -2509,7 +2520,7 @@ function lightWords(el,frac,line,now){
             (n) => `
             <div class="note-item" data-id="${n.id}">
               <div>
-                <small>${n.type === "note" ? "⚡ نکته امتحانی" : "✦ نشان"} · ${n.courseTitle} (${fmtTime(n.time)})</small>
+                <small>${n.type === "note" ? "نکته امتحانی" : "✦ نشان"} · ${n.courseTitle} (${fmtTime(n.time)})</small>
                 <p>${n.text}</p>
               </div>
               <button class="note-del" data-del="${n.id}" aria-label="حذف نکته"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
@@ -2556,7 +2567,7 @@ function lightWords(el,frac,line,now){
     $("btnHomeNotes").addEventListener("click", openNotesModal);
     $("lyrNotesList").addEventListener("click", openNotesModal);
     $("closeNotesModal").addEventListener("click", () => {notesModal.classList.remove("open");document.body.classList.remove("notes-open")});
-    notesModal.addEventListener("click", (e) => { if (e.target === notesModal) notesModal.classList.remove("open");document.body.classList.remove("notes-open"); });
+    notesModal.addEventListener("click", (e) => { if (e.target === notesModal) {notesModal.classList.remove("open");document.body.classList.remove("notes-open");} });
 
     $("miniOpen").addEventListener("click", () => { playerBar.classList.toggle("expanded"); });
     $("miniBack10Btn").addEventListener("click",(e)=>{e.stopPropagation();audio.currentTime=Math.max(0,audio.currentTime-10);});
@@ -2674,7 +2685,7 @@ function lightWords(el,frac,line,now){
     const lockError = $("lockError");
 
     function applyUser(u) {
-      $("activeUserLabel").textContent = `@${u.trim().replace(/^@/, "")}`;
+      $("activeUserLabel").textContent = u.trim()==="مهمان"?"مهمان":`@${u.trim().replace(/^@/, "")}`;
     }
     function lockApp() {
       audio.pause(); state.playing = false;
@@ -2727,6 +2738,7 @@ function lightWords(el,frac,line,now){
     }
 
     // Boot
+    $("appVersion").textContent="نسخه "+toFa(APP_VERSION);
     loadRealData().catch(()=>showToast("خطا در بارگذاری درس‌ها"));
     updatePlayerUI();
     const autoId = TG_USER?.username ? "@"+TG_USER.username : (TG_USER?.id ? "id"+TG_USER.id : "");
@@ -2739,7 +2751,7 @@ function lightWords(el,frac,line,now){
       applyUser(autoId || savedAuth.username || "مهمان");
     } else {
       lockScreen.classList.remove("unlocked");
-      applyUser(autoId || "مهمان");
+      applyUser(autoId || "مهمان".replace("@",""));
       setTimeout(()=>inpPasscode.focus(), 350);
     }
     
