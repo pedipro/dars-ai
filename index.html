@@ -1716,6 +1716,19 @@ input.seek-range{height:44px!important}
 #lyricsView .transport .t-btn{min-width:48px!important;min-height:48px!important}
 #lyricsView .scrub-wrap{margin-bottom:2px!important}
 #btnBackToLine{bottom:calc(210px + env(safe-area-inset-bottom))!important}
+</style><style id="dars-lyrics-gemini-v1">
+/* Gemini exact lyrics layout; preserves dars-lyrics-low-v1 height + dars-speed2-v1 */
+#lyricsView #lyrLines{padding-top:18vh!important;padding-bottom:38vh!important;padding-inline:22px!important;scroll-padding-top:25vh!important;scroll-padding-bottom:25vh!important;display:flex!important;flex-direction:column!important;gap:20px!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 84%,transparent 100%)!important;mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 84%,transparent 100%)!important}
+#lyricsView #lyrLines.lyr-en{direction:ltr!important;text-align:left!important}
+#lyricsView #lyrLines.lyr-fa{direction:rtl!important;text-align:right!important}
+#lyricsView .lyr-line{margin:0!important;padding:0!important;opacity:.45!important;filter:none!important;transform:none!important;color:#f8fafc!important;font-size:clamp(1.15rem,4.6vw,1.5rem)!important;line-height:1.65!important;font-weight:700!important}
+#lyricsView .lyr-line[data-dist="1"],#lyricsView .lyr-line[data-dist="2"],#lyricsView .lyr-line[data-dist="3"]{opacity:.45!important;filter:none!important}
+#lyricsView .lyr-line.active,#lyricsView .lyr-line[data-dist="0"]{opacity:1!important;filter:none!important;color:#f8fafc!important;font-weight:800!important;font-size:clamp(1.25rem,5vw,1.65rem)!important;line-height:1.65!important}
+#lyricsView .lyr-line .w{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:inherit!important}
+#lyricsView #lyrLines.lyr-en .lyr-line{direction:ltr!important;text-align:left!important}
+#lyricsView #lyrLines.lyr-fa .lyr-line{direction:rtl!important;text-align:right!important}
+#lyricsView #btnPlayPause{width:56px!important;height:56px!important;min-width:48px!important;min-height:48px!important}
+#lyricsView #timeElapsed,#lyricsView #timeRemain{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 </style></head>
 <body>
   <!-- ============================================================
@@ -1895,7 +1908,7 @@ input.seek-range{height:44px!important}
           <div class="scrub-meta">
             <span id="timeElapsed">۰۰:۰۰</span>
             <button class="center-badge" id="btnSpeed">خلاصه سریع · ۱×</button>
-            <span id="timeRemain">-۰۰:۳۶</span>
+            <span id="timeRemain">۰۰:۰۰</span>
           </div>
         </div>
 
@@ -2379,11 +2392,17 @@ function lightWords(el,frac,line,now){
       const lines = state.playingTrack ? state.playingTrack.lines : [];
       seenFormulas=new Set();
       if(!lines.length){lyrLines.innerHTML='<div class="lyr-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="56" height="56" style="opacity:.35"><path d="M4 6h16M4 12h12M4 18h8"/></svg><h3>'+(window.__lyricsLoaded?"متن همگام برای این فایل موجود نیست":(window.__lyricsError?"بارگذاری متن ناموفق بود":"در حال بارگذاری متن…"))+'</h3><p>در صورت آماده شدن، به‌صورت خودکار اینجا نمایش داده می‌شود.</p><div><button class="pill-btn" onclick="closeLyricsView();goView(\'home\')">برگشت به خانه</button> <button class="pill-btn" onclick="openNotesModal()">نکات من</button></div></div>';return}
+      const _allText=lines.map(l=>l.text).join(" ");
+      const _fa=(_allText.match(/[\u0600-\u06FF]/g)||[]).length, _en=(_allText.match(/[A-Za-z]/g)||[]).length;
+      const _isEn=/american|aef/i.test(state.playingTrack.file||"")||_en>_fa*1.5;
+      lyrLines.dir=_isEn?"ltr":"rtl"; lyrLines.classList.toggle("lyr-en",_isEn); lyrLines.classList.toggle("lyr-fa",!_isEn);
       lyrLines.innerHTML = lines.map((l, i) => {
           const marked = state.savedNotes.some((n) => n.trackId === state.playingTrack.id && n.lineIdx === i);
           const exam=/نکته|امتحان|دام|مراقب|اشتباه رایج/.test(l.text)?' exam':'';
-          return `<div dir="auto" class="lyr-line${exam} ${marked ? "has-bookmark" : ""}" data-idx="${i}" data-dist="3">${renderLineHtml(l.text)}</div>`;
+          return `<div dir="${_isEn?"ltr":"rtl"}" class="lyr-line${exam} ${marked ? "has-bookmark" : ""}" data-idx="${i}" data-dist="3">${renderLineHtml(l.text)}</div>`;
         }).join("");
+      if(!_isEn){const _w=document.createTreeWalker(lyrLines,NodeFilter.SHOW_TEXT);const _ns=[];while(_w.nextNode()){const n=_w.currentNode;if(!n.parentElement.closest(".math,.formula-block")&&/[A-Za-z]{2,}/.test(n.textContent))_ns.push(n);}
+        _ns.forEach(n=>{const f=document.createDocumentFragment();n.textContent.split(/([A-Za-z][A-Za-z0-9 .,'’\-]*[A-Za-z0-9]|[A-Za-z])/g).forEach(part=>{if(!part)return;if(/^[A-Za-z]/.test(part)){const b=document.createElement("bdi");b.dir="ltr";b.textContent=part;f.appendChild(b);}else f.appendChild(document.createTextNode(part));});n.parentNode.replaceChild(f,n);});}
       lyrLines.querySelectorAll(".lyr-line").forEach((el) => {
         el.addEventListener("click", () => {
           const idx = Number(el.dataset.idx);
@@ -2410,9 +2429,8 @@ function lightWords(el,frac,line,now){
       nodes.forEach((n, i) => { n.dataset.dist = String(Math.min(3, Math.abs(i - idx))); n.classList.toggle("active", i === idx); });
 
       if ((changed || forceScroll) && !state.userScrolling && nodes[idx]) {
-        const top = (nodes[idx].offsetTop - lyrLines.offsetTop) - lyrLines.clientHeight * 0.58 + nodes[idx].offsetHeight / 2;
         state.autoScrolling = true;
-        lyrLines.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        nodes[idx].scrollIntoView({ behavior: "smooth", block: "center" });
         clearTimeout(state.autoScrollTimer);
         state.autoScrollTimer = setTimeout(() => { state.autoScrolling = false; }, 650);
       }
@@ -2431,7 +2449,7 @@ function lightWords(el,frac,line,now){
       $("contBar").style.width = `${pct}%`;
       $("contTime").textContent = `از ${fmtTime(state.currentTime)} ادامه بده`;
       $("timeElapsed").textContent = fmtTime(state.currentTime);
-      $("timeRemain").textContent = `-${fmtTime(dur - state.currentTime)}`;
+      $("timeRemain").textContent = fmtTime(dur);
       const _ic1=state.isBuffering?ICON_SPIN:(state.playing?ICON_PAUSE_LG:ICON_PLAY_LG);if($("btnPlayPause")._ic!==_ic1){$("btnPlayPause")._ic=_ic1;$("btnPlayPause").innerHTML=_ic1;}
       const _ic2=state.isBuffering?ICON_SPIN:(state.playing?ICON_PAUSE:ICON_PLAY);if($("miniPlayBtn")._ic!==_ic2){$("miniPlayBtn")._ic=_ic2;$("miniPlayBtn").innerHTML=_ic2;}
       $("miniEq").classList.toggle("paused", !state.playing);
