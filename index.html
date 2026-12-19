@@ -7,6 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>12 Ai — کتابخانه صوتی پایه دوازدهم</title>
+  <link rel="preconnect" href="https://pedipro.github.io" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -1970,7 +1971,7 @@ input.seek-range{height:44px!important}
   </div>
 
   <div class="toast" id="toast"></div>
-  <audio id="globalAudio" preload="auto" playsinline></audio>
+  <audio id="globalAudio" preload="metadata" playsinline></audio>
 
   <script>
     // =========================================================================
@@ -2839,9 +2840,9 @@ function lightWords(el,frac,line,now){
 <!-- dars-music-v1 -->
 <!-- dars-fullfix-stage1-v1 dars-speed-v1 dars-lark-player-v1 dars-home-header-v1 dars-p0-fix-v1 -->
 <script id="dars-fastplay-v1">/* preload next track metadata so next voice opens instantly */
-(function(){var a=document.getElementById('globalAudio');if(!a)return;var pre=new Audio();pre.preload='metadata';
-a.addEventListener('playing',function(){try{var q=window.__queue||[];var i=window.__qIndex;if(q[i+1]&&q[i+1].file){pre.src=q[i+1].file;}}catch(e){}});})();
-</script></body>
+(function(){var a=document.getElementById('globalAudio');if(!a)return;var pre=new Audio();pre.preload='auto';
+a.addEventListener('playing',function(){try{var q=window.__queue||[];var i=window.__qIndex;if(q[i+1]&&q[i+1].file){pre.src=q[i+1].file;try{fetch(q[i+1].file,{headers:{Range:'bytes=0-262143'},priority:'low'}).catch(function(){});}catch(e){}}}catch(e){}});})();
+</script><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script><!-- dars-speed2-v1 --></body>
 </html>
 
 <!-- dars-free-access-v1 password entry; aef+download free for everyone -->
