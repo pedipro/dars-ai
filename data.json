@@ -1446,19 +1446,33 @@
            "id": "american-file-1-unit-7-s1",
            "number": 1,
            "title": "🎓 گرامر — Selfies",
-           "description": "گذشته ساده be: was/were و ساخت کلمه · به‌زودی",
-           "audios": [],
-           "type": "grammar",
-           "status": "coming-soon-regenerating"
+           "description": "گذشته ساده be: was/were و ساخت کلمه",
+           "audios": [
+            {
+             "id": "aef1-unit07-grammar",
+             "type": "grammar",
+             "title": "🎓 گرامر — Selfies",
+             "file": "audio/aef1-unit07-grammar.ogg",
+             "duration": 1302
+            }
+           ],
+           "type": "grammar"
           },
           {
            "id": "american-file-1-unit-7-s2",
            "number": 2,
            "title": "📚 واژگان — Wrong name, wrong place",
-           "description": "گذشته ساده فعل‌های باقاعده و عبارت‌های زمان گذشته · به‌زودی",
-           "audios": [],
-           "type": "vocabulary",
-           "status": "coming-soon-regenerating"
+           "description": "گذشته ساده فعل‌های باقاعده و عبارت‌های زمان گذشته",
+           "audios": [
+            {
+             "id": "aef1-unit07-vocab",
+             "type": "vocabulary",
+             "title": "📚 واژگان — Wrong name, wrong place",
+             "file": "audio/aef1-unit07-vocab.ogg",
+             "duration": 1145
+            }
+           ],
+           "type": "vocabulary"
           },
           {
            "id": "american-file-1-unit-7-s3",
