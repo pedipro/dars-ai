@@ -2010,7 +2010,7 @@ input.seek-range{height:44px!important}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261220-streak-flash-v3";
+    const APP_VERSION = "20261220-shab-full-v4";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3443,6 +3443,62 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 @media(max-width:380px){.shab-menu-card .sm-ic{flex-basis:40px;width:40px;height:40px}.shab-tab{padding:7px 11px}}
 </style>
 <!-- dars-shab-sections-v3 -->
+
+<!-- dars-shab-full-v4 -->
+<style id="dars-shab-full-v4-css">
+#shabFull{position:fixed;inset:0;height:100dvh;z-index:990;direction:rtl;background:#07090e;color:#f8fafc;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(28px);transition:opacity .34s cubic-bezier(.22,1,.36,1),transform .34s cubic-bezier(.22,1,.36,1),visibility .34s}
+#shabFull.open{opacity:1;visibility:visible;transform:none}
+.shabfull-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(11,13,19,.96)}
+.shabfull-back{min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#f8fafc;border-radius:999px;padding:8px 16px;font-weight:900;cursor:pointer}
+.shabfull-head h3{margin:0;font-size:17px;font-weight:950}
+.shabfull-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px calc(18px + env(safe-area-inset-bottom));max-width:560px;width:100%;margin:0 auto;box-sizing:border-box}
+#shabFull #shabFlashPanel{display:flex;flex-direction:column;min-height:100%}
+#shabFull #shabStage{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+#shabFull .shab-scene{flex:1 1 auto;min-height:360px}
+#shabFull .shab-card{height:100%;min-height:360px}
+#shabFull .shab-actions{position:sticky;bottom:0;padding:10px 0 2px;background:#07090e}
+#shabFull .shab-voice{min-height:92px}
+.shab-menu-card{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:380px){#shabFull .shab-scene,#shabFull .shab-card{min-height:330px}.shabfull-body{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){#shabFull{transition:none}}
+</style>
+<div id="shabFull" role="dialog" aria-modal="true" aria-label="شب امتحانی" hidden>
+ <div class="shabfull-head"><button class="shabfull-back" id="shabFullBack" type="button">‹ بازگشت</button><h3 id="shabFullTitle"></h3></div>
+ <div class="shabfull-body" id="shabFullBody"></div>
+</div>
+<script id="dars-shab-full-v4-js">
+(function(){
+"use strict";
+var full,body,title,current=null,home=null;
+function haptic(){try{var h=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback;if(h)h.impactOccurred("light")}catch(e){}}
+function openPanel(id,label){
+ full=document.getElementById("shabFull");body=document.getElementById("shabFullBody");title=document.getElementById("shabFullTitle");
+ var panel=document.getElementById(id);if(!full||!panel)return;
+ if(current&&current!==panel)closePanel(true);
+ if(current!==panel){home=panel.parentNode;body.appendChild(panel);current=panel}
+ panel.hidden=false;title.textContent=label;full.hidden=false;body.scrollTop=0;
+ requestAnimationFrame(function(){requestAnimationFrame(function(){full.classList.add("open")})});
+ document.body.style.overflow="hidden";haptic();
+}
+function closePanel(silent){
+ if(!full||!current)return;
+ var panel=current;current=null;
+ full.classList.remove("open");
+ setTimeout(function(){panel.hidden=true;if(home)home.appendChild(panel);full.hidden=true},silent?0:340);
+ if(!silent)haptic();
+}
+document.addEventListener("click",function(e){
+ var f=e.target.closest&&e.target.closest("#shabMenuFlash");
+ var v=e.target.closest&&e.target.closest("#shabMenuVoices");
+ var b=e.target.closest&&e.target.closest("#shabFullBack");
+ if(f){e.preventDefault();openPanel("shabFlashPanel","📝 فلش‌کارت‌های دینی")}
+ else if(v){e.preventDefault();openPanel("shabVoicesPanel","🎧 ویس‌های شب امتحانی")}
+ else if(b){e.preventDefault();closePanel(false)}
+});
+window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
+})();
+</script>
+<!-- /dars-shab-full-v4 -->
 </body>
 </html>
 
