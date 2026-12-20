@@ -2010,7 +2010,7 @@ input.seek-range{height:44px!important}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261220-streak-flash-v2";
+    const APP_VERSION = "20261220-streak-flash-v3";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3182,17 +3182,26 @@ window.__darsStreak={state:function(){return JSON.parse(JSON.stringify(st))},qua
   <div class="shab-sec">درس‌ها به ترتیب امتحان</div>
   <div class="shab-subjects" id="shabSubjects"></div>
   <div id="shabDini">
+   <div class="shab-sec">دین و زندگی ۳ · شب امتحانی</div>
+   <div class="shab-menu">
+    <button class="shab-menu-card" id="shabMenuFlash" type="button"><span class="sm-ic">📝</span><span><b>فلش‌کارت‌ها</b><small>آیه‌ها، نکته‌ها و سؤال‌های پرتکرار · فازبه‌فاز</small></span><span class="sm-go">‹</span></button>
+    <button class="shab-menu-card" id="shabMenuVoices" type="button"><span class="sm-ic">🎧</span><span><b>ویس‌های شب امتحانی</b><small>سؤال‌های پرتکرار و نکته‌های ترم اول</small></span><span class="sm-go">‹</span></button>
+   </div>
+   <div id="shabVoicesPanel" hidden>
    <div class="shab-sec">🎧 ویس‌های شب امتحانی دینی</div>
    <div class="shab-voices">
     <div class="shab-voice"><span class="sv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg></span><div><b>سؤال‌های پرتکرار</b><small>در حال ساخت — از نمونه‌سؤال‌های ترم اول، از صفر با توضیح «چرا این‌طوری»</small></div></div>
     <div class="shab-voice"><span class="sv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg></span><div><b>نکته‌های پرتکرار ترم اول</b><small>در حال ساخت — کامل و جامع، هر اصطلاح همون‌جا توضیح داده می‌شه</small></div></div>
    </div>
+   </div>
+   <div id="shabFlashPanel" hidden>
    <div class="shab-sec">📝 فلش‌کارت‌های دینی</div>
    <div class="shab-tabs" id="shabTabs"></div>
    <div class="shab-phase"><span id="shabPh1">۱ · یادگیری</span><span id="shabPh2">۲ · سنجش خودم</span></div>
    <div class="shab-prog"><i id="shabProgFill"></i></div>
    <div class="shab-meta"><span id="shabCount"></span><span id="shabWrong"></span></div>
    <div id="shabStage"></div>
+   </div>
   </div>
  </div>
 </div>
@@ -3420,6 +3429,20 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 .shab-done{border-color:rgba(255,255,255,.10);background:rgba(255,255,255,.035);border-radius:22px}
 @media(max-width:380px){.shab-card{min-height:310px}.shab-q{font-size:17.5px}.dstreak-msg{white-space:normal}}
 </style>
+
+<style id="dars-shab-sections-v3-css">
+.shab-menu{display:grid;gap:10px}
+.shab-menu-card{display:flex;align-items:center;gap:12px;width:100%;text-align:right;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.035);border-radius:18px;padding:15px 14px;color:#f8fafc;cursor:pointer;min-height:68px;transition:border-color .25s,background .25s,transform .2s}
+.shab-menu-card:active{transform:scale(.985)}
+.shab-menu-card.on{border-color:rgba(232,185,73,.55);background:rgba(232,185,73,.07)}
+.shab-menu-card .sm-ic{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:rgba(232,185,73,.10);font-size:20px}
+.shab-menu-card b{font-size:15.5px}.shab-menu-card small{display:block;color:#94a3b8;font-size:12px;line-height:1.7;margin-top:2px}
+.shab-menu-card .sm-go{margin-inline-start:auto;color:#e8b949;font-size:22px;font-weight:900}
+#shabVoicesPanel,#shabFlashPanel{animation:shabIn2 .35s cubic-bezier(.22,1,.36,1)}
+@media(max-width:430px){.shab-wrap{padding-inline:12px}.shab-menu-card{padding:13px 12px;gap:10px}.shab-face{padding:18px 16px}.shab-actions{gap:8px}.dstreak{padding:10px}}
+@media(max-width:380px){.shab-menu-card .sm-ic{flex-basis:40px;width:40px;height:40px}.shab-tab{padding:7px 11px}}
+</style>
+<!-- dars-shab-sections-v3 -->
 </body>
 </html>
 
