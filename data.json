@@ -1336,28 +1336,49 @@
            "id": "american-file-1-unit-5-s1",
            "number": 1,
            "title": "🎓 گرامر — Vote for me",
-           "description": "can/can't و عبارت‌های فعلی · به‌زودی",
-           "audios": [],
-           "type": "grammar",
-           "status": "coming-soon-regenerating"
+           "description": "can/can't و عبارت‌های فعلی",
+           "audios": [
+            {
+             "id": "aef1-unit05-grammar",
+             "type": "grammar",
+             "title": "🎓 گرامر — Vote for me",
+             "file": "audio/aef1-unit05-grammar.ogg",
+             "duration": 1341
+            }
+           ],
+           "type": "grammar"
           },
           {
            "id": "american-file-1-unit-5-s2",
            "number": 2,
            "title": "📚 واژگان — A quiet life?",
-           "description": "حال استمراری و صدا · به‌زودی",
-           "audios": [],
-           "type": "vocabulary",
-           "status": "coming-soon-regenerating"
+           "description": "حال استمراری و صدا",
+           "audios": [
+            {
+             "id": "aef1-unit05-vocab",
+             "type": "vocabulary",
+             "title": "📚 واژگان — A quiet life?",
+             "file": "audio/aef1-unit05-vocab.ogg",
+             "duration": 1515
+            }
+           ],
+           "type": "vocabulary"
           },
           {
            "id": "american-file-1-unit-5-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — A city for all seasons",
-           "description": "حال ساده یا استمراری؟ آب‌وهوا و فصل‌ها · به‌زودی",
-           "audios": [],
-           "type": "practical",
-           "status": "coming-soon-regenerating"
+           "description": "حال ساده یا استمراری؟ آب‌وهوا و فصل‌ها",
+           "audios": [
+            {
+             "id": "aef1-unit05-practical",
+             "type": "practical",
+             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — A city for all seasons",
+             "file": "audio/aef1-unit05-practical.ogg",
+             "duration": 1549
+            }
+           ],
+           "type": "practical"
           }
          ]
         },
