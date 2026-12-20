@@ -1391,28 +1391,49 @@
            "id": "american-file-1-unit-6-s1",
            "number": 1,
            "title": "🎓 گرامر — A North African story",
-           "description": "ضمیر مفعولی و کلمات داستان · به‌زودی",
-           "audios": [],
-           "type": "grammar",
-           "status": "coming-soon-regenerating"
+           "description": "ضمیر مفعولی و کلمات داستان",
+           "audios": [
+            {
+             "id": "aef1-unit06-grammar",
+             "type": "grammar",
+             "title": "🎓 گرامر — A North African story",
+             "file": "audio/aef1-unit06-grammar.ogg",
+             "duration": 1194
+            }
+           ],
+           "type": "grammar"
           },
           {
            "id": "american-file-1-unit-6-s2",
            "number": 2,
            "title": "📚 واژگان — The second Friday in July",
-           "description": "like + فعل-ing، تاریخ و اعداد ترتیبی · به‌زودی",
-           "audios": [],
-           "type": "vocabulary",
-           "status": "coming-soon-regenerating"
+           "description": "like + فعل-ing، تاریخ و اعداد ترتیبی",
+           "audios": [
+            {
+             "id": "aef1-unit06-vocab",
+             "type": "vocabulary",
+             "title": "📚 واژگان — The second Friday in July",
+             "file": "audio/aef1-unit06-vocab.ogg",
+             "duration": 1342
+            }
+           ],
+           "type": "vocabulary"
           },
           {
            "id": "american-file-1-unit-6-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Making music",
-           "description": "مرور be یا do، موسیقی · به‌زودی",
-           "audios": [],
-           "type": "practical",
-           "status": "coming-soon-regenerating"
+           "description": "مرور be یا do، موسیقی",
+           "audios": [
+            {
+             "id": "aef1-unit06-practical",
+             "type": "practical",
+             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Making music",
+             "file": "audio/aef1-unit06-practical.ogg",
+             "duration": 1054
+            }
+           ],
+           "type": "practical"
           }
          ]
         },
