@@ -1780,14 +1780,12 @@ input.seek-range{height:44px!important}
         <div class="stat-col"><b id="statListenTime">۰ دقیقه</b><span>زمان گوش دادن</span></div>
       </div>
       <section class="dstreak" id="dstreakCard" aria-label="استریک روزانه">
-        <div class="dstreak-hero">
-          <div class="dstreak-flame" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44"><defs><linearGradient id="dstreakGrad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f97316"/><stop offset=".55" stop-color="#e8b949"/><stop offset="1" stop-color="#fde68a"/></linearGradient></defs><path fill="url(#dstreakGrad)" d="M12 2.2c.6 3.4-.7 5.2-2.1 7C8.6 10.9 7.4 12.5 7.4 15a4.9 4.9 0 0 0 9.8 0c0-1.7-.7-3-1.6-4.3-.3 1-.9 1.8-1.9 2.3.5-3.6-.4-7.7-1.7-10.8zM12 22a7.4 7.4 0 0 1-7.4-7.4c0-3.1 1.7-5.4 3.2-7.4C9.4 5 10.9 3 10.7.6c3.4 2.3 5.4 6 5.2 9.9.8-.6 1.4-1.5 1.8-2.6 1.7 1.9 2.7 4.2 2.7 6.7A7.4 7.4 0 0 1 12 22z" opacity=".28"/><path fill="url(#dstreakGrad)" d="M12 2.6c.4 3-.8 4.7-2 6.4C8.8 10.7 7.8 12.2 7.8 14.6a4.4 4.4 0 0 0 8.8 0c0-1.5-.6-2.7-1.4-3.9-.3.9-.8 1.6-1.7 2.1.4-3.3-.3-7-1.5-10.2z"/></svg></div>
-          <div class="dstreak-num" id="dstreakNum">۰</div>
-          <div class="dstreak-label">روز متوالی</div>
-          <p class="dstreak-msg" id="dstreakMsg">امروز ۵ دقیقه گوش بده تا شعله‌ت روشن شه.</p>
+        <div class="dstreak-main">
+          <div class="dstreak-flame" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><defs><linearGradient id="dstreakGrad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f97316"/><stop offset=".55" stop-color="#e8b949"/><stop offset="1" stop-color="#fde68a"/></linearGradient></defs><path fill="url(#dstreakGrad)" d="M12 2.6c.4 3-.8 4.7-2 6.4C8.8 10.7 7.8 12.2 7.8 14.6a4.4 4.4 0 0 0 8.8 0c0-1.5-.6-2.7-1.4-3.9-.3.9-.8 1.6-1.7 2.1.4-3.3-.3-7-1.5-10.2z"/></svg></div>
+          <div class="dstreak-text"><div class="dstreak-line"><b class="dstreak-num" id="dstreakNum">۰</b><span class="dstreak-label">روز متوالی</span><span class="dstreak-best">بهترین رکوردت <b id="dstreakBest">۰ روز</b></span></div>
+          <p class="dstreak-msg" id="dstreakMsg">امروز ۵ دقیقه گوش بده تا شعله‌ت روشن شه.</p></div>
         </div>
         <div class="dstreak-week" id="dstreakWeek" aria-label="فعالیت این هفته"></div>
-        <div class="dstreak-best"><span>بهترین رکوردت</span><b id="dstreakBest">۰ روز</b></div>
       </section>
       <!-- Continue Listening Card -->
       <div class="continue-card" id="continueCard" style="--resume-c:#e8b34b">
@@ -2012,7 +2010,7 @@ input.seek-range{height:44px!important}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261220-shabemtehan-v1";
+    const APP_VERSION = "20261220-streak-flash-v2";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3298,7 +3296,12 @@ function render(){
   '<div class="shab-hint">'+hint+'</div><div class="shab-actions">'+actions+'</div>';
  var card=document.getElementById("shabCard");
  if(state.phase===2){
-  card.addEventListener("click",function(){state.flipped=!state.flipped;haptic();render()});
+  card.addEventListener("click",function(){
+    state.flipped=!state.flipped;haptic();
+    card.classList.remove("enter");card.classList.toggle("flipped",state.flipped);
+    var hintEl=stage.querySelector(".shab-hint");if(hintEl)hintEl.textContent=state.flipped?"صادقانه بگو: درست گفتی یا غلط؟":"بزن روی کارت تا جواب بیاد";
+    ["shabOk","shabBad"].forEach(function(id){var b=document.getElementById(id);if(b)b.disabled=!state.flipped});
+  });
   var ok=document.getElementById("shabOk"),bad=document.getElementById("shabBad");
   if(ok)ok.addEventListener("click",function(){
     delete state.wrong[c.id];state.done++;state.idx++;state.flipped=false;haptic("ok");persist();
@@ -3359,6 +3362,64 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 <!-- /dars-shabemtehan-v1 -->
+
+<!-- dars-streak-flash-v2 -->
+<style id="dars-streak-flash-v2-css">
+/* streak: minimal compact strip */
+.dstreak{margin:0 0 10px;padding:10px 12px 8px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);text-align:right}
+.dstreak-main{display:flex;align-items:center;gap:10px}
+.dstreak-flame{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:rgba(232,185,73,.10);animation:none;filter:none}
+.dstreak-text{flex:1;min-width:0}
+.dstreak-line{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.dstreak-num{font-size:20px;font-weight:900;line-height:1.2;color:#f8fafc}
+.dstreak-label{font-size:12.5px;font-weight:800;color:#e8b949}
+.dstreak-best{margin-inline-start:auto;padding:0;border:0;font-size:11px;color:rgba(255,255,255,.45);display:block}
+.dstreak-best b{color:rgba(255,255,255,.75);font-weight:800}
+.dstreak-msg{margin:1px 0 0;font-size:11.5px;color:rgba(255,255,255,.55);line-height:1.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dstreak-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0 0}
+.dstreak-day{gap:3px;font-size:10px;color:rgba(255,255,255,.42)}
+.dstreak-dot{width:22px;height:22px;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+.dstreak-dot svg{width:11px;height:11px}
+.dstreak-day.done .dstreak-dot{box-shadow:none}
+.dstreak-day.today .dstreak-dot{border-width:1.5px}
+/* shab: premium, quiet surfaces, no slop gradients */
+#shabView{background:#07090e}
+.shab-hero{border-color:rgba(255,255,255,.09);background:rgba(255,255,255,.035);box-shadow:none;border-radius:20px;padding:16px}
+.shab-hero h2{font-size:22px}.shab-hero p{font-size:12.5px;line-height:1.85}
+.shab-count{background:rgba(232,185,73,.10);border-color:rgba(232,185,73,.35);color:#e8b949}
+.shab-subj{border-radius:16px;background:rgba(255,255,255,.03)}
+.shab-subj.active{border-color:rgba(232,185,73,.45);background:rgba(232,185,73,.07)}
+.shab-voice{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);border-radius:16px}
+.shab-tab{min-height:40px;padding:7px 14px;background:transparent}
+.shab-tab.on{background:#f8fafc;color:#0b0f17;border-color:#f8fafc;box-shadow:none}
+.shab-phase{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:3px;gap:3px}
+.shab-phase span{border:0;border-radius:11px;padding:8px 4px}
+.shab-phase span.on{background:#e8b949;color:#171106;box-shadow:none}
+.shab-prog{height:4px;background:rgba(255,255,255,.08)}
+.shab-prog i{background:#e8b949}
+/* flashcard: fix garble — no overflow flattening, real backface, GPU layer */
+.shab-scene{perspective:1200px;-webkit-perspective:1200px}
+.shab-card{min-height:330px;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .62s cubic-bezier(.22,.9,.28,1);will-change:transform}
+.shab-card.enter{animation:shabIn2 .42s cubic-bezier(.22,1,.36,1)}
+@keyframes shabIn2{from{opacity:0}to{opacity:1}}
+.shab-face{overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0);border-radius:22px;padding:20px;border:1px solid rgba(255,255,255,.10);background:#10141d;box-shadow:0 18px 44px rgba(0,0,0,.42)}
+.shab-face::before{content:"";position:absolute;top:0;right:20px;left:20px;height:2px;border-radius:2px;background:#e8b949;opacity:.85}
+.shab-face.back{transform:rotateY(180deg) translateZ(0);border-color:rgba(255,255,255,.10);background:#0e1714}
+.shab-face.back::before{background:#00c2a8}
+.shab-cat{background:transparent;color:#e8b949;border:1px solid rgba(232,185,73,.4);padding:4px 10px;font-size:10.5px;letter-spacing:.02em}
+.shab-face.back .shab-cat{background:transparent;color:#2dd4bf;border-color:rgba(45,212,191,.4)}
+.shab-q{font-size:19px;line-height:1.95;margin-top:16px;letter-spacing:-.01em}
+.shab-a{font-size:15.5px;line-height:2;color:#dbe4f0}
+.shab-note div{border:0;background:rgba(232,185,73,.07);border-radius:14px;padding:11px 13px;color:#f0d48a;font-size:13px}
+.shab-face.back .shab-note div{background:rgba(45,212,191,.07);color:#99e9dc}
+.shab-hint{color:rgba(255,255,255,.42);font-size:11.5px}
+.shab-btn{min-height:52px;border-radius:16px;font-size:15px;background:rgba(255,255,255,.05)}
+.shab-btn.gold{background:#e8b949;box-shadow:none}
+.shab-btn.ok{background:#00c2a8;box-shadow:none}
+.shab-btn.bad{background:transparent;color:#fb7185;border-color:rgba(251,113,133,.45);box-shadow:none}
+.shab-done{border-color:rgba(255,255,255,.10);background:rgba(255,255,255,.035);border-radius:22px}
+@media(max-width:380px){.shab-card{min-height:310px}.shab-q{font-size:17.5px}.dstreak-msg{white-space:normal}}
+</style>
 </body>
 </html>
 
