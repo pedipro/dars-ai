@@ -2012,7 +2012,7 @@ input.seek-range{height:44px!important}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261219-tour-v3-streak";
+    const APP_VERSION = "20261220-shabemtehan-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3105,6 +3105,260 @@ window.__darsStreak={state:function(){return JSON.parse(JSON.stringify(st))},qua
 })();
 </script>
 <!-- dars-streak-v1 --><!-- dars-tour-v3-streak-step -->
+<!-- dars-shabemtehan-v1 -->
+<style id="dars-shabemtehan-v1-css">
+.shab-entry{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;text-align:right;border:1px solid rgba(232,185,73,.45);background:linear-gradient(135deg,rgba(232,185,73,.20),rgba(249,115,22,.10) 55%,rgba(255,255,255,.03));border-radius:20px;padding:16px;margin:0 0 14px;color:#f8fafc;cursor:pointer;min-height:76px;transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s}
+.shab-entry:active{transform:scale(.985)}
+.shab-entry .se-flame{flex:0 0 48px;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle at 50% 75%,rgba(249,115,22,.55),rgba(232,185,73,.18));box-shadow:0 8px 24px rgba(249,115,22,.35)}
+.shab-entry h4{margin:0;font-size:18px;font-weight:900}
+.shab-entry p{margin:3px 0 0;font-size:12.5px;color:#cbd5e1;line-height:1.7}
+.shab-entry .se-chip{margin-inline-start:auto;flex:0 0 auto;background:#e8b949;color:#171106;font-weight:900;font-size:11.5px;border-radius:999px;padding:6px 10px}
+#shabView{position:fixed;inset:0;z-index:980;direction:rtl;background:radial-gradient(620px 420px at 88% -6%,rgba(249,115,22,.20),transparent 62%),radial-gradient(520px 380px at 4% 16%,rgba(232,185,73,.12),transparent 60%),#07090e;color:#f8fafc;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;transform:translateY(26px) scale(.995);transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1),visibility .38s}
+#shabView.open{opacity:1;visibility:visible;transform:none}
+.shab-wrap{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(120px + env(safe-area-inset-bottom))}
+.shab-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.shab-back{min-height:44px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#f8fafc;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer}
+.shab-hero{border:1px solid rgba(232,185,73,.35);border-radius:24px;padding:20px;background:linear-gradient(150deg,rgba(232,185,73,.16),rgba(255,255,255,.03) 60%);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.shab-hero h2{margin:0;font-size:26px;font-weight:950}
+.shab-hero p{margin:8px 0 0;color:#cbd5e1;line-height:1.9;font-size:13.5px}
+.shab-count{display:inline-flex;gap:6px;align-items:center;margin-top:12px;background:rgba(249,115,22,.16);border:1px solid rgba(249,115,22,.45);color:#fdba74;border-radius:999px;padding:6px 12px;font-weight:900;font-size:12.5px}
+.shab-sec{margin:22px 2px 10px;font-size:16px;font-weight:900}
+.shab-subjects{display:grid;gap:10px}
+.shab-subj{display:flex;align-items:center;gap:12px;width:100%;text-align:right;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.045);border-radius:18px;padding:14px;color:#f8fafc;min-height:64px;cursor:pointer;transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s,background .25s}
+.shab-subj:active{transform:scale(.985)}
+.shab-subj.active{border-color:rgba(232,185,73,.55);background:linear-gradient(135deg,rgba(232,185,73,.15),rgba(255,255,255,.03))}
+.shab-subj[disabled]{opacity:.55;cursor:default}
+.shab-subj b{font-size:15.5px}.shab-subj small{display:block;color:#94a3b8;margin-top:2px;font-size:12px;line-height:1.7}
+.shab-subj .sj-chip{margin-inline-start:auto;flex:0 0 auto;font-size:11px;font-weight:900;border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.08);color:#cbd5e1}
+.shab-subj.active .sj-chip{background:#e8b949;color:#171106}
+.shab-voices{display:grid;gap:10px}
+.shab-voice{display:flex;gap:12px;align-items:center;border:1px dashed rgba(232,185,73,.4);background:rgba(232,185,73,.06);border-radius:18px;padding:14px}
+.shab-voice .sv-play{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(232,185,73,.16);color:#e8b949}
+.shab-voice b{font-size:14.5px}.shab-voice small{display:block;color:#94a3b8;font-size:12px;line-height:1.7;margin-top:2px}
+.shab-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.shab-tabs::-webkit-scrollbar{display:none}
+.shab-tab{flex:0 0 auto;min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#cbd5e1;padding:8px 16px;font-weight:800;cursor:pointer;transition:all .3s cubic-bezier(.22,1,.36,1)}
+.shab-tab.on{background:#e8b949;color:#171106;border-color:#e8b949;box-shadow:0 8px 22px rgba(232,185,73,.35)}
+.shab-phase{display:flex;gap:8px;margin:4px 0 12px}
+.shab-phase span{flex:1;text-align:center;font-size:12px;font-weight:900;color:#64748b;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 4px;transition:all .35s cubic-bezier(.22,1,.36,1)}
+.shab-phase span.on{color:#171106;background:linear-gradient(135deg,#f5cf6b,#e8b949);border-color:transparent;box-shadow:0 10px 24px rgba(232,185,73,.30)}
+.shab-prog{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:6px}
+.shab-prog i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#f97316,#e8b949);transition:width .55s cubic-bezier(.22,1,.36,1)}
+.shab-meta{display:flex;justify-content:space-between;color:#94a3b8;font-size:12px;font-weight:700;margin-bottom:12px}
+.shab-scene{perspective:1400px}
+.shab-card{position:relative;min-height:340px;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.85,.25,1.08);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.shab-card.flipped{transform:rotateY(180deg)}
+.shab-card.enter{animation:shabIn .5s cubic-bezier(.22,1,.36,1)}
+@keyframes shabIn{from{opacity:0;transform:translateY(22px) scale(.965)}to{opacity:1;transform:none}}
+.shab-card.flipped.enter{animation:shabInF .5s cubic-bezier(.22,1,.36,1)}
+@keyframes shabInF{from{opacity:0}to{opacity:1}}
+.shab-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;padding:22px;display:flex;flex-direction:column;border:1px solid rgba(232,185,73,.35);background:linear-gradient(160deg,rgba(232,185,73,.14),rgba(16,19,28,.97) 55%);box-shadow:0 30px 70px rgba(0,0,0,.5);overflow-y:auto}
+.shab-face.back{transform:rotateY(180deg);border-color:rgba(0,194,168,.4);background:linear-gradient(160deg,rgba(0,194,168,.13),rgba(16,19,28,.97) 55%)}
+.shab-cat{align-self:flex-start;font-size:11px;font-weight:900;color:#171106;background:#e8b949;border-radius:999px;padding:5px 11px}
+.shab-face.back .shab-cat{background:#00c2a8}
+.shab-q{font-size:20px;font-weight:900;line-height:2;margin:18px 0 0}
+.shab-a{font-size:16.5px;line-height:2.05;margin:14px 0 0;color:#e2e8f0}
+.shab-note{margin-top:auto;padding-top:16px}
+.shab-note div{border-top:1px dashed rgba(255,255,255,.16);padding-top:12px;color:#fcd34d;font-size:13.5px;line-height:1.95}
+.shab-hint{text-align:center;color:#64748b;font-size:12px;margin-top:12px;font-weight:700}
+.shab-actions{display:flex;gap:10px;margin-top:16px}
+.shab-btn{flex:1;min-height:56px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#f8fafc;font-size:16px;font-weight:950;cursor:pointer;transition:transform .2s cubic-bezier(.22,1,.36,1),opacity .25s,box-shadow .25s}
+.shab-btn:active{transform:scale(.97)}
+.shab-btn.gold{background:linear-gradient(135deg,#f5cf6b,#e8b949);color:#171106;border-color:transparent;box-shadow:0 14px 32px rgba(232,185,73,.35)}
+.shab-btn.ok{background:linear-gradient(135deg,#34d399,#00c2a8);color:#04241d;border-color:transparent;box-shadow:0 14px 32px rgba(0,194,168,.30)}
+.shab-btn.bad{background:linear-gradient(135deg,#fb7185,#e11d48);color:#fff;border-color:transparent;box-shadow:0 14px 32px rgba(225,29,72,.30)}
+.shab-btn[disabled]{opacity:.35;pointer-events:none}
+.shab-done{text-align:center;border:1px solid rgba(0,194,168,.45);background:linear-gradient(160deg,rgba(0,194,168,.14),rgba(255,255,255,.03));border-radius:26px;padding:30px 20px;animation:shabIn .5s cubic-bezier(.22,1,.36,1)}
+.shab-done h3{margin:0;font-size:22px;font-weight:950}.shab-done p{color:#cbd5e1;line-height:1.95;font-size:13.5px}
+@media(max-width:380px){.shab-card{min-height:320px}.shab-q{font-size:18px}.shab-hero h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){#shabView,.shab-card,.shab-prog i,.shab-tab,.shab-phase span{transition:none}.shab-card.enter{animation:none}}
+</style>
+<div id="shabView" role="dialog" aria-modal="true" aria-label="شب امتحانی" hidden>
+ <div class="shab-wrap">
+  <div class="shab-top"><button class="shab-back" id="shabBack">‹ بازگشت به ترم اول</button></div>
+  <div class="shab-hero">
+   <h2>🌙 شب امتحانی</h2>
+   <p>فلش‌کارت و ویس شب امتحانی هر درس، به ترتیب امتحان‌ها. اول یاد بگیر، بعد خودت رو بسنج؛ غلط‌ها برمی‌گردن تا درست بشن.</p>
+   <span class="shab-count">🔥 اولین امتحان: دینی · ۵ دی</span>
+  </div>
+  <div class="shab-sec">درس‌ها به ترتیب امتحان</div>
+  <div class="shab-subjects" id="shabSubjects"></div>
+  <div id="shabDini">
+   <div class="shab-sec">🎧 ویس‌های شب امتحانی دینی</div>
+   <div class="shab-voices">
+    <div class="shab-voice"><span class="sv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg></span><div><b>سؤال‌های پرتکرار</b><small>در حال ساخت — از نمونه‌سؤال‌های ترم اول، از صفر با توضیح «چرا این‌طوری»</small></div></div>
+    <div class="shab-voice"><span class="sv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg></span><div><b>نکته‌های پرتکرار ترم اول</b><small>در حال ساخت — کامل و جامع، هر اصطلاح همون‌جا توضیح داده می‌شه</small></div></div>
+   </div>
+   <div class="shab-sec">📝 فلش‌کارت‌های دینی</div>
+   <div class="shab-tabs" id="shabTabs"></div>
+   <div class="shab-phase"><span id="shabPh1">۱ · یادگیری</span><span id="shabPh2">۲ · سنجش خودم</span></div>
+   <div class="shab-prog"><i id="shabProgFill"></i></div>
+   <div class="shab-meta"><span id="shabCount"></span><span id="shabWrong"></span></div>
+   <div id="shabStage"></div>
+  </div>
+ </div>
+</div>
+<script id="dars-shabemtehan-v1-js">
+(function(){
+"use strict";
+var FA=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+var fa=function(v){return String(v).replace(/\d/g,function(d){return FA[+d]})};
+var esc=function(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var haptic=function(k){try{var h=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback;if(h){if(k==="ok")h.notificationOccurred("success");else if(k==="bad")h.notificationOccurred("error");else h.impactOccurred("light")}}catch(e){}};
+/* کارت‌های نمونه — کارت‌های اصلی بعد از خواندن نمونه‌سؤال‌ها جایگزین می‌شوند.
+   برای داده واقعی: window.__SHAB_CARDS یا فایل shab-dini.json کنار index.html */
+var SAMPLE=[
+ {id:"s1",cat:"نکته‌ها",q:"نمونه · توحید در خالقیت یعنی چه؟",a:"یعنی خداوند تنها خالق جهان است و هیچ شریکی در آفرینش ندارد؛ هر موجودی در اصل وجودش نیازمند اوست.",note:"نکته امتحانی: توحید در خالقیت از مراتب توحید نظری است؛ با توحید در ربوبیت (تدبیر جهان) قاطی نکن."},
+ {id:"s2",cat:"آیه‌ها",q:"نمونه · آیه «قُلْ هُوَ اللَّهُ أَحَدٌ» به کدام مرتبه توحید اشاره دارد؟",a:"به یگانگی خداوند و توحید ذاتی؛ یعنی خدا یکی است و شریک و مانند ندارد.",note:"نکته امتحانی: «أَحَد» یعنی یگانه و بی‌همتا؛ «صَمَد» در آیه بعد یعنی بی‌نیاز و مقصود همه نیازها."},
+ {id:"s3",cat:"پرتکرار",q:"نمونه · تفاوت شرک در ربوبیت با شرک در عبادت چیست؟",a:"شرک در ربوبیت یعنی برای خدا در تدبیر جهان شریک قائل شدن؛ شرک در عبادت یعنی پرستش و اطاعت غیر خدا.",note:"نکته امتحانی: اول اعتقادی است، دوم عملی؛ سؤال مقایسه‌ای این دو خیلی پرتکرار است."},
+ {id:"s4",cat:"نکته‌ها",q:"نمونه · «اختیار» انسان چه رابطه‌ای با اراده الهی دارد؟",a:"اختیار انسان در طول اراده خداست، نه در عرض آن؛ خدا خواسته انسان مختار باشد و با انتخاب خودش عمل کند.",note:"نکته امتحانی: «در طول» کلید جواب است؛ یعنی اراده انسان وابسته به اراده خداست، نه رقیب آن."},
+ {id:"s5",cat:"آیه‌ها",q:"نمونه · پیام آیه «إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنْفُسِهِمْ» چیست؟",a:"تغییر سرنوشت یک قوم به تغییر درونی و عمل خودشان وابسته است؛ سنت الهی بر پایه اختیار و مسئولیت انسان است.",note:"نکته امتحانی: این آیه شاهد «سنت تغییر» و نقش اختیار انسان در سرنوشت است."},
+ {id:"s6",cat:"پرتکرار",q:"نمونه · چرا گفته می‌شود جهان در بقا هم نیازمند خداست؟",a:"چون موجودات ممکن‌الوجود در هر لحظه برای ادامه وجود به علت نیاز دارند؛ نیاز به خدا فقط در لحظه آفرینش نیست.",note:"نکته امتحانی: مثال «نور و خورشید» کتاب برای همین نکته است؛ نور در هر لحظه وابسته به منبع است."}
+];
+var SUBJECTS=[
+ {id:"dini",title:"دین و زندگی ۳",sub:"امتحان ۵ دی · فلش‌کارت و ویس شب امتحانی",chip:"۵ دی",on:true},
+ {id:"farsi",title:"فارسی ۳",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"},
+ {id:"arabi",title:"عربی ۳",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"},
+ {id:"zaban",title:"زبان انگلیسی ۳",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"},
+ {id:"hesaban",title:"حسابان ۲",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"},
+ {id:"hendese",title:"هندسه ۳",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"},
+ {id:"gosaste",title:"ریاضیات گسسته",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"},
+ {id:"fizik",title:"فیزیک ۳",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"},
+ {id:"shimi",title:"شیمی ۳",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"},
+ {id:"salamat",title:"سلامت و بهداشت",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"},
+ {id:"hoviyat",title:"هویت اجتماعی",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"}
+];
+var CATS=["همه","آیه‌ها","نکته‌ها","پرتکرار"];
+var cards=(window.__SHAB_CARDS&&window.__SHAB_CARDS.length)?window.__SHAB_CARDS:SAMPLE;
+var KEY="dars-shabemtehan-v1";
+var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+var state={cat:"همه",phase:1,queue:[],idx:0,flipped:false,wrong:{},done:0,total:0,finished:false};
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({wrong:Object.keys(state.wrong),cat:state.cat}))}catch(e){}}
+function pool(){return cards.filter(function(c){return state.cat==="همه"||c.cat===state.cat})}
+function reset(phase){
+ state.phase=phase||1;state.queue=pool().slice();state.idx=0;state.flipped=false;state.done=0;state.total=state.queue.length;state.finished=false;
+ if(state.phase===2){state.wrong={};(saved.wrong||[]).forEach(function(id){if(state.queue.some(function(c){return c.id===id}))state.wrong[id]=1})}
+ render();
+}
+function cur(){return state.queue[state.idx]}
+function renderSubjects(){
+ var box=document.getElementById("shabSubjects");
+ box.innerHTML=SUBJECTS.map(function(s){
+  return '<button class="shab-subj'+(s.on?" active":"")+'" data-sid="'+s.id+'"'+(s.on?"":" disabled")+'>'+
+   '<span><b>'+esc(s.title)+'</b><small>'+esc(s.sub)+'</small></span><span class="sj-chip">'+esc(s.chip)+'</span></button>';
+ }).join("");
+ box.querySelectorAll("[data-sid='dini']").forEach(function(b){b.addEventListener("click",function(){haptic();document.getElementById("shabDini").scrollIntoView({behavior:"smooth",block:"start"})})});
+}
+function renderTabs(){
+ var box=document.getElementById("shabTabs");
+ box.innerHTML=CATS.map(function(c){
+  var n=c==="همه"?cards.length:cards.filter(function(x){return x.cat===c}).length;
+  return '<button class="shab-tab'+(state.cat===c?" on":"")+'" data-cat="'+esc(c)+'">'+esc(c)+' · '+fa(n)+'</button>';
+ }).join("");
+ box.querySelectorAll(".shab-tab").forEach(function(b){b.addEventListener("click",function(){state.cat=b.dataset.cat;persist();haptic();reset(1)})});
+}
+function render(){
+ renderTabs();
+ document.getElementById("shabPh1").className=state.phase===1?"on":"";
+ document.getElementById("shabPh2").className=state.phase===2?"on":"";
+ var stage=document.getElementById("shabStage");
+ var pct=state.total?Math.round(state.done/state.total*100):0;
+ document.getElementById("shabProgFill").style.width=(state.finished?100:pct)+"%";
+ var wrongN=Object.keys(state.wrong).length;
+ document.getElementById("shabWrong").textContent=state.phase===2?("غلط‌های در صف تکرار: "+fa(wrongN)):"";
+ if(state.finished||!cur()){
+  document.getElementById("shabCount").textContent="تمام شد";
+  stage.innerHTML='<div class="shab-done"><h3>'+(state.phase===1?"یادگیری تموم شد 🎉":"آفرین، همه درست شد 🔥")+'</h3><p>'+
+   (state.phase===1?"حالا جواب‌ها می‌رن پشت کارت؛ خودت حدس بزن، بزن روی کارت و بگو درست گفتی یا غلط. غلط‌ها برمی‌گردن تا درست بشن.":"این بخش رو کامل بلدی. می‌تونی یه دور دیگه بزنی یا بری سراغ بخش بعدی.")+
+   '</p><div class="shab-actions">'+(state.phase===1
+     ?'<button class="shab-btn gold" id="shabGoQuiz">شروع سنجش خودم ←</button>'
+     :'<button class="shab-btn gold" id="shabAgain">یه دور دیگه</button>')+'</div></div>';
+  var g=document.getElementById("shabGoQuiz");if(g)g.addEventListener("click",function(){haptic("ok");reset(2)});
+  var a=document.getElementById("shabAgain");if(a)a.addEventListener("click",function(){saved.wrong=[];persist();reset(1)});
+  return;
+ }
+ var c=cur();
+ document.getElementById("shabCount").textContent="کارت "+fa(Math.min(state.done+1,state.total))+" از "+fa(state.total)+(state.phase===1?" · یادگیری":" · سنجش");
+ var front,back,actions,hint;
+ if(state.phase===1){
+  front='<span class="shab-cat">'+esc(c.cat)+'</span><div class="shab-q">'+esc(c.q)+'</div><div class="shab-a">'+esc(c.a)+'</div>'+
+        (c.note?'<div class="shab-note"><div>'+esc(c.note)+'</div></div>':"");
+  back=front;
+  hint="سؤال و جواب رو با هم بخون و یاد بگیر";
+  actions='<button class="shab-btn" id="shabPrev"'+(state.idx===0?" disabled":"")+'>قبلی</button><button class="shab-btn gold" id="shabNext">فهمیدم، بعدی ←</button>';
+ }else{
+  front='<span class="shab-cat">'+esc(c.cat)+'</span><div class="shab-q">'+esc(c.q)+'</div><div class="shab-note"><div>اول تو ذهنت جواب بده، بعد بزن روی کارت 👆</div></div>';
+  back='<span class="shab-cat">جواب</span><div class="shab-a" style="font-size:18px;font-weight:800">'+esc(c.a)+'</div>'+
+       (c.note?'<div class="shab-note"><div>'+esc(c.note)+'</div></div>':"");
+  hint=state.flipped?"صادقانه بگو: درست گفتی یا غلط؟":"بزن روی کارت تا جواب بیاد";
+  actions='<button class="shab-btn bad" id="shabBad"'+(state.flipped?"":" disabled")+'>✕ غلط گفتم</button><button class="shab-btn ok" id="shabOk"'+(state.flipped?"":" disabled")+'>✓ درست گفتم</button>';
+ }
+ stage.innerHTML='<div class="shab-scene"><div class="shab-card enter'+(state.flipped?" flipped":"")+'" id="shabCard" role="button" aria-label="فلش‌کارت">'+
+  '<div class="shab-face">'+front+'</div><div class="shab-face back">'+back+'</div></div></div>'+
+  '<div class="shab-hint">'+hint+'</div><div class="shab-actions">'+actions+'</div>';
+ var card=document.getElementById("shabCard");
+ if(state.phase===2){
+  card.addEventListener("click",function(){state.flipped=!state.flipped;haptic();render()});
+  var ok=document.getElementById("shabOk"),bad=document.getElementById("shabBad");
+  if(ok)ok.addEventListener("click",function(){
+    delete state.wrong[c.id];state.done++;state.idx++;state.flipped=false;haptic("ok");persist();
+    if(state.idx>=state.queue.length)state.finished=true;render();
+  });
+  if(bad)bad.addEventListener("click",function(){
+    state.wrong[c.id]=1;state.queue.push(c);state.total++;state.idx++;state.flipped=false;haptic("bad");persist();render();
+  });
+ }else{
+  document.getElementById("shabNext").addEventListener("click",function(){
+    state.done++;state.idx++;haptic();
+    if(state.idx>=state.queue.length)state.finished=true;render();
+  });
+  var pv=document.getElementById("shabPrev");
+  if(pv)pv.addEventListener("click",function(){if(state.idx>0){state.idx--;state.done=Math.max(0,state.done-1);render()}});
+ }
+}
+function openShab(){
+ var v=document.getElementById("shabView");v.hidden=false;
+ requestAnimationFrame(function(){requestAnimationFrame(function(){v.classList.add("open");v.scrollTop=0})});
+ document.body.style.overflow="hidden";haptic();
+ try{var bb=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.BackButton;if(bb)bb.show()}catch(e){}
+}
+function closeShab(){
+ var v=document.getElementById("shabView");v.classList.remove("open");
+ document.body.style.overflow="";
+ setTimeout(function(){v.hidden=true},400);haptic();
+}
+function injectEntry(){
+ var list=document.getElementById("chapterList");
+ if(!list||document.getElementById("shabEntry"))return;
+ var hero=document.getElementById("courseHero");
+ if(!hero||hero.textContent.indexOf("ترم اول")<0)return;
+ var b=document.createElement("button");
+ b.id="shabEntry";b.className="shab-entry";b.type="button";
+ b.innerHTML='<span class="se-flame"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2.6c.4 3-.8 4.7-2 6.4C8.8 10.7 7.8 12.2 7.8 14.6a4.4 4.4 0 0 0 8.8 0c0-1.5-.6-2.7-1.4-3.9-.3.9-.8 1.6-1.7 2.1.4-3.3-.3-7-1.5-10.2z"/></svg></span>'+
+  '<span><h4>🌙 شب امتحانی</h4><p>فلش‌کارت و ویس شب امتحانی · اول دینی، امتحان ۵ دی</p></span><span class="se-chip">شروع ←</span>';
+ b.addEventListener("click",openShab);
+ list.insertBefore(b,list.firstChild);
+}
+function init(){
+ renderSubjects();
+ if(saved.cat&&CATS.indexOf(saved.cat)>=0)state.cat=saved.cat;
+ reset(1);
+ document.getElementById("shabBack").addEventListener("click",closeShab);
+ var feat=document.getElementById("featuredTerm1");
+ if(feat)feat.addEventListener("click",function(){setTimeout(injectEntry,60);setTimeout(injectEntry,400)});
+ var list=document.getElementById("chapterList");
+ if(list&&window.MutationObserver){new MutationObserver(function(){injectEntry()}).observe(list,{childList:true})}
+ injectEntry();
+ /* داده واقعی کارت‌ها اگر فایلش باشد، بدون تغییر کد جایگزین نمونه می‌شود */
+ try{fetch("shab-dini.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+   var arr=d&&(d.cards||d);if(arr&&arr.length){cards=arr;reset(1)}
+ }).catch(function(){})}catch(e){}
+ window.__shab={open:openShab,close:closeShab,setCards:function(a){if(a&&a.length){cards=a;reset(1)}},state:function(){return{phase:state.phase,cat:state.cat,total:state.total,done:state.done,wrong:Object.keys(state.wrong)}}};
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+<!-- /dars-shabemtehan-v1 -->
 </body>
 </html>
 
