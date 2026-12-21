@@ -1741,7 +1741,7 @@ input.seek-range{height:44px!important}
 #lyricsView #lyrLines.lyr-fa .lyr-line{direction:rtl!important;text-align:right!important}
 #lyricsView #btnPlayPause{width:56px!important;height:56px!important;min-width:48px!important;min-height:48px!important}
 #lyricsView #timeElapsed,#lyricsView #timeRemain{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-</style><style id="pedilearn-profile-v1">.pl-profile{display:flex;align-items:center;gap:8px;min-width:0;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:4px 10px 4px 5px}.pl-avatar{position:relative;width:34px;height:34px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#e8b949,#f97316);color:#14100a;font-weight:900;font-size:15px;box-shadow:0 0 0 2px rgba(232,185,73,.35)}.pl-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pl-profile-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}.pl-profile-text b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw}.pl-profile-text bdi{font-size:10.5px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw}</style><style id="pedilearn-guard-v3">
+</style><style id="pedilearn-profile-v1">.pl-profile{display:flex;align-items:center;gap:8px;min-width:0;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:4px 10px 4px 5px}.pl-avatar{position:relative;width:34px;height:34px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#e8b949,#f97316);color:#14100a;font-weight:900;font-size:15px;box-shadow:0 0 0 2px rgba(232,185,73,.35)}.pl-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pl-profile-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}.pl-profile-text b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw}.pl-profile-text bdi{font-size:10.5px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw}</style><style id="pedilearn-guard-api-v1">
 #plGuard{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom));background:radial-gradient(130% 80% at 50% -10%,rgba(232,185,73,.20) 0%,rgba(232,185,73,0) 55%),radial-gradient(120% 90% at 50% 0%,#1b1e30 0%,#06070d 64%);font-family:inherit;overflow-y:auto}
 #plGuard[hidden]{display:none}
 .pl-guard-card{position:relative;width:100%;max-width:372px;background:linear-gradient(168deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 46%),linear-gradient(165deg,#1a1d2c,#0d0f18 64%);border:1px solid rgba(232,185,73,.42);border-radius:30px;padding:26px 22px 20px;text-align:center;box-shadow:0 36px 90px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.09);animation:plGuardIn .55s cubic-bezier(.22,1,.36,1)}
@@ -3764,6 +3764,11 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
   /* Guard v3: token is 15-min, URL-only, NEVER cached. Leaving the
      channel revokes it (bot publishes revoked.json); re-checked on
      every open, foreground return, and every 45s while open. */
+  /* pedilearn-guard-api-v1: live membership check (Gemini spec).
+     Set PL_GUARD_API to the public HTTPS guard endpoint; when set it is
+     the primary gate (live getChatMember on every open/foreground/45s,
+     both menu and old inline buttons). Empty = ECDSA token fallback. */
+  var PL_GUARD_API="";
   var PUB="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZWwJIbvGkL/CJD893QSzyF8A3Otd/Zn3iaYvrcbbrmo9mFIlpNvTR4JtBR3qUPdIqzzzRSszhg8G2L19vHyfEg==";
   try{localStorage.removeItem("pedilearn-member-token-v1")}catch(e){} /* kill old 72h cached tokens */
   var guard=document.getElementById("plGuard");
@@ -3859,6 +3864,18 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
       return ok?{uid:uid,iat:iat,exp:exp}:null;
     }catch(e){return null;}
   }
+  async function liveVerify(){
+    try{
+      var t=tg(); var init=(t&&t.initData)||"";
+      if(!init){try{init=new URLSearchParams(location.hash.slice(1)).get("tgWebAppData")||""}catch(e){}}
+      if(!init)return null;
+      var ctl=new AbortController(); setTimeout(function(){ctl.abort()},8000);
+      var r=await fetch(PL_GUARD_API+"/api/verify-member",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({init_data:init}),signal:ctl.signal});
+      if(!r.ok)return null;
+      var d=await r.json();
+      return d.ok===true?true:(d.ok===false?false:null);
+    }catch(e){return null;}
+  }
   var checking=false;
   async function check(retries){
     if(checking)return;
@@ -3868,6 +3885,12 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
       var urlTok=params.get("pl_t");
       var user=resolveUser();
       showHello(user);
+      if(PL_GUARD_API&&user&&user.id){
+        var live=await liveVerify();
+        if(live===true){unlock({uid:String(user.id),iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+900});return;}
+        if(live===false){lockLeft();return;}
+        /* live===null: API unreachable -> fall through to token guard */
+      }
       var sess=await verifyToken(urlTok,user);
       if(sess){
         if(await isRevoked(sess.uid,sess.iat)){lockLeft();return;}
@@ -3889,6 +3912,11 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
     }finally{checking=false;}
   }
   async function revalidate(fromBackground){
+    if(PL_GUARD_API&&window.__pedilearnGuard.verified){
+      var live=await liveVerify();
+      if(live===false){lockLeft();return;}
+      if(live===true)return;
+    }
     if(!window.__pedilearnGuard.verified||!session){check(2);return;}
     if(await isRevoked(session.uid,session.iat)){lockLeft();return;}
     /* token expired while the app sat in background (e.g. user went to
