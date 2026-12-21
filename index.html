@@ -1729,8 +1729,39 @@ input.seek-range{height:44px!important}
 #lyricsView #lyrLines.lyr-fa .lyr-line{direction:rtl!important;text-align:right!important}
 #lyricsView #btnPlayPause{width:56px!important;height:56px!important;min-width:48px!important;min-height:48px!important}
 #lyricsView #timeElapsed,#lyricsView #timeRemain{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-</style><style id="pedilearn-profile-v1">.pl-profile{display:flex;align-items:center;gap:8px;min-width:0;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:4px 10px 4px 5px}.pl-avatar{position:relative;width:34px;height:34px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#e8b949,#f97316);color:#14100a;font-weight:900;font-size:15px;box-shadow:0 0 0 2px rgba(232,185,73,.35)}.pl-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pl-profile-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}.pl-profile-text b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw}.pl-profile-text bdi{font-size:10.5px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw}</style></head>
+</style><style id="pedilearn-profile-v1">.pl-profile{display:flex;align-items:center;gap:8px;min-width:0;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:4px 10px 4px 5px}.pl-avatar{position:relative;width:34px;height:34px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#e8b949,#f97316);color:#14100a;font-weight:900;font-size:15px;box-shadow:0 0 0 2px rgba(232,185,73,.35)}.pl-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pl-profile-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}.pl-profile-text b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw}.pl-profile-text bdi{font-size:10.5px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw}</style><style id="pedilearn-guard-v1">
+#plGuard{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(120% 90% at 50% 0%,#1a1d2e 0%,#07080f 62%);font-family:inherit}
+#plGuard[hidden]{display:none}
+.pl-guard-card{width:100%;max-width:370px;background:linear-gradient(165deg,#191c29,#0f1119 62%);border:1px solid rgba(232,185,73,.4);border-radius:28px;padding:30px 22px 22px;text-align:center;box-shadow:0 34px 80px rgba(0,0,0,.7)}
+.pl-guard-icon{width:70px;height:70px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;font-size:32px;background:rgba(232,185,73,.13);border:1px solid rgba(232,185,73,.4)}
+.pl-guard-card h2{font-size:21px;font-weight:900;margin:0 0 10px;color:#f8fafc}
+.pl-guard-card p{font-size:14px;line-height:2;color:rgba(248,250,252,.75);margin:0 0 18px}
+.pl-guard-card p b{color:#e8b949}
+.pl-guard-btn{display:block;width:100%;border:none;border-radius:16px;padding:15px;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer;min-height:52px;margin-bottom:10px;box-sizing:border-box;text-decoration:none}
+.pl-guard-btn:active{transform:scale(.98)}
+.pl-guard-main{background:linear-gradient(135deg,#f5c451,#e8b949);color:#0b0f17;box-shadow:0 10px 26px rgba(232,185,73,.32)}
+.pl-guard-ghost{background:rgba(255,255,255,.06);color:#f8fafc;border:1px solid rgba(255,255,255,.15)}
+.pl-guard-note{font-size:12px;color:rgba(248,250,252,.45);line-height:1.9;margin-top:4px}
+.pl-guard-spin{width:34px;height:34px;margin:0 auto 14px;border-radius:50%;border:3px solid rgba(232,185,73,.25);border-top-color:#e8b949;animation:plGuardSpin .8s linear infinite}
+@keyframes plGuardSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.pl-guard-spin{animation:none}}
+</style></head>
 <body>
+<!-- pedilearn-guard-v1: content locked until bot-issued signed membership token verifies -->
+<div id="plGuard" role="alertdialog" aria-modal="true" aria-labelledby="plGuardTitle">
+  <div class="pl-guard-card">
+    <div class="pl-guard-spin" id="plGuardSpin"></div>
+    <div class="pl-guard-icon" id="plGuardIcon" hidden>📣</div>
+    <h2 id="plGuardTitle">در حال بررسی عضویت…</h2>
+    <p id="plGuardText">یه لحظه صبر کن، عضویتت تو کانال <b>@pedilearn</b> بررسی می‌شه.</p>
+    <div id="plGuardActions" hidden>
+      <button type="button" class="pl-guard-btn pl-guard-main" id="plGuardJoin">📣 عضویت در کانال PediLearn</button>
+      <button type="button" class="pl-guard-btn pl-guard-ghost" id="plGuardVerify">✅ عضو شدم، بررسی کن</button>
+      <div class="pl-guard-note">بعد از بررسی، بات دکمه «📚 درس‌های من» رو برات می‌فرسته؛ از همون دکمه باز کن تا درس‌ها باز بشن 🔥</div>
+    </div>
+  </div>
+</div>
+<script>document.documentElement.style.overflow='hidden';</script>
   <!-- MAIN APP SHELL
        ============================================================ -->
   <div class="app-frame">
@@ -1995,7 +2026,7 @@ input.seek-range{height:44px!important}
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261222-pedilearn-referral-v1";
+    const APP_VERSION = "20261222-pedilearn-guard-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3656,6 +3687,76 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
 })();
 </script>
 <!-- /pedilearn-referral-v1 -->
+<!-- pedilearn-guard-v1 script -->
+<script>
+(function(){
+  "use strict";
+  var PUB="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZWwJIbvGkL/CJD893QSzyF8A3Otd/Zn3iaYvrcbbrmo9mFIlpNvTR4JtBR3qUPdIqzzzRSszhg8G2L19vHyfEg==";
+  var KEY="pedilearn-member-token-v1";
+  var guard=document.getElementById("plGuard");
+  var tg=window.Telegram&&window.Telegram.WebApp;
+  var user=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+  window.__pedilearnGuard={verified:false};
+  function b64u(s){s=String(s).replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bin=atob(s),out=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
+  function lock(title,text){
+    document.getElementById("plGuardSpin").hidden=true;
+    document.getElementById("plGuardIcon").hidden=false;
+    document.getElementById("plGuardTitle").textContent=title;
+    document.getElementById("plGuardText").innerHTML=text;
+    document.getElementById("plGuardActions").hidden=false;
+    guard.hidden=false;
+    document.documentElement.style.overflow="hidden";
+    var a=document.getElementById("globalAudio"); if(a&&!a.paused)a.pause();
+    try{tg&&tg.HapticFeedback.notificationOccurred("warning")}catch(e){}
+  }
+  function unlock(){
+    window.__pedilearnGuard.verified=true;
+    guard.hidden=true;
+    document.documentElement.style.overflow="";
+  }
+  function openTg(url){ if(tg&&tg.openTelegramLink)tg.openTelegramLink(url); else window.open(url,"_blank"); }
+  document.getElementById("plGuardJoin").addEventListener("click",function(){openTg("https://t.me/pedilearn");});
+  document.getElementById("plGuardVerify").addEventListener("click",function(){openTg("https://t.me/pedi12xbot?start=verify");});
+  // Nothing plays while locked, even via keyboard/media keys.
+  document.addEventListener("play",function(e){
+    if(!window.__pedilearnGuard.verified&&e.target&&e.target.tagName==="AUDIO"){e.target.pause();}
+  },true);
+  async function verifyToken(tok){
+    if(!tok||!user||!user.id)return false;
+    var parts=String(tok).split(".");
+    if(parts.length!==3)return false;
+    var uid=parts[0],exp=parseInt(parts[1],10);
+    if(uid!==String(user.id))return false;
+    if(!exp||exp*1000<=Date.now())return false;
+    try{
+      var key=await crypto.subtle.importKey("spki",b64u(PUB),{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+      return await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},key,b64u(parts[2]),
+        new TextEncoder().encode("pedilearn-member:"+uid+":"+parts[1]));
+    }catch(e){return false;}
+  }
+  (async function(){
+    var params=new URLSearchParams(location.search);
+    var urlTok=params.get("pl_t");
+    var stored=null; try{stored=localStorage.getItem(KEY)}catch(e){}
+    var candidates=[urlTok,stored].filter(Boolean);
+    for(var i=0;i<candidates.length;i++){
+      if(await verifyToken(candidates[i])){
+        try{localStorage.setItem(KEY,candidates[i])}catch(e){}
+        if(urlTok){params.delete("pl_t");history.replaceState(null,"",location.pathname+(params.toString()?"?"+params.toString():"")+location.hash);}
+        unlock(); return;
+      }
+    }
+    try{localStorage.removeItem(KEY)}catch(e){}
+    if(!user||!user.id){
+      lock("از داخل بات باز کن 🎧","PediLearn فقط از داخل تلگرام و بات <b>@pedi12xbot</b> باز می‌شه؛ اونجا عضویتت تو کانال <b>@pedilearn</b> بررسی می‌شه.");
+    }else if(candidates.length){
+      lock("اعتبار بررسیت تموم شده ⏰","برای ادامه، هنوز باید عضو کانال <b>@pedilearn</b> باشی. روی «✅ عضو شدم، بررسی کن» بزن تا بات دوباره بررسی کنه و درس‌ها باز بشن.");
+    }else{
+      lock("اول عضو کانال شو 📣","برای استفاده از PediLearn باید عضو کانال رسمی <b>@pedilearn</b> باشی. عضو شو، بعد روی «✅ عضو شدم، بررسی کن» بزن تا درس‌ها برات باز بشن 🔥");
+    }
+  })();
+})();
+</script>
 </body>
 </html>
 
