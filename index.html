@@ -7,6 +7,14 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>pedilearn — کتابخانه صوتی دهم، یازدهم و دوازدهم</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>/* pedilearn-profile-fix-v2: resolve Telegram user via SDK, hash initData, or cache */
+  (function(){function fromHash(){try{var h=new URLSearchParams(location.hash.slice(1));var d=h.get("tgWebAppData");if(!d)return null;var u=new URLSearchParams(d).get("user");return u?JSON.parse(u):null}catch(e){return null}}
+  var u=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user)||fromHash()||null;
+  if(u&&u.id){try{localStorage.setItem("pedilearn-profile-v2",JSON.stringify({id:u.id,first_name:u.first_name||"",last_name:u.last_name||"",username:u.username||"",photo_url:u.photo_url||""}))}catch(e){}}
+  else{try{u=JSON.parse(localStorage.getItem("pedilearn-profile-v2")||"null")}catch(e){u=null}}
+  window.__plTgUser=u;try{Telegram.WebApp.ready()}catch(e){}})();
+  </script>
   <link rel="preconnect" href="https://pedipro.github.io" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1745,6 +1753,34 @@ input.seek-range{height:44px!important}
 .pl-guard-spin{width:34px;height:34px;margin:0 auto 14px;border-radius:50%;border:3px solid rgba(232,185,73,.25);border-top-color:#e8b949;animation:plGuardSpin .8s linear infinite}
 @keyframes plGuardSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.pl-guard-spin{animation:none}}
+</style><style id="pedilearn-home-clean-v2">
+.topbar-lark{height:auto!important;min-height:48px;padding:2px 0}
+.pl-profile{max-width:52vw;padding:4px 12px 4px 5px}
+.pl-avatar{width:36px;height:36px}
+.pl-profile-text b{font-size:13px;max-width:34vw}
+.pl-profile-text bdi:empty{display:none}
+.top-actions{gap:7px}
+.top-actions .icon-circle,.top-actions .dtour-help{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}
+.notes-chip{height:40px!important;min-height:40px!important;padding:0 11px!important}
+.pl-header{justify-content:center!important;margin:10px 0 10px!important}
+.pl-brand-center{justify-content:center}
+.pl-brand-center h1{font-size:27px!important;font-weight:950;letter-spacing:-.5px;line-height:1.1}
+.pl-brand-center h1 span{color:#e8b949}
+.pl-switch-row{display:flex;gap:9px;margin:0 0 12px}
+.pl-switch-row .pl-switch{flex:1;justify-content:center;min-height:48px;font-size:14px;border-radius:16px;background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.13);color:#f8fafc}
+.pl-switch-row .pl-switch small{font-size:11px;font-weight:700;color:#e8b949}
+.pl-menu{margin-top:-4px}
+.stats-glass{padding:12px 6px}
+.stat-col b{line-height:1.5}
+.pl-grades .sec-head{margin-top:16px!important}
+.pl-grade-grid{gap:8px}
+.pl-grade{min-height:76px!important;padding:11px 6px 10px!important;border-radius:17px;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.11)}
+.pl-grade b{font-size:16px!important}
+.pl-grade small{font-size:10.5px!important;line-height:1.6;margin-top:3px;white-space:nowrap}
+.pl-grade span{margin-top:6px;background:rgba(255,255,255,.09);color:#cbd5e1}
+.pl-grade span.pl-ready{background:#e8b949;color:#171106}
+.pl-grade.on{background:linear-gradient(160deg,rgba(232,185,73,.16),rgba(255,255,255,.03) 65%);border-color:rgba(232,185,73,.55)}
+@media(max-width:380px){.pl-profile{max-width:48vw}.pl-brand-center h1{font-size:24px!important}}
 </style></head>
 <body>
 <!-- pedilearn-guard-v1: content locked until bot-issued signed membership token verifies -->
@@ -1775,10 +1811,12 @@ input.seek-range{height:44px!important}
         </div>
       </div>
       <header class="brand-hero brand-compact pl-header">
-        <button type="button" class="pl-switch" id="plSwitchGrade" aria-haspopup="true" aria-label="انتخاب پایه"><span id="plGradeLabel">دوازدهم</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="pl-brand-center"><img class="brand-logo" src="covers/header.webp" alt="pedilearn" /><div><h1 dir="ltr">pedilearn</h1><p class="brand-sub" id="plBrandSub">پایه دوازدهم · ریاضی‌فیزیک</p></div></div>
-        <button type="button" class="pl-switch" id="plSwitchTrack" aria-haspopup="true" aria-label="انتخاب رشته"><span id="plTrackLabel">ریاضی</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="pl-brand-center"><h1 dir="ltr">pedi<span>learn</span></h1><p class="brand-sub" id="plBrandSub" hidden>پایه دوازدهم · ریاضی‌فیزیک</p></div>
       </header>
+      <div class="pl-switch-row" role="group" aria-label="پایه و رشته">
+        <button type="button" class="pl-switch" id="plSwitchGrade" aria-haspopup="true" aria-label="انتخاب پایه"><small>پایه</small><span id="plGradeLabel">دوازدهم</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" class="pl-switch" id="plSwitchTrack" aria-haspopup="true" aria-label="انتخاب رشته"><small>رشته</small><span id="plTrackLabel">ریاضی</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
       <div class="pl-menu" id="plMenu" hidden role="menu" aria-label="انتخاب"></div>
       <div class="stats-glass">
         <div class="stat-col"><b id="statTotalVoices">۰</b><span>ویس آماده</span></div>
@@ -1812,9 +1850,9 @@ input.seek-range{height:44px!important}
       <section class="pl-grades" aria-label="پایه‌ها">
         <div class="sec-head" style="margin-top:18px"><div class="sec-title">پایه‌ها</div></div>
         <div class="pl-grade-grid">
-          <button type="button" class="pl-grade" data-pl-grade="10"><b>دهم</b><small>ریاضی · تجربی · انسانی</small><span>به‌زودی</span></button>
-          <button type="button" class="pl-grade" data-pl-grade="11"><b>یازدهم</b><small>ریاضی · تجربی · انسانی</small><span>به‌زودی</span></button>
-          <button type="button" class="pl-grade" data-pl-grade="12"><b>دوازدهم</b><small>ریاضی · تجربی · انسانی</small><span>به‌زودی</span></button>
+          <button type="button" class="pl-grade" data-pl-grade="10"><b>دهم</b><small>سه رشته</small><span>به‌زودی</span></button>
+          <button type="button" class="pl-grade" data-pl-grade="11"><b>یازدهم</b><small>سه رشته</small><span>به‌زودی</span></button>
+          <button type="button" class="pl-grade" data-pl-grade="12"><b>دوازدهم</b><small>ریاضی آماده</small><span class="pl-ready">✅ آماده</span></button>
         </div>
       </section>
 
@@ -2026,13 +2064,13 @@ input.seek-range{height:44px!important}
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261222-pedilearn-guard-v1";
+    const APP_VERSION = "20261222-pedilearn-home-clean-v2";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
     const fmtSpeed=(r)=>toFa(r)+"×";
     const LOCKED_COURSES = new Set(["american-file-1","american-file-2","american-file-3"]);
-    const TG_USER = window.Telegram?.WebApp?.initDataUnsafe?.user || null;
+    const TG_USER = window.__plTgUser || window.Telegram?.WebApp?.initDataUnsafe?.user || null;
     const normUser=(v)=>(v||"").trim().replace(/^@/,"").toLowerCase();
     let savedAuthUser="";
     const IS_OWNER = OWNER_USERNAMES.has(normUser(TG_USER?.username) || normUser(savedAuthUser)); // re-evaluated every load, guest state never cached
@@ -2766,7 +2804,7 @@ function lightWords(el,frac,line,now){
 
     // pedilearn-nopassword-v1: no lock screen
     function applyUser(u) {
-      $("activeUserLabel").textContent = (!u||u.trim()==="مهمان")?"مهمان":`@${u.trim().replace(/^@/, "")}`;
+      $("activeUserLabel").textContent = (!u||u.trim()==="مهمان")?"":(u.trim().startsWith("id")?"":`@${u.trim().replace(/^@/, "")}`);
     }
 
     // Keyboard & Telegram BackButton
@@ -3532,7 +3570,7 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
   var g=e.target.closest&&e.target.closest("[data-pl-grade]");
   var t=e.target.closest&&e.target.closest("[data-pl-track]");
   var b=e.target.closest&&e.target.closest("#plGradeBack");
-  if(g){e.preventDefault();open(g.dataset.plGrade)}
+  if(g){/* switcher handler switches grade; no empty overlay */}
   else if(b){e.preventDefault();close()}
   else if(t){e.preventDefault();try{Telegram.WebApp.HapticFeedback.notificationOccurred("warning")}catch(e){}}
  });
@@ -3641,7 +3679,7 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
 <script>
 (function(){
   var FREE_LIMIT=20*60, KEY="pedilearn-free-seconds-v1", UNLOCK_KEY="pedilearn-unlocked-v1";
-  var tg=window.Telegram&&window.Telegram.WebApp, user=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+  var tg=window.Telegram&&window.Telegram.WebApp, user=window.__plTgUser||(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user);
   var owners={"ffffhje":1,"xqen10":1};
   var isOwner=!!(user&&owners[String(user.username||"").toLowerCase()]);
   try{
@@ -3695,7 +3733,7 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
   var KEY="pedilearn-member-token-v1";
   var guard=document.getElementById("plGuard");
   var tg=window.Telegram&&window.Telegram.WebApp;
-  var user=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+  var user=window.__plTgUser||(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user);
   window.__pedilearnGuard={verified:false};
   function b64u(s){s=String(s).replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bin=atob(s),out=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
   function lock(title,text){
