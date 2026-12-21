@@ -1770,10 +1770,12 @@ input.seek-range{height:44px!important}
           <button class="icon-circle" id="btnLockNow" aria-label="قفل" title="قفل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
         </div>
       </div>
-      <header class="brand-hero brand-compact">
-        <img class="brand-logo" src="covers/header.webp" alt="pedilearn" />
-        <div><h1 dir="ltr">pedilearn</h1><p class="brand-sub">دهم · یازدهم · دوازدهم — ریاضی، تجربی، انسانی</p></div>
+      <header class="brand-hero brand-compact pl-header">
+        <button type="button" class="pl-switch" id="plSwitchGrade" aria-haspopup="true" aria-label="انتخاب پایه"><span id="plGradeLabel">دوازدهم</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="pl-brand-center"><img class="brand-logo" src="covers/header.webp" alt="pedilearn" /><div><h1 dir="ltr">pedilearn</h1><p class="brand-sub" id="plBrandSub">پایه دوازدهم · ریاضی‌فیزیک</p></div></div>
+        <button type="button" class="pl-switch" id="plSwitchTrack" aria-haspopup="true" aria-label="انتخاب رشته"><span id="plTrackLabel">ریاضی</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
       </header>
+      <div class="pl-menu" id="plMenu" hidden role="menu" aria-label="انتخاب"></div>
       <div class="stats-glass">
         <div class="stat-col"><b id="statTotalVoices">۰</b><span>ویس آماده</span></div>
         <div class="stat-col"><b id="statDoneVoices">۰</b><span>شنیده‌شده</span></div>
@@ -2021,7 +2023,7 @@ input.seek-range{height:44px!important}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261221-pedilearn-grades-v1";
+    const APP_VERSION = "20261221-pedilearn-switcher-v2";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3582,6 +3584,74 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
 })();
 </script>
 <!-- /dars-pedilearn-grades-v1 -->
+
+<!-- dars-pedilearn-switcher-v2 : header-corner grade/track switchers; switching changes home content -->
+<style id="dars-pedilearn-switcher-v2-css">
+.pl-header{justify-content:space-between!important;gap:8px!important}
+.pl-brand-center{display:flex;align-items:center;gap:10px;min-width:0}
+.pl-switch{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(232,185,73,.45);background:rgba(232,185,73,.12);color:#f2cb80;border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;touch-action:manipulation;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s}
+.pl-switch:active{transform:scale(.96)}
+.pl-menu{display:flex;gap:8px;margin:0 0 12px;padding:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);border-radius:18px;animation:plMenuIn .32s cubic-bezier(.22,1,.36,1)}
+.pl-menu[hidden]{display:none!important}
+@keyframes plMenuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.pl-opt{flex:1;min-height:48px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#cbd5e1;border-radius:14px;font:inherit;font-weight:900;cursor:pointer;touch-action:manipulation}
+.pl-opt.on{background:#e8b949;color:#171106;border-color:#e8b949;box-shadow:0 10px 24px rgba(232,185,73,.30)}
+.pl-grade.on{border-color:#e8b949;box-shadow:0 0 0 2px rgba(232,185,73,.45),0 14px 34px rgba(232,185,73,.18)}
+.pl-empty{border:1px dashed rgba(232,185,73,.45);background:linear-gradient(160deg,rgba(232,185,73,.10),rgba(255,255,255,.03) 60%);border-radius:22px;padding:28px 18px;text-align:center;margin:16px 0}
+.pl-empty[hidden]{display:none!important}
+.pl-empty h3{margin:0;font-size:20px;font-weight:950}.pl-empty p{color:#94a3b8;line-height:1.9;font-size:13.5px;margin:8px 0 0}
+.pl-empty .pl-chip2{display:inline-block;margin-top:12px;background:#e8b949;color:#171106;font-weight:900;font-size:11.5px;border-radius:999px;padding:5px 12px}
+@media(max-width:380px){.pl-switch{padding:8px 9px;font-size:12px}.pl-brand-center{gap:7px}.brand-sub{font-size:11px!important}}
+@media(prefers-reduced-motion:reduce){.pl-menu{animation:none}.pl-switch{transition:none}}
+</style>
+<script>
+(function(){
+ var GRADES=[["10","دهم"],["11","یازدهم"],["12","دوازدهم"]];
+ var TRACKS=[["riazi","ریاضی","ریاضی‌فیزیک"],["tajrobi","تجربی","علوم تجربی"],["ensani","انسانی","علوم انسانی"]];
+ var grade=localStorage.getItem("pedilearn-grade")||"12";
+ var track=localStorage.getItem("pedilearn-track")||"riazi";
+ if(!GRADES.some(function(g){return g[0]===grade}))grade="12";
+ if(!TRACKS.some(function(t){return t[0]===track}))track="riazi";
+ var menu=document.getElementById("plMenu");
+ var empty=document.createElement("div");empty.className="pl-empty";empty.id="plEmpty";empty.hidden=true;
+ var feat=document.getElementById("featuredTerm1");
+ if(feat&&feat.parentNode)feat.parentNode.insertBefore(empty,feat);
+ function gName(){return GRADES.find(function(g){return g[0]===grade})[1]}
+ function tName(){return TRACKS.find(function(t){return t[0]===track})}
+ function apply(){
+  localStorage.setItem("pedilearn-grade",grade);localStorage.setItem("pedilearn-track",track);
+  document.getElementById("plGradeLabel").textContent=gName();
+  document.getElementById("plTrackLabel").textContent=tName()[1];
+  document.getElementById("plBrandSub").textContent="پایه "+gName()+" · "+tName()[2];
+  document.querySelectorAll("[data-pl-grade]").forEach(function(el){el.classList.toggle("on",el.dataset.plGrade===grade)});
+  var real=(grade==="12"&&track==="riazi");
+  var head=document.getElementById("filterTabs");head=head?head.closest(".sec-head"):null;
+  [feat,head,document.getElementById("courseGrid"),document.getElementById("continueCard")].forEach(function(el){if(el)el.style.display=real?"":"none"});
+  empty.hidden=real;
+  if(!real)empty.innerHTML="<h3>پایه "+gName()+" · "+tName()[2]+"</h3><p>این بخش فعلاً خالیه؛ درس‌ها، فلش‌کارت‌ها و ویس‌های شب امتحانی این پایه و رشته به‌زودی اینجا میان.</p><span class='pl-chip2'>خالی · به‌زودی</span>";
+ }
+ function openMenu(kind){
+  var opts=kind==="grade"?GRADES:TRACKS,cur=kind==="grade"?grade:track;
+  menu.innerHTML=opts.map(function(o){return '<button type="button" class="pl-opt'+(o[0]===cur?" on":"")+'" data-pl-kind="'+kind+'" data-pl-val="'+o[0]+'">'+o[1]+'</button>'}).join("");
+  menu.hidden=false;
+ }
+ document.addEventListener("click",function(e){
+  var sg=e.target.closest&&e.target.closest("#plSwitchGrade");
+  var st=e.target.closest&&e.target.closest("#plSwitchTrack");
+  var op=e.target.closest&&e.target.closest("[data-pl-kind]");
+  var gc=e.target.closest&&e.target.closest("[data-pl-grade]");
+  var tc=e.target.closest&&e.target.closest("[data-pl-track]");
+  if(sg){e.preventDefault();menu.hidden?openMenu("grade"):menu.hidden=true}
+  else if(st){e.preventDefault();menu.hidden?openMenu("track"):menu.hidden=true}
+  else if(op){e.preventDefault();if(op.dataset.plKind==="grade")grade=op.dataset.plVal;else track=op.dataset.plVal;menu.hidden=true;apply();try{Telegram.WebApp.HapticFeedback.selectionChanged()}catch(e){}}
+  else if(gc){grade=gc.dataset.plGrade;apply()}
+  else if(tc){var m={"ریاضی‌فیزیک":"riazi","علوم تجربی":"tajrobi","علوم انسانی":"ensani"};if(m[tc.dataset.plTrack]){track=m[tc.dataset.plTrack];apply();if(window.__pedilearnGrades)window.__pedilearnGrades.close()}}
+ });
+ apply();
+ window.__pedilearnSwitch={apply:apply,get:function(){return{grade:grade,track:track}}};
+})();
+</script>
+<!-- /dars-pedilearn-switcher-v2 -->
 </body>
 </html>
 
