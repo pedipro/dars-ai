@@ -1805,7 +1805,7 @@ input.seek-range{height:44px!important}
 @media(max-width:380px){.pl-profile{max-width:48vw}.pl-brand-center h1{font-size:24px!important}}
 </style></head>
 <body>
-<!-- pedilearn-guard-v3: content locked until bot-issued signed membership token verifies -->
+<!-- pedilearn-worker-guard-v1: content locked until live Worker membership check verifies -->
 <div id="plGuard" role="alertdialog" aria-modal="true" aria-labelledby="plGuardTitle">
   <div class="pl-guard-card">
     <div class="pl-guard-brand">pedi<span>learn</span></div>
@@ -2096,7 +2096,7 @@ input.seek-range{height:44px!important}
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261222-pedilearn-guard-v3";
+    const APP_VERSION = "20261222-pedilearn-worker-guard-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3757,38 +3757,37 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
 })();
 </script>
 <!-- /pedilearn-referral-v1 -->
-<!-- pedilearn-guard-v3 script -->
+<!-- pedilearn-worker-guard-v1 script -->
 <script>
 (function(){
   "use strict";
-  /* Guard v3: token is 15-min, URL-only, NEVER cached. Leaving the
-     channel revokes it (bot publishes revoked.json); re-checked on
-     every open, foreground return, and every 45s while open. */
-  /* pedilearn-guard-api-v1: live membership check (Gemini spec).
-     Set PL_GUARD_API to the public HTTPS guard endpoint; when set it is
-     the primary gate (live getChatMember on every open/foreground/45s,
-     both menu and old inline buttons). Empty = ECDSA token fallback. */
-  var PL_GUARD_API="";
-  var PUB="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZWwJIbvGkL/CJD893QSzyF8A3Otd/Zn3iaYvrcbbrmo9mFIlpNvTR4JtBR3qUPdIqzzzRSszhg8G2L19vHyfEg==";
-  try{localStorage.removeItem("pedilearn-member-token-v1")}catch(e){} /* kill old 72h cached tokens */
+  /* pedilearn-worker-guard-v1: LIVE membership check via Cloudflare Worker.
+     Every open / foreground return / 45s: initData -> Worker -> HMAC verify
+     -> live getChatMember @pedilearn. No cached token, no revocation file,
+     no cached membership. Initial check fail-closed (unreachable = lock+retry).
+     Both menu button and old inline «درس‌های من» hit this same gate. */
+  var PL_GUARD_API="https://pedilearn-guard.yosef-pro2025.workers.dev";
+  try{localStorage.removeItem("pedilearn-member-token-v1")}catch(e){}
   var guard=document.getElementById("plGuard");
-  var session=null; /* {uid,iat,exp} of the verified URL token */
   var hiddenAt=0;
   window.__pedilearnGuard={verified:false};
   function tg(){return window.Telegram&&window.Telegram.WebApp}
   function parseUser(d){try{var u=new URLSearchParams(d).get("user");return u?JSON.parse(u):null}catch(e){return null}}
+  function initData(){
+    var t=tg(); var init=(t&&t.initData)||"";
+    if(!init){try{init=new URLSearchParams(location.hash.slice(1)).get("tgWebAppData")||""}catch(e){}}
+    if(!init){try{init=new URLSearchParams(location.search).get("tgWebAppData")||""}catch(e){}}
+    return init;
+  }
   function resolveUser(){
     var t=tg(),u=null;
     if(t&&t.initDataUnsafe&&t.initDataUnsafe.user)u=t.initDataUnsafe.user;
-    if((!u||!u.id)&&t&&t.initData)u=parseUser(t.initData);
-    if(!u||!u.id){try{var d=new URLSearchParams(location.hash.slice(1)).get("tgWebAppData");if(d)u=parseUser(d)}catch(e){}}
-    if(!u||!u.id){try{var d2=new URLSearchParams(location.search).get("tgWebAppData");if(d2)u=parseUser(d2)}catch(e){}}
+    if((!u||!u.id)&&initData())u=parseUser(initData());
     if(u&&u.id){window.__plTgUser=u;window.__plTgUserReal=true;
       try{localStorage.setItem("pedilearn-profile-v2",JSON.stringify({id:u.id,first_name:u.first_name||"",last_name:u.last_name||"",username:u.username||"",photo_url:u.photo_url||""}))}catch(e){}
       return u;}
     return window.__plTgUser||null;
   }
-  function b64u(s){s=String(s).replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bin=atob(s),out=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
   function showHello(user){
     if(!user||!user.id)return;
     var name=((user.first_name||"")+" "+(user.last_name||"")).trim()||(user.username?"@"+user.username:"");
@@ -3799,7 +3798,7 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
     document.getElementById("plGuardHello").hidden=false;
   }
   function lock(title,text,step){
-    window.__pedilearnGuard.verified=false; session=null;
+    window.__pedilearnGuard.verified=false;
     document.getElementById("plGuardSpin").hidden=true;
     document.getElementById("plGuardIcon").hidden=false;
     document.getElementById("plGuardTitle").textContent=title;
@@ -3815,8 +3814,8 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
   function lockLeft(){
     lock("از کانال لفت دادی 📣","درس‌ها فقط برای اعضای کانال <b>@pedilearn</b> بازه. دوباره عضو شو، بعد «عضو شدم، بررسی کن» رو بزن تا همون لحظه باز بشن.",1);
   }
-  function unlock(sess){
-    session=sess; window.__pedilearnGuard.verified=true;
+  function unlock(){
+    window.__pedilearnGuard.verified=true;
     guard.hidden=true;
     document.documentElement.style.overflow="";
     try{var t=tg();t&&t.HapticFeedback&&t.HapticFeedback.notificationOccurred("success")}catch(e){}
@@ -3825,52 +3824,21 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
   document.getElementById("plGuardJoin").addEventListener("click",function(){
     openTg("https://t.me/pedilearn");
     setTimeout(function(){if(!window.__pedilearnGuard.verified)
-      lock("عضو شدی؟ حالا بررسی کن","اگه عضو کانال <b>@pedilearn</b> شدی، روی «عضو شدم، بررسی کن» بزن تا بات تأیید کنه و درس‌ها باز بشن.",2);},600);
+      lock("عضو شدی؟ حالا بررسی کن","اگه عضو کانال <b>@pedilearn</b> شدی، روی «عضو شدم، بررسی کن» بزن تا زنده بررسی بشه و درس‌ها باز بشن.",2);},600);
   });
   document.getElementById("plGuardVerify").addEventListener("click",function(){
-    openTg("https://t.me/pedi12xbot?start=verify");
-    setTimeout(function(){try{var t=tg();t&&t.close&&t.close()}catch(e){}},450);
+    /* live re-check in place; no bot round-trip, no new token needed */
+    check(0);
   });
   document.addEventListener("play",function(e){
     if(!window.__pedilearnGuard.verified&&e.target&&e.target.tagName==="AUDIO"){e.target.pause();}
   },true);
-  async function sha256hex(text){
-    var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
-    return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0")}).join("");
-  }
-  async function isRevoked(uid,iat){
-    /* true only on a confirmed revocation at/after token issue;
-       network failure -> false (15-min TTL is the hard bound) */
-    try{
-      var r=await fetch("revoked.json?t="+Date.now(),{cache:"no-store"});
-      if(!r.ok)return false;
-      var data=await r.json();
-      var at=(data.revoked||{})[await sha256hex("pedilearn-revoke:"+uid)];
-      return !!(at&&at>=iat);
-    }catch(e){return false;}
-  }
-  async function verifyToken(tok,user){
-    if(!tok||!user||!user.id)return null;
-    var parts=String(tok).split(".");
-    if(parts.length!==4)return null;
-    var uid=parts[0],iat=parseInt(parts[1],10),exp=parseInt(parts[2],10);
-    if(uid!==String(user.id))return null;
-    if(!iat||!exp||exp*1000<=Date.now())return null;
-    if(!(window.crypto&&crypto.subtle))return null;
-    try{
-      var key=await crypto.subtle.importKey("spki",b64u(PUB),{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
-      var ok=await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},key,b64u(parts[3]),
-        new TextEncoder().encode("pedilearn-member:"+uid+":"+parts[1]+":"+parts[2]));
-      return ok?{uid:uid,iat:iat,exp:exp}:null;
-    }catch(e){return null;}
-  }
   async function liveVerify(){
     try{
-      var t=tg(); var init=(t&&t.initData)||"";
-      if(!init){try{init=new URLSearchParams(location.hash.slice(1)).get("tgWebAppData")||""}catch(e){}}
+      var init=initData();
       if(!init)return null;
       var ctl=new AbortController(); setTimeout(function(){ctl.abort()},8000);
-      var r=await fetch(PL_GUARD_API+"/api/verify-member",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({init_data:init}),signal:ctl.signal});
+      var r=await fetch(PL_GUARD_API+"/verify-member",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({init_data:init}),signal:ctl.signal});
       if(!r.ok)return null;
       var d=await r.json();
       return d.ok===true?true:(d.ok===false?false:null);
@@ -3881,50 +3849,28 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
     if(checking)return;
     checking=true;
     try{
-      var params=new URLSearchParams(location.search);
-      var urlTok=params.get("pl_t");
       var user=resolveUser();
       showHello(user);
-      if(PL_GUARD_API&&user&&user.id){
-        var live=await liveVerify();
-        if(live===true){unlock({uid:String(user.id),iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+900});return;}
-        if(live===false){lockLeft();return;}
-        /* live===null: API unreachable -> fall through to token guard */
-      }
-      var sess=await verifyToken(urlTok,user);
-      if(sess){
-        if(await isRevoked(sess.uid,sess.iat)){lockLeft();return;}
-        unlock(sess); return;
-      }
-      if(retries>0&&!window.__plTgUserReal){
-        checking=false;
-        setTimeout(function(){check(retries-1)},450);
+      if(!user||!user.id||!initData()){
+        if(retries>0){checking=false;setTimeout(function(){check(retries-1)},450);return;}
+        lock("از داخل بات باز کن","PediLearn از داخل تلگرام و بات <b>@pedi12xbot</b> باز می‌شه؛ اونجا عضویتت تو کانال <b>@pedilearn</b> زنده بررسی می‌شه و درس‌ها باز می‌شن.",1);
         return;
       }
-      var expTok=!!(urlTok&&parseInt(String(urlTok).split(".")[2],10)*1000<=Date.now());
-      if(!user||!user.id){
-        lock("از داخل بات باز کن","PediLearn از داخل تلگرام و بات <b>@pedi12xbot</b> باز می‌شه؛ اونجا عضویتت تو کانال <b>@pedilearn</b> بررسی می‌شه و درس‌ها باز می‌شن.",1);
-      }else if(expTok){
-        lock("بررسی عضویتت تازه می‌شه","برای ادامه باید عضو کانال <b>@pedilearn</b> باشی. روی «عضو شدم، بررسی کن» بزن تا بات دوباره بررسی کنه و درس‌ها باز بشن.",2);
-      }else{
-        lock("یه قدم تا درس‌ها مونده","برای استفاده از PediLearn باید عضو کانال رسمی <b>@pedilearn</b> باشی؛ عضو شو، بعد «عضو شدم، بررسی کن» رو بزن.",1);
-      }
+      var live=await liveVerify();
+      if(live===true){unlock();return;}
+      if(live===false){lockLeft();return;}
+      /* unreachable / invalid: fail closed, retry in place */
+      lock("بررسی عضویت انجام نشد","نتونستیم عضویتت رو تو کانال <b>@pedilearn</b> بررسی کنیم. اینترنتت رو چک کن و «عضو شدم، بررسی کن» رو بزن.",2);
     }finally{checking=false;}
   }
   async function revalidate(fromBackground){
-    if(PL_GUARD_API&&window.__pedilearnGuard.verified){
-      var live=await liveVerify();
-      if(live===false){lockLeft();return;}
-      if(live===true)return;
-    }
-    if(!window.__pedilearnGuard.verified||!session){check(2);return;}
-    if(await isRevoked(session.uid,session.iat)){lockLeft();return;}
-    /* token expired while the app sat in background (e.g. user went to
-       the channel and left): re-verify through the bot on return.
-       Continuous foreground use is never kicked mid-lesson. */
-    if(fromBackground&&session.exp*1000<=Date.now()){
-      lock("بررسی عضویتت تازه می‌شه","برای ادامه باید عضو کانال <b>@pedilearn</b> باشی. روی «عضو شدم، بررسی کن» بزن تا بات دوباره بررسی کنه و درس‌ها باز بشن.",2);
-    }
+    if(!window.__pedilearnGuard.verified){check(2);return;}
+    var live=await liveVerify();
+    if(live===false){lockLeft();return;}
+    if(live===true)return;
+    /* network blip mid-lesson: keep session, next 45s/foreground retries;
+       returning from background with no confirmation locks (fail-closed) */
+    if(fromBackground)lock("بررسی عضویت انجام نشد","نتونستیم عضویتت رو تو کانال <b>@pedilearn</b> بررسی کنیم. «عضو شدم، بررسی کن» رو بزن.",2);
   }
   check(3);
   document.addEventListener("visibilitychange",function(){
