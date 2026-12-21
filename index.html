@@ -1995,7 +1995,7 @@ input.seek-range{height:44px!important}
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261222-pedilearn-nopassword-profile-v2";
+    const APP_VERSION = "20261222-pedilearn-referral-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3577,6 +3577,85 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
 })();
 </script>
 <!-- /dars-pedilearn-switcher-v2 -->
+<!-- pedilearn-referral-v1: 20min free listening (not shown upfront), 3 referrals unlock -->
+<style>
+#plRefGate{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,5,9,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s ease}
+#plRefGate.open{opacity:1;pointer-events:auto}
+.pl-ref-card{width:100%;max-width:360px;background:linear-gradient(165deg,#191c29,#10121c 60%);border:1px solid rgba(232,185,73,.35);border-radius:26px;padding:28px 22px 22px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.65);transform:translateY(14px) scale(.98);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#plRefGate.open .pl-ref-card{transform:none}
+.pl-ref-icon{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;font-size:30px;background:rgba(232,185,73,.13);border:1px solid rgba(232,185,73,.35)}
+.pl-ref-card h2{font-size:20px;font-weight:900;margin:0 0 8px;color:#f8fafc}
+.pl-ref-card p{font-size:13.5px;line-height:1.9;color:rgba(248,250,252,.72);margin:0 0 16px}
+.pl-ref-card p b{color:#e8b949}
+.pl-ref-link{direction:ltr;background:rgba(255,255,255,.05);border:1px dashed rgba(232,185,73,.45);border-radius:14px;padding:11px 10px;font-size:12px;color:#fde68a;word-break:break-all;margin-bottom:14px;user-select:all}
+.pl-ref-btn{display:block;width:100%;border:none;border-radius:15px;padding:14px;font-family:inherit;font-size:14.5px;font-weight:900;cursor:pointer;min-height:50px;margin-bottom:9px;text-decoration:none;box-sizing:border-box}
+.pl-ref-btn:active{transform:scale(.98)}
+.pl-ref-main{background:linear-gradient(135deg,#f5c451,#e8b949);color:#0b0f17;box-shadow:0 10px 26px rgba(232,185,73,.32)}
+.pl-ref-ghost{background:rgba(255,255,255,.06);color:#f8fafc;border:1px solid rgba(255,255,255,.14)}
+.pl-ref-close{background:none;border:none;color:rgba(248,250,252,.5);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:8px;min-height:40px}
+@media(prefers-reduced-motion:reduce){#plRefGate,.pl-ref-card{transition:none}}
+</style>
+<div id="plRefGate" role="dialog" aria-modal="true" aria-labelledby="plRefTitle">
+  <div class="pl-ref-card">
+    <div class="pl-ref-icon">🎧</div>
+    <h2 id="plRefTitle">بخش رایگان تموم شد</h2>
+    <p>امیدواریم تا اینجا به کارت اومده باشه ✨<br>اگه می‌خوای PediLearn برات <b>کاملاً رایگان</b> باز بشه، فقط <b>۳ نفر از دوستات</b> رو با لینک شخصی خودت به بات بیار؛ هر سه که عضو شدن، همه‌چیز بدون محدودیت برات بازه 🔥</p>
+    <div class="pl-ref-link" id="plRefLink"></div>
+    <button type="button" class="pl-ref-btn pl-ref-main" id="plRefShare">📤 فرستادن برای دوستام</button>
+    <button type="button" class="pl-ref-btn pl-ref-ghost" id="plRefCopy">📋 کپی لینک شخصی</button>
+    <button type="button" class="pl-ref-btn pl-ref-ghost" id="plRefCheck">✅ دوستام اومدن، بررسی کن</button>
+    <button type="button" class="pl-ref-close" id="plRefClose">بعداً</button>
+  </div>
+</div>
+<script>
+(function(){
+  var FREE_LIMIT=20*60, KEY="pedilearn-free-seconds-v1", UNLOCK_KEY="pedilearn-unlocked-v1";
+  var tg=window.Telegram&&window.Telegram.WebApp, user=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+  var owners={"ffffhje":1,"xqen10":1};
+  var isOwner=!!(user&&owners[String(user.username||"").toLowerCase()]);
+  try{
+    if(new URLSearchParams(location.search).get("pl_unlock")==="1")localStorage.setItem(UNLOCK_KEY,"1");
+  }catch(e){}
+  function unlocked(){try{return isOwner||localStorage.getItem(UNLOCK_KEY)==="1"}catch(e){return isOwner}}
+  function used(){try{return parseFloat(localStorage.getItem(KEY)||"0")||0}catch(e){return 0}}
+  function save(v){try{localStorage.setItem(KEY,String(v))}catch(e){}}
+  var link=user&&user.id?("https://t.me/pedi12xbot?start=ref_"+user.id):"https://t.me/pedi12xbot";
+  var gate=document.getElementById("plRefGate"), audio=document.getElementById("globalAudio");
+  document.getElementById("plRefLink").textContent=link;
+  function show(){gate.classList.add("open");try{tg&&tg.HapticFeedback.notificationOccurred("warning")}catch(e){}}
+  function hide(){gate.classList.remove("open")}
+  function exhausted(){return !unlocked()&&used()>=FREE_LIMIT}
+  document.getElementById("plRefClose").addEventListener("click",hide);
+  document.getElementById("plRefCopy").addEventListener("click",function(){
+    var done=function(){var b=document.getElementById("plRefCopy");b.textContent="✅ کپی شد!";setTimeout(function(){b.textContent="📋 کپی لینک شخصی"},2200)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(done).catch(done);else done();
+  });
+  document.getElementById("plRefShare").addEventListener("click",function(){
+    var text="🎧 PediLearn رو امتحان کن؛ درس‌های دوازدهم رو با ویس و فلش‌کارت شب امتحانی یاد می‌گیری 🔥";
+    var url="https://t.me/share/url?url="+encodeURIComponent(link)+"&text="+encodeURIComponent(text);
+    if(tg&&tg.openTelegramLink)tg.openTelegramLink(url);else window.open(url,"_blank");
+  });
+  document.getElementById("plRefCheck").addEventListener("click",function(){
+    var url="https://t.me/pedi12xbot?start=refstatus";
+    if(tg&&tg.openTelegramLink)tg.openTelegramLink(url);else window.open(url,"_blank");
+  });
+  if(audio){
+    audio.addEventListener("play",function(){
+      if(exhausted()){audio.pause();show();}
+    });
+    var lastSave=Date.now();
+    setInterval(function(){
+      if(unlocked()||audio.paused||audio.ended)return;
+      var v=used()+0.5;save(v);
+      if(v>=FREE_LIMIT){audio.pause();show();}
+      lastSave=Date.now();
+    },500);
+    document.addEventListener("visibilitychange",function(){if(document.hidden)save(used())});
+  }
+  window.__pedilearnReferral={used:used,unlocked:unlocked,link:link,show:show};
+})();
+</script>
+<!-- /pedilearn-referral-v1 -->
 </body>
 </html>
 
