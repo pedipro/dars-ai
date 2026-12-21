@@ -810,6 +810,20 @@
              "title": "درس جامع درس ششم — سنت‌های خداوند در زندگی — قسمت 2",
              "file": "audio/ch6-dini-comp-p2.ogg",
              "duration": 493
+            },
+            {
+             "id": "shab-dini-1-frequent-questions",
+             "type": "shab",
+             "title": "شب امتحانی دینی ۱ — سؤال‌های پرتکرار",
+             "file": "audio/shab-dini-1-frequent-questions.ogg",
+             "duration": 2673
+            },
+            {
+             "id": "shab-dini-2-frequent-notes",
+             "type": "shab",
+             "title": "شب امتحانی دینی ۲ — نکته‌های پرتکرار ترم اول",
+             "file": "audio/shab-dini-2-frequent-notes.ogg",
+             "duration": 2632
             }
            ]
           }

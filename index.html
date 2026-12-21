@@ -2010,7 +2010,7 @@ input.seek-range{height:44px!important}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261220-shab-full-v4";
+    const APP_VERSION = "20261221-shab-dini-voices-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -2034,7 +2034,7 @@ input.seek-range{height:44px!important}
     let COURSES=[]; let LYRICS={};
     const COVER={term1:'covers/term1.webp',hesaban:'covers/hesaban.webp',hendese:'covers/hendese.webp',gosaste:'covers/gosaste.webp',fizik:'covers/fizik.webp',shimi:'covers/shimi.webp',farsi:'covers/farsi.webp',arabi:'covers/arabi.webp',dini:'covers/dini.webp',zaban:'covers/zaban.webp',salamat:'covers/salamat.webp',hoviyat:'covers/hoviyat.webp',test:'covers/test.webp','american-file-1':'covers/american-file-1.webp','american-file-2':'covers/american-file-2.webp','american-file-3':'covers/american-file-3.webp',music:'covers/music.webp'};
     const CAT={hesaban:'spec',hendese:'spec',gosaste:'spec',fizik:'spec',shimi:'spec','american-file-1':'lang','american-file-2':'lang','american-file-3':'lang',music:'lang'};
-    const BADGE={grammar:"گرامر",vocabulary:"واژگان",practical:"کاربردی",prerequisite:'پیش‌نیاز',summary:'خلاصه سریع',comprehensive:'درس جامع',teaching:'آموزش'};
+    const BADGE={grammar:"گرامر",vocabulary:"واژگان",practical:"کاربردی",prerequisite:'پیش‌نیاز',summary:'خلاصه سریع',comprehensive:'درس جامع',teaching:'آموزش',shab:'شب امتحانی'};
     const audio=document.getElementById('globalAudio');
     const PROG_KEY='dars-progress';
     const progressStore=JSON.parse(localStorage.getItem(PROG_KEY)||'{}');
@@ -2285,6 +2285,15 @@ const tracks = chapter.tracks;
       else if (openFull) (window.__openNow?window.__openNow():openLyricsView());
       else if(state.playerMode==="hidden") setPlayerMode("mini");
     }
+
+    /* شب امتحانی voice cards play through the real player (lyrics/download/progress included) */
+    window.__playShabVoice=function(id){
+      for(const c of COURSES){
+        const tr=c.chapters.flatMap(ch=>ch.tracks).find(t=>t.id===id);
+        if(tr){startTrack(c,tr,true);return true;}
+      }
+      return false;
+    };
 
 /* --- formula rendering (KaTeX, RichMessage-grade) --- */
 const escHtml=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -3190,8 +3199,8 @@ window.__darsStreak={state:function(){return JSON.parse(JSON.stringify(st))},qua
    <div id="shabVoicesPanel" hidden>
    <div class="shab-sec">🎧 ویس‌های شب امتحانی دینی</div>
    <div class="shab-voices">
-    <div class="shab-voice"><span class="sv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg></span><div><b>سؤال‌های پرتکرار</b><small>در حال ساخت — از نمونه‌سؤال‌های ترم اول، از صفر با توضیح «چرا این‌طوری»</small></div></div>
-    <div class="shab-voice"><span class="sv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg></span><div><b>نکته‌های پرتکرار ترم اول</b><small>در حال ساخت — کامل و جامع، هر اصطلاح همون‌جا توضیح داده می‌شه</small></div></div>
+    <button class="shab-voice" type="button" data-shab-voice="shab-dini-1-frequent-questions" style="width:100%;text-align:right;font:inherit;color:inherit;cursor:pointer"><span class="sv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg></span><span><b>سؤال‌های پرتکرار</b><small>۴۴ دقیقه و ۳۳ ثانیه · از نمونه‌سؤال‌های ترم اول، از صفر با توضیح «چرا این‌طوری»</small></span></button>
+    <button class="shab-voice" type="button" data-shab-voice="shab-dini-2-frequent-notes" style="width:100%;text-align:right;font:inherit;color:inherit;cursor:pointer"><span class="sv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg></span><span><b>نکته‌های پرتکرار ترم اول</b><small>۴۳ دقیقه و ۵۲ ثانیه · کامل و جامع، هر اصطلاح همون‌جا توضیح داده می‌شه</small></span></button>
    </div>
    </div>
    <div id="shabFlashPanel" hidden>
@@ -3491,7 +3500,21 @@ document.addEventListener("click",function(e){
  var f=e.target.closest&&e.target.closest("#shabMenuFlash");
  var v=e.target.closest&&e.target.closest("#shabMenuVoices");
  var b=e.target.closest&&e.target.closest("#shabFullBack");
- if(f){e.preventDefault();openPanel("shabFlashPanel","📝 فلش‌کارت‌های دینی")}
+ var sv=e.target.closest&&e.target.closest("[data-shab-voice]");
+ if(sv){
+  e.preventDefault();
+  var play=function(){return window.__playShabVoice&&window.__playShabVoice(sv.dataset.shabVoice)};
+  if(play()){
+   /* player sits below the shab layers (z 900/950 < 980/990): close them so it shows */
+   closePanel(true);
+   if(window.__shab&&window.__shab.close)window.__shab.close();
+  }else{
+   setTimeout(function(){
+    if(play()){closePanel(true);if(window.__shab&&window.__shab.close)window.__shab.close()}
+   },900);
+  }
+ }
+ else if(f){e.preventDefault();openPanel("shabFlashPanel","📝 فلش‌کارت‌های دینی")}
  else if(v){e.preventDefault();openPanel("shabVoicesPanel","🎧 ویس‌های شب امتحانی")}
  else if(b){e.preventDefault();closePanel(false)}
 });
