@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>12 Ai — کتابخانه صوتی پایه دوازدهم</title>
+  <title>pedilearn — کتابخانه صوتی دهم، یازدهم و دوازدهم</title>
   <link rel="preconnect" href="https://pedipro.github.io" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1736,9 +1736,9 @@ input.seek-range{height:44px!important}
        ============================================================ -->
   <div id="lockScreen">
     <form class="lock-card" id="lockForm" autocomplete="off">
-      <img class="lock-logo" src="covers/header.webp" alt="12 Ai" />
+      <img class="lock-logo" src="covers/header.webp" alt="pedilearn" />
       <div class="lock-badge">ورود و فعال‌سازی</div>
-      <h2>کتابخانه صوتی 12 Ai</h2>
+      <h2 dir="ltr">pedilearn</h2>
       <p>آیدی تلگرامت خودکار نشسته؛ فقط رمز ورود رو بزن تا همه بخش‌ها باز بشن.</p>
 
       <div class="lock-field">
@@ -1771,8 +1771,8 @@ input.seek-range{height:44px!important}
         </div>
       </div>
       <header class="brand-hero brand-compact">
-        <img class="brand-logo" src="covers/header.webp" alt="12 Ai" />
-        <div><h1>درس‌های من</h1><p class="brand-sub">پایه دوازدهم · ریاضی‌فیزیک</p></div>
+        <img class="brand-logo" src="covers/header.webp" alt="pedilearn" />
+        <div><h1 dir="ltr">pedilearn</h1><p class="brand-sub">دهم · یازدهم · دوازدهم — ریاضی، تجربی، انسانی</p></div>
       </header>
       <div class="stats-glass">
         <div class="stat-col"><b id="statTotalVoices">۰</b><span>ویس آماده</span></div>
@@ -1800,6 +1800,17 @@ input.seek-range{height:44px!important}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>
         </button>
       </div>
+
+
+      <!-- pedilearn grades: 10/11/12 x 3 tracks (empty placeholders) -->
+      <section class="pl-grades" aria-label="پایه‌ها">
+        <div class="sec-head" style="margin-top:18px"><div class="sec-title">پایه‌ها</div></div>
+        <div class="pl-grade-grid">
+          <button type="button" class="pl-grade" data-pl-grade="10"><b>دهم</b><small>ریاضی · تجربی · انسانی</small><span>به‌زودی</span></button>
+          <button type="button" class="pl-grade" data-pl-grade="11"><b>یازدهم</b><small>ریاضی · تجربی · انسانی</small><span>به‌زودی</span></button>
+          <button type="button" class="pl-grade" data-pl-grade="12"><b>دوازدهم</b><small>ریاضی · تجربی · انسانی</small><span>به‌زودی</span></button>
+        </div>
+      </section>
 
       <!-- Featured Term 1 Banner -->
       <div class="featured-card" id="featuredTerm1">
@@ -2010,7 +2021,7 @@ input.seek-range{height:44px!important}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261221-shab-dini-voices-v1";
+    const APP_VERSION = "20261221-pedilearn-grades-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -2106,7 +2117,7 @@ input.seek-range{height:44px!important}
       $("miniSpeedBtn").textContent=fmtSpeed(SPEEDS[state.speedIdx]);
       if(state.playingTrack)$("btnSpeed").textContent=`${state.playingTrack.badge} · ${fmtSpeed(SPEEDS[state.speedIdx])}`;}
     function syncMediaSession(){try{if(!("mediaSession" in navigator))return;const t=state.playingTrack;
-      navigator.mediaSession.metadata=t?new MediaMetadata({title:t.title,artist:state.playingCourse?.title||"12 Ai",album:"پایه دوازدهم",artwork:state.playingCourse?[{src:new URL(state.playingCourse.cover,location.href).href,sizes:"512x512",type:"image/webp"}]:[]}):null;
+      navigator.mediaSession.metadata=t?new MediaMetadata({title:t.title,artist:state.playingCourse?.title||"pedilearn",album:"pedilearn",artwork:state.playingCourse?[{src:new URL(state.playingCourse.cover,location.href).href,sizes:"512x512",type:"image/webp"}]:[]}):null;
       navigator.mediaSession.playbackState=t?(audio.paused?"paused":"playing"):"none";}catch(e){}}
 
     function showToast(msg, html=false) {
@@ -2940,7 +2951,7 @@ function build(){
  '<div class="dtour-tip"><span class="dtour-caret"></span><div class="dtour-segs">'+steps.map(function(){return '<i></i>'}).join('')+'</div>'+
  '<div class="dtour-head"><span class="dtour-count"></span><button class="dtour-close" aria-label="بستن تور">×</button></div><h3></h3><p></p>'+
  '<div class="dtour-actions"><button class="dtour-btn dtour-prev">قبلی</button><button class="dtour-btn primary dtour-next">بعدی</button><button class="dtour-skip">رد کردن</button></div></div></div>');
- welcome=el('<div class="dtour-welcome" hidden role="dialog" aria-modal="true" aria-label="خوش‌آمدگویی"><div class="dtour-card"><img src="covers/header.webp" alt="12 Ai"><h2>به کتابخانه صوتی 12 Ai خوش اومدی</h2><p>درس‌های دوازدهم رو با ویس، متن همگام و نکات امتحانی توی ۳۰ ثانیه یاد بگیر چطور سریع‌تر بخونی.</p><button class="dtour-btn primary dtour-start">شروع تور (۴۰ ثانیه)</button><button class="dtour-skip dtour-wskip">رد کردن</button></div></div>');
+ welcome=el('<div class="dtour-welcome" hidden role="dialog" aria-modal="true" aria-label="خوش‌آمدگویی"><div class="dtour-card"><img src="covers/header.webp" alt="pedilearn"><h2>به pedilearn خوش اومدی</h2><p>درس‌های دهم، یازدهم و دوازدهم رو با ویس، متن همگام و نکات امتحانی توی ۳۰ ثانیه یاد بگیر چطور سریع‌تر بخونی.</p><button class="dtour-btn primary dtour-start">شروع تور (۴۰ ثانیه)</button><button class="dtour-skip dtour-wskip">رد کردن</button></div></div>');
  document.body.appendChild(root);document.body.appendChild(welcome);
  spot=root.querySelector('.dtour-spotlight');tip=root.querySelector('.dtour-tip');
  root.querySelector('.dtour-next').onclick=function(){haptic();idx>=steps.length-1?finish(true):show(idx+1)};
@@ -3522,6 +3533,55 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
 })();
 </script>
 <!-- /dars-shab-full-v4 -->
+
+<!-- dars-pedilearn-grades-v1 : brand pedilearn; grades 10/11/12 x ریاضی/تجربی/انسانی empty placeholders.
+     Voice note: new voices must NOT say the user's name; use pedilearn branding / catchphrase instead. -->
+<style id="dars-pedilearn-grades-v1-css">
+.pl-grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pl-grade{min-height:104px;border:1px solid rgba(232,185,73,.32);background:linear-gradient(160deg,rgba(232,185,73,.13),rgba(255,255,255,.03) 60%);border-radius:20px;color:#f8fafc;padding:14px 10px;text-align:center;cursor:pointer;font:inherit;transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s;touch-action:manipulation}
+.pl-grade:active{transform:scale(.97)}
+.pl-grade b{display:block;font-size:19px;font-weight:950}
+.pl-grade small{display:block;color:#cbd5e1;font-size:11px;line-height:1.8;margin-top:5px}
+.pl-grade span{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:900;color:#171106;background:#e8b949;border-radius:999px;padding:3px 9px}
+#plGradeView{position:fixed;inset:0;z-index:985;direction:rtl;background:radial-gradient(620px 420px at 88% -6%,rgba(232,185,73,.18),transparent 62%),#07090e;color:#f8fafc;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1),visibility .38s}
+#plGradeView.open{opacity:1;visibility:visible;transform:none}
+.pl-wrap{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(120px + env(safe-area-inset-bottom))}
+.pl-back{min-height:44px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#f8fafc;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;font:inherit}
+.pl-hero{margin-top:14px;border:1px solid rgba(232,185,73,.35);border-radius:24px;padding:20px;background:linear-gradient(150deg,rgba(232,185,73,.16),rgba(255,255,255,.03) 60%)}
+.pl-hero h2{margin:0;font-size:26px;font-weight:950}.pl-hero p{margin:8px 0 0;color:#cbd5e1;line-height:1.9;font-size:13.5px}
+.pl-tracks{display:grid;gap:10px;margin-top:18px}
+.pl-track{display:flex;align-items:center;gap:12px;width:100%;text-align:right;border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.04);border-radius:18px;padding:16px 14px;color:#f8fafc;min-height:72px;font:inherit;cursor:pointer;touch-action:manipulation}
+.pl-track b{font-size:16px}.pl-track small{display:block;color:#94a3b8;margin-top:3px;font-size:12px;line-height:1.7}
+.pl-track .pl-chip{margin-inline-start:auto;flex:0 0 auto;font-size:11px;font-weight:900;border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.08);color:#cbd5e1}
+@media(max-width:380px){.pl-grade{min-height:96px;padding:12px 6px}.pl-grade b{font-size:17px}.pl-hero h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){#plGradeView,.pl-grade{transition:none}}
+</style>
+<div id="plGradeView" role="dialog" aria-modal="true" aria-label="پایه" hidden>
+ <div class="pl-wrap">
+  <button type="button" class="pl-back" id="plGradeBack">‹ بازگشت</button>
+  <div class="pl-hero"><h2 id="plGradeTitle">پایه</h2><p>سه رشته این پایه اینجا میان؛ بخش‌ها فعلاً خالی‌ان و به‌زودی پر می‌شن.</p></div>
+  <div class="pl-tracks" id="plTracks"></div>
+ </div>
+</div>
+<script>
+(function(){
+ var NAMES={"10":"پایه دهم","11":"پایه یازدهم","12":"پایه دوازدهم"};
+ var TRACKS=[["ریاضی‌فیزیک","درس‌ها و شب امتحانی رشته ریاضی"],["علوم تجربی","درس‌ها و شب امتحانی رشته تجربی"],["علوم انسانی","درس‌ها و شب امتحانی رشته انسانی"]];
+ var view=document.getElementById("plGradeView"),title=document.getElementById("plGradeTitle"),box=document.getElementById("plTracks");
+ function open(g){title.textContent=NAMES[g]||"پایه";box.innerHTML=TRACKS.map(function(t){return '<button type="button" class="pl-track" data-pl-track="'+t[0]+'"><span><b>'+t[0]+'</b><small>'+t[1]+'</small></span><span class="pl-chip">خالی · به‌زودی</span></button>'}).join("");view.hidden=false;requestAnimationFrame(function(){view.classList.add("open")});try{Telegram.WebApp.HapticFeedback.impactOccurred("light")}catch(e){}}
+ function close(){view.classList.remove("open");setTimeout(function(){view.hidden=true},380)}
+ document.addEventListener("click",function(e){
+  var g=e.target.closest&&e.target.closest("[data-pl-grade]");
+  var t=e.target.closest&&e.target.closest("[data-pl-track]");
+  var b=e.target.closest&&e.target.closest("#plGradeBack");
+  if(g){e.preventDefault();open(g.dataset.plGrade)}
+  else if(b){e.preventDefault();close()}
+  else if(t){e.preventDefault();try{Telegram.WebApp.HapticFeedback.notificationOccurred("warning")}catch(e){}}
+ });
+ window.__pedilearnGrades={open:open,close:close};
+})();
+</script>
+<!-- /dars-pedilearn-grades-v1 -->
 </body>
 </html>
 
