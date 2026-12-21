@@ -2096,7 +2096,7 @@ input.seek-range{height:44px!important}
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261222-pedilearn-worker-guard-v1";
+    const APP_VERSION = "20261222-pedilearn-avatar-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3797,6 +3797,30 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
     if(user.photo_url){var img=document.getElementById("plGuardHelloImg");img.src=user.photo_url;img.hidden=false;img.onerror=function(){img.hidden=true};}
     document.getElementById("plGuardHello").hidden=false;
   }
+  /* pedilearn-avatar-v1: photo_url is often absent in initData, so fetch the
+     user's own profile photo through the Worker (token stays server-side).
+     Cached dataURL shows instantly on next open, then refreshes live. */
+  function setAvatar(src){
+    ["plAvatarImg","plGuardHelloImg"].forEach(function(id){
+      var img=document.getElementById(id);if(!img)return;
+      img.onload=function(){img.hidden=false};
+      img.onerror=function(){img.hidden=true};
+      img.src=src;
+    });
+  }
+  function loadAvatar(user){
+    if(!user||!user.id||!initData())return;
+    var CK="pedilearn-avatar-v1-"+user.id;
+    try{var cached=localStorage.getItem(CK);if(cached)setAvatar(cached);}catch(e){}
+    if(user.photo_url)setAvatar(user.photo_url);
+    fetch(PL_GUARD_API+"/avatar",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({init_data:initData()}),cache:"no-store"})
+    .then(function(r){if(!r.ok)throw new Error("avatar "+r.status);return r.blob();})
+    .then(function(blob){
+      setAvatar(URL.createObjectURL(blob));
+      try{var fr=new FileReader();fr.onload=function(){try{if(String(fr.result).length<300000)localStorage.setItem(CK,fr.result);}catch(e){}};fr.readAsDataURL(blob);}catch(e){}
+    }).catch(function(){});
+  }
   function lock(title,text,step){
     window.__pedilearnGuard.verified=false;
     document.getElementById("plGuardSpin").hidden=true;
@@ -3851,6 +3875,7 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
     try{
       var user=resolveUser();
       showHello(user);
+      loadAvatar(user);
       if(!user||!user.id||!initData()){
         if(retries>0){checking=false;setTimeout(function(){check(retries-1)},450);return;}
         lock("از داخل بات باز کن","PediLearn از داخل تلگرام و بات <b>@pedi12xbot</b> باز می‌شه؛ اونجا عضویتت تو کانال <b>@pedilearn</b> زنده بررسی می‌شه و درس‌ها باز می‌شن.",1);
