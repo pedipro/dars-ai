@@ -4591,6 +4591,36 @@
            ]
           }
          ]
+        },
+        {
+         "id": "ens12-riaziamar3-ch1d2",
+         "number": 2,
+         "title": "فصل ۱ آمار و احتمال — درس ۲: احتمال",
+         "description": "فضای نمونه، پیشامد و احتمال",
+         "sections": [
+          {
+           "id": "ens12-riaziamar3-ch1d2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "فضای نمونه، پیشامد و احتمال",
+           "audios": [
+            {
+             "id": "g12t-ens12-riaziamar-ch1-d2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع ریاضی و آمار ۳ — فصل ۱ درس ۲: احتمال",
+             "file": "audio/g12t-ens12-riaziamar-ch1-d2-summary.ogg",
+             "duration": 475
+            },
+            {
+             "id": "g12t-ens12-riaziamar-ch1-d2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۳ — فصل ۱ درس ۲: احتمال — قسمت 1",
+             "file": "audio/g12t-ens12-riaziamar-ch1-d2-comp-p1.ogg",
+             "duration": 468
+            }
+           ]
+          }
+         ]
         }
        ]
       }
