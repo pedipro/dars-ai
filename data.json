@@ -4198,6 +4198,20 @@
            "description": "نوکلئیک اسیدها، همانندسازی دنا و پروتئین‌ها",
            "audios": [
             {
+             "id": "g12t-zist3-ch1-prereq-p1",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۱ زیست‌شناسی ۳ — زبان فصل مولکول‌های اطلاعاتی — قسمت 1",
+             "file": "audio/g12t-zist3-ch1-prereq-p1.ogg",
+             "duration": 541
+            },
+            {
+             "id": "g12t-zist3-ch1-prereq-p2",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۱ زیست‌شناسی ۳ — زبان فصل مولکول‌های اطلاعاتی — قسمت 2",
+             "file": "audio/g12t-zist3-ch1-prereq-p2.ogg",
+             "duration": 535
+            },
+            {
              "id": "g12t-zist3-ch1-summary",
              "type": "summary",
              "title": "خلاصه سریع فصل ۱ زیست‌شناسی ۳ — مولکول‌های اطلاعاتی",
