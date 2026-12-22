@@ -1972,17 +1972,6 @@ setTimeout(reveal,2800);})();
         </button>
       </div>
 
-
-      <!-- pedilearn grades: 10/11/12 x 3 tracks (empty placeholders) -->
-      <section class="pl-grades" aria-label="پایه‌ها">
-        <div class="sec-head" style="margin-top:18px"><div class="sec-title">پایه‌ها</div></div>
-        <div class="pl-grade-grid">
-          <button type="button" class="pl-grade" data-pl-grade="10"><b>دهم</b><small>سه رشته</small><span>به‌زودی</span></button>
-          <button type="button" class="pl-grade" data-pl-grade="11"><b>یازدهم</b><small>سه رشته</small><span>به‌زودی</span></button>
-          <button type="button" class="pl-grade" data-pl-grade="12"><b>دوازدهم</b><small>ریاضی + مشترک تجربی</small><span class="pl-ready">✅ آماده</span></button>
-        </div>
-      </section>
-
       <!-- Featured Term 1 Banner -->
       <div class="featured-card" id="featuredTerm1">
         <img src="covers/term1.webp" alt="ترم اول" />
@@ -2191,7 +2180,7 @@ setTimeout(reveal,2800);})();
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_IDS = new Set([8968960760]); // Yousef, NUMERIC Telegram ID only, never username
-    const APP_VERSION = "20261222-pedilearn-tourv4-v1";
+    const APP_VERSION = "20261222-pedilearn-fix3-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3072,7 +3061,7 @@ var ALL=[
  {sel:'#plThemeTab',t:'تم رنگی 🎨',p:'با این تب کوچیک رنگ کل اپ رو عوض کن؛ ۸ تم آماده داره و می‌تونی رنگ دلخواه خودت رو هم بسازی. انتخابت یادش می‌مونه.'},
  {sel:'#dstreakCard',t:'استریک روزانه 🔥',p:'هر روز فقط ۵ دقیقه گوش بده تا شعله‌ت روشن بمونه و زنجیره‌ت بزرگ‌تر شه؛ یه روز جا بندازی از اول شروع می‌شه، ولی بهترین رکوردت می‌مونه.'},
  {sel:'#continueCard',fb:'#featuredTerm1',t:'پخش و متن همگام 🎧',p:'روی نوار پخش بزنی پلیر تمام‌صفحه باز می‌شه: متن همگام با صدا، تنظیم سرعت، پرش سریع و دانلود ویس با کیفیت اصلی.'},
- {sel:'.pl-grades',t:'شخصی‌سازی صفحه ✋',p:'انگشتت رو روی هر باکس نگه دار تا بلرزه، بعد بکش و جاش رو عوض کن؛ ترتیب جدید خودکار ذخیره می‌شه و با دکمه بازنشانی برمی‌گرده.'},
+ {sel:'.stats-glass',t:'شخصی‌سازی صفحه ✋',p:'انگشتت رو روی هر باکس نگه دار تا بلرزه، بعد بکش و جاش رو عوض کن؛ ترتیب جدید خودکار ذخیره می‌شه و با دکمه بازنشانی برمی‌گرده.'},
  {sel:'#featuredTerm1',t:'ترم اول و شب امتحانی 🌙',p:'خلاصه‌ها و درس‌های جامع محدوده امتحان دی‌ماه اینجاست؛ داخلش بخش «شب امتحانی» با فلش‌کارت و ویس سؤال‌ها و نکته‌های پرتکرار رو داری.'},
  {sel:'#filterTabs',t:'فیلتر درس‌ها',p:'با این دکمه‌ها سریع بین درس‌های تخصصی، عمومی و زبان جابه‌جا شو؛ امریکن انگلیش فایل رو تو بخش زبان پیدا می‌کنی.'},
  {sel:'#courseGrid .course-card',t:'درس‌ها و فصل‌ها 📚',p:'هر درس رو بزنی فصل‌ها و سه ویس هر فصل باز می‌شن: پیش‌نیاز، خلاصه سریع و درس جامع. انگشتت رو روی کارت‌ها حرکت بده، شیشه‌ای می‌درخشن.'},
@@ -3186,7 +3175,7 @@ var tries=0;(function addHelp(){
   var home=document.getElementById('viewHome');
   var ready=(!guard||guard.hidden)&&(!boot||boot.classList.contains('done')||!document.body.contains(boot))
     &&home&&home.classList.contains('active')&&document.getElementById('plThemeTab')
-    &&(document.querySelector('#courseGrid .course-card')||document.querySelector('.pl-grades'));
+    &&(document.querySelector('#courseGrid .course-card')||document.querySelector('.stats-glass'));
   if(ready){
    (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
     setTimeout(function(){try{if(!localStorage.getItem(KEY)&&!open)start()}catch(e){start()}},350);
@@ -4230,7 +4219,7 @@ body.pl-drag-active{overscroll-behavior:none;-webkit-user-select:none;user-selec
   }
   var HOME_DEFS=[
     [".stats-glass","stats"],["#dstreakCard","streak"],["#continueCard","continue"],
-    [".pl-grades","grades"],["#featuredTerm1","featured"],["#plCoursesBox","courses"]
+    ["#featuredTerm1","featured"],["#plCoursesBox","courses"]
   ];
   HOME_DEFS.forEach(function(d){
     var el=home.querySelector(d[0]);
@@ -4306,8 +4295,7 @@ body.pl-drag-active{overscroll-behavior:none;-webkit-user-select:none;user-selec
     }
     headEl.appendChild(s);
   }
-  addHint(document.querySelector(".pl-grades .sec-head"),true);
-  addHint(coursesBox.querySelector(".sec-head"),false);
+  addHint(coursesBox.querySelector(".sec-head"),true);
 
   applySaved();
   /* course cards re-render on data load / filter change: re-apply order */
@@ -4610,7 +4598,7 @@ html,body{background:var(--pl-bg)!important;transition:background .45s ease}
   var opts=THEMES.map(function(t){
     return '<button type="button" class="pl-theme-opt" role="radio" aria-checked="false" data-pl-theme-id="'+t[0]+'">'
       +'<i class="pl-check" aria-hidden="true">✓</i>'
-      +'<i class="pl-orb" style="background:radial-gradient(circle at 32% 28%,'+shade(t[2],1.18)+','+t[2]+' 55%,'+t[3]+')"></i>'
+      +'<i class="pl-orb" style="--orb-bg:radial-gradient(circle at 32% 28%,'+shade(t[2],1.18)+','+t[2]+' 55%,'+t[3]+')"></i>'
       +'<span>'+t[1]+'</span></button>';
   }).join("");
   sheet.innerHTML='<div class="pl-theme-scrim"></div><div class="pl-theme-card">'
@@ -4994,6 +4982,13 @@ input.seek-range::-webkit-slider-thumb{background:radial-gradient(circle at 34% 
   window.addEventListener("scroll",function(){if(el)clear(false);},{passive:true});
 })();
 </script>
+<!-- pedilearn-fix3-v1: tour close round premium; theme orbs keep own colors -->
+<style id="pedilearn-fix3-v1">
+.dtour-close{width:32px!important;height:32px!important;flex:none;border-radius:50%!important;display:grid!important;place-items:center;padding:0!important;margin:0!important;font-size:15px!important;line-height:1!important;color:rgba(248,250,252,.85)!important;background:linear-gradient(152deg,rgba(255,255,255,.14),rgba(255,255,255,.05))!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(0,0,0,.32)!important;-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);transition:transform .15s ease,color .15s ease}
+.dtour-close:active{transform:scale(.9);color:#fff!important}
+.pl-theme-opt .pl-orb{background:var(--orb-bg)!important;box-shadow:inset 0 2px 5px rgba(255,255,255,.45),inset 0 -7px 14px rgba(0,0,0,.28),0 10px 22px rgba(0,0,0,.42)!important}
+.pl-theme-opt.on{background:linear-gradient(165deg,rgba(var(--pla-rgb),.22),rgba(var(--pla-rgb),.07))!important;color:#f8fafc!important;border-color:rgba(var(--pla-rgb),.8)!important;box-shadow:0 0 0 1.5px rgba(var(--pla-rgb),.45),inset 0 1px 0 rgba(255,255,255,.18),0 12px 26px rgba(var(--pla-rgb),.22)!important}
+</style>
 </body>
 </html>
 
