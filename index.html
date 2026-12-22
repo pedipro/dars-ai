@@ -8,6 +8,16 @@
   <meta http-equiv="Expires" content="0" />
   <title>pedilearn — کتابخانه صوتی دهم، یازدهم و دوازدهم</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>/* pedilearn-theme-early-v1: apply saved theme before paint (no flash) */
+(function(){try{var v=JSON.parse(localStorage.getItem("pedilearn-theme-v1")||"null");if(!v||!v.id)return;
+if(v.id==="custom"&&/^#[0-9a-f]{6}$/i.test(v.hex||"")){var n=parseInt(v.hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+var d=[r,g,b].map(function(x){return Math.round(x*.78)}),root=document.documentElement;root.dataset.plTheme="custom";
+root.style.setProperty("--pla",v.hex);root.style.setProperty("--pla-rgb",r+","+g+","+b);
+root.style.setProperty("--pla2","#"+d.map(function(x){return x.toString(16).padStart(2,"0")}).join(""));
+root.style.setProperty("--pla2-rgb",d.join(","));
+root.style.setProperty("--pl-on",(.2126*r+.7152*g+.0722*b)/255>.55?"#14100a":"#ffffff");}
+else document.documentElement.dataset.plTheme=v.id;}catch(e){}})();
+</script>
   <script>/* pedilearn-profile-fix-v3: resolve Telegram user via SDK, initData, hash, or cache (cache flagged, never trusted as fresh) */
 (function(){function parseUser(d){try{var u=new URLSearchParams(d).get("user");return u?JSON.parse(u):null}catch(e){return null}}
 function fromHash(){try{var h=new URLSearchParams(location.hash.slice(1));var d=h.get("tgWebAppData");return d?parseUser(d):null}catch(e){return null}}
@@ -2132,7 +2142,7 @@ input.seek-range{height:44px!important}
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_IDS = new Set([8968960760]); // Yousef, NUMERIC Telegram ID only, never username
-    const APP_VERSION = "20261222-pedilearn-dragorder-v1";
+    const APP_VERSION = "20261222-pedilearn-theme-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -4361,6 +4371,164 @@ body.pl-drag-active{overscroll-behavior:none;-webkit-user-select:none;user-selec
     haptic("light");
     showHint("ترتیب ذخیره شد ✓");
   }
+})();
+</script>
+<!-- pedilearn-theme-v1: premium color themes (muted, not tacky) + custom color.
+     Small switch tab beside the brand opens a glass bottom sheet.
+     Choice persists in localStorage; applied before paint by head script. -->
+<style id="pedilearn-theme-v1">
+:root{--pla:#e8b949;--pla2:#c98f2d;--pla-rgb:232,185,73;--pla2-rgb:201,143,45;--pl-on:#171106;--pl-bg:#07090e}
+html[data-pl-theme="violet"]{--pla:#a78bfa;--pla2:#7c5cff;--pla-rgb:167,139,250;--pla2-rgb:124,92,255;--pl-on:#160f2e;--pl-bg:#080713}
+html[data-pl-theme="ocean"]{--pla:#5eb1ef;--pla2:#2f7fc4;--pla-rgb:94,177,239;--pla2-rgb:47,127,196;--pl-on:#07182a;--pl-bg:#060b12}
+html[data-pl-theme="emerald"]{--pla:#3ecf9b;--pla2:#1d9e75;--pla-rgb:62,207,155;--pla2-rgb:29,158,117;--pl-on:#06231a;--pl-bg:#060d0b}
+html[data-pl-theme="rose"]{--pla:#e8a0b4;--pla2:#c96f8a;--pla-rgb:232,160,180;--pla2-rgb:201,111,138;--pl-on:#2a0f18;--pl-bg:#0e080b}
+html[data-pl-theme="ruby"]{--pla:#e0655f;--pla2:#b23a3a;--pla-rgb:224,101,95;--pla2-rgb:178,58,58;--pl-on:#2a0d0b;--pl-bg:#0e0707}
+html[data-pl-theme="copper"]{--pla:#d99a6c;--pla2:#b06a3b;--pla-rgb:217,154,108;--pla2-rgb:176,106,59;--pl-on:#241207;--pl-bg:#0d0906}
+html[data-pl-theme="silver"]{--pla:#c9d1d9;--pla2:#8b98a5;--pla-rgb:201,209,217;--pla2-rgb:139,152,165;--pl-on:#11161c;--pl-bg:#080a0d}
+:root{--gold:var(--pla)!important;--c:var(--pla)!important;--c2:var(--pla2)!important;--purple:var(--pla)!important;--teal:var(--pla)!important;--pc:var(--pla)!important;--tint-rgb:var(--pla-rgb)!important}
+html,body{background:var(--pl-bg)!important;transition:background .45s ease}
+.app-frame{background:radial-gradient(560px 380px at 85% -5%,rgba(var(--pla-rgb),.17),transparent 62%),radial-gradient(520px 360px at 8% 12%,rgba(var(--pla2-rgb),.08),transparent 60%),var(--pl-bg)!important;transition:background .45s ease}
+.topbar-lark{background:linear-gradient(135deg,rgba(var(--pla-rgb),.12),rgba(255,255,255,.045) 42%,rgba(255,255,255,.02))!important;border-color:rgba(var(--pla-rgb),.26)!important}
+.pl-avatar{background:linear-gradient(135deg,var(--pla),var(--pla2))!important;color:var(--pl-on)!important;box-shadow:0 0 0 2px rgba(var(--pla-rgb),.6),0 4px 14px rgba(0,0,0,.4)!important}
+.pl-profile-text bdi{color:rgba(var(--pla-rgb),.88)!important}
+.top-actions .notes-chip{background:linear-gradient(135deg,rgba(var(--pla-rgb),.26),rgba(var(--pla-rgb),.13))!important;border-color:rgba(var(--pla-rgb),.48)!important;color:var(--pla)!important}
+.top-actions .notes-badge{background:var(--pla)!important;color:var(--pl-on)!important}
+.top-actions .dtour-help{color:var(--pla)!important;border-color:rgba(var(--pla-rgb),.35)!important}
+.pl-brand-center h1 span{color:var(--pla)!important}
+.pl-switch-row .pl-switch small{color:var(--pla)!important}
+.pl-grade span.pl-ready{background:linear-gradient(135deg,var(--pla),var(--pla2))!important;color:var(--pl-on)!important;box-shadow:0 6px 16px rgba(var(--pla-rgb),.32)!important}
+.pl-grade.on{background:linear-gradient(165deg,rgba(var(--pla-rgb),.2),rgba(var(--pla-rgb),.05) 62%)!important;border-color:rgba(var(--pla-rgb),.72)!important;box-shadow:0 0 0 2px rgba(var(--pla-rgb),.34),0 16px 36px rgba(var(--pla-rgb),.18),inset 0 1px 0 rgba(255,255,255,.12)!important}
+.continue-play,.track-play-btn,.lock-submit{background:linear-gradient(135deg,var(--pla),var(--pla2))!important;color:var(--pl-on)!important}
+.continue-play{box-shadow:0 8px 22px rgba(var(--pla-rgb),.32)!important}
+.eq-bars i{background:var(--pla)!important}
+.brand-kicker,.voice-chip{color:var(--pla)!important}
+.pl-drag-hintline{color:rgba(var(--pla-rgb),.75)!important}
+.pl-drag-reset{border-color:rgba(var(--pla-rgb),.35)!important;background:rgba(var(--pla-rgb),.1)!important;color:var(--pla)!important}
+.pl-drag-float{box-shadow:0 30px 70px rgba(0,0,0,.62),0 0 0 1.5px rgba(var(--pla-rgb),.75),0 0 44px rgba(var(--pla-rgb),.32)!important}
+.pl-drop-slot{border-color:rgba(var(--pla-rgb),.6)!important;background:rgba(var(--pla-rgb),.07)!important}
+#plDragHint{border-color:rgba(var(--pla-rgb),.5)!important;color:var(--pla)!important}
+#plGuard{background:radial-gradient(130% 80% at 50% -10%,rgba(var(--pla-rgb),.18) 0%,rgba(var(--pla-rgb),0) 55%),radial-gradient(120% 90% at 50% 0%,#1b1e30 0%,#06070d 64%)!important}
+.pl-guard-card{border-color:rgba(var(--pla-rgb),.4)!important}
+.pl-guard-brand span,.pl-guard-card p b{color:var(--pla)!important}
+.pl-guard-main{background:linear-gradient(135deg,var(--pla),var(--pla2))!important;color:var(--pl-on)!important;box-shadow:0 14px 34px rgba(var(--pla-rgb),.32)!important}
+/* small switch tab beside the brand */
+.pl-header{position:relative!important}
+#plThemeTab{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 11px 5px 9px;border-radius:99px;border:1px solid rgba(var(--pla-rgb),.4);background:linear-gradient(135deg,rgba(var(--pla-rgb),.16),rgba(255,255,255,.04));color:#f8fafc;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 20px rgba(0,0,0,.3);transition:transform .15s ease,border-color .3s ease}
+#plThemeTab:active{transform:translateY(-50%) scale(.94)}
+#plThemeTab .pl-dots{display:inline-flex}
+#plThemeTab .pl-dots i{width:11px;height:11px;border-radius:50%;border:1.5px solid rgba(10,10,16,.85);margin-inline-start:-4px}
+#plThemeTab .pl-dots i:first-child{margin-inline-start:0;background:var(--pla)}
+#plThemeTab .pl-dots i:nth-child(2){background:var(--pla2)}
+#plThemeTab .pl-dots i:nth-child(3){background:rgba(255,255,255,.75)}
+/* bottom sheet */
+#plThemeSheet{position:fixed;inset:0;z-index:10001;display:flex;align-items:flex-end;justify-content:center}
+#plThemeSheet[hidden]{display:none}
+.pl-theme-scrim{position:absolute;inset:0;background:rgba(3,4,8,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .28s ease}
+.pl-theme-card{position:relative;width:100%;max-width:440px;background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 45%),#10121c;border:1px solid rgba(255,255,255,.13);border-bottom:none;border-radius:28px 28px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -24px 70px rgba(0,0,0,.65);transform:translateY(105%);transition:transform .38s cubic-bezier(.22,1,.36,1)}
+#plThemeSheet.open .pl-theme-scrim{opacity:1}
+#plThemeSheet.open .pl-theme-card{transform:none}
+.pl-theme-grab{width:42px;height:4.5px;border-radius:99px;background:rgba(255,255,255,.25);margin:2px auto 14px}
+.pl-theme-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.pl-theme-head h3{font-size:17px;font-weight:950;color:#f8fafc}
+.pl-theme-head p{font-size:12px;color:rgba(248,250,252,.55);font-weight:700;margin-top:2px}
+.pl-theme-close{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#f8fafc;font-size:15px;cursor:pointer;flex:none}
+.pl-theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.pl-theme-opt{position:relative;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.035);border-radius:19px;padding:12px 4px 10px;cursor:pointer;font-family:inherit;color:#f8fafc;display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .15s ease,border-color .25s ease,background .25s ease}
+.pl-theme-opt:active{transform:scale(.95)}
+.pl-theme-opt .pl-orb{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 -6px 12px rgba(0,0,0,.28),inset 0 3px 6px rgba(255,255,255,.35),0 8px 18px rgba(0,0,0,.4)}
+.pl-theme-opt span{font-size:11.5px;font-weight:900}
+.pl-theme-opt .pl-check{position:absolute;top:7px;inset-inline-end:7px;width:19px;height:19px;border-radius:50%;display:none;place-items:center;font-size:11px;font-weight:950}
+.pl-theme-opt.on{border-color:rgba(var(--pla-rgb),.75);background:rgba(var(--pla-rgb),.1);box-shadow:0 0 0 1.5px rgba(var(--pla-rgb),.4)}
+.pl-theme-opt.on .pl-check{display:grid;background:var(--pla);color:var(--pl-on)}
+.pl-theme-custom{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:19px;border:1px dashed rgba(255,255,255,.2);background:rgba(255,255,255,.03);cursor:pointer}
+.pl-theme-custom input[type=color]{width:42px;height:42px;border:none;border-radius:50%;padding:0;background:none;cursor:pointer;flex:none}
+.pl-theme-custom input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.pl-theme-custom input[type=color]::-webkit-color-swatch{border:2px solid rgba(255,255,255,.25);border-radius:50%}
+.pl-theme-custom b{font-size:13.5px;font-weight:950;color:#f8fafc;display:block}
+.pl-theme-custom small{font-size:11.5px;color:rgba(248,250,252,.55);font-weight:700}
+@media(max-width:360px){.pl-theme-grid{gap:8px}.pl-theme-opt .pl-orb{width:33px;height:33px}}
+@media(prefers-reduced-motion:reduce){.pl-theme-card,.pl-theme-scrim{transition:none}}
+</style>
+<script>
+(function(){
+  "use strict";
+  var KEY="pedilearn-theme-v1";
+  var THEMES=[
+    ["gold","طلایی","#e8b949","#c98f2d"],["violet","بنفش","#a78bfa","#7c5cff"],
+    ["ocean","آبی","#5eb1ef","#2f7fc4"],["emerald","زمردی","#3ecf9b","#1d9e75"],
+    ["rose","رز","#e8a0b4","#c96f8a"],["ruby","یاقوتی","#e0655f","#b23a3a"],
+    ["copper","مسی","#d99a6c","#b06a3b"],["silver","نقره‌ای","#c9d1d9","#8b98a5"]
+  ];
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function haptic(){try{var h=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback;if(h)h.selectionChanged();}catch(e){}}
+  function hexRgb(hex){var n=parseInt(hex.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255]}
+  function shade(hex,f){var c=hexRgb(hex).map(function(v){return Math.max(0,Math.min(255,Math.round(v*f)))});return "#"+c.map(function(v){return v.toString(16).padStart(2,"0")}).join("")}
+  function applyCustom(hex){
+    var rgb=hexRgb(hex),dark=shade(hex,.78),drgb=hexRgb(dark),root=document.documentElement;
+    root.dataset.plTheme="custom";
+    root.style.setProperty("--pla",hex);root.style.setProperty("--pla2",dark);
+    root.style.setProperty("--pla-rgb",rgb.join(","));root.style.setProperty("--pla2-rgb",drgb.join(","));
+    var lum=(.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2])/255;
+    root.style.setProperty("--pl-on",lum>.55?"#14100a":"#ffffff");
+  }
+  function clearCustom(){var r=document.documentElement;["--pla","--pla2","--pla-rgb","--pla2-rgb","--pl-on"].forEach(function(p){r.style.removeProperty(p)})}
+  function apply(v){
+    if(!v||!v.id)v={id:"gold"};
+    if(v.id==="custom"&&/^#[0-9a-f]{6}$/i.test(v.hex||""))applyCustom(v.hex);
+    else{clearCustom();document.documentElement.dataset.plTheme=v.id}
+    document.querySelectorAll(".pl-theme-opt").forEach(function(el){
+      el.classList.toggle("on",el.dataset.plThemeId===v.id);
+      el.setAttribute("aria-checked",el.dataset.plThemeId===v.id?"true":"false");
+    });
+  }
+  /* small switch tab beside the brand */
+  var header=document.querySelector(".pl-header");
+  if(!header)return;
+  var tab=document.createElement("button");
+  tab.type="button";tab.id="plThemeTab";tab.setAttribute("aria-haspopup","dialog");
+  tab.setAttribute("aria-label","تغییر تم رنگی");
+  tab.innerHTML='<span class="pl-dots" aria-hidden="true"><i></i><i></i><i></i></span>تم';
+  header.appendChild(tab);
+  /* sheet */
+  var sheet=document.createElement("div");
+  sheet.id="plThemeSheet";sheet.hidden=true;
+  sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");sheet.setAttribute("aria-label","تم رنگی");
+  var opts=THEMES.map(function(t){
+    return '<button type="button" class="pl-theme-opt" role="radio" aria-checked="false" data-pl-theme-id="'+t[0]+'">'
+      +'<i class="pl-check" aria-hidden="true">✓</i>'
+      +'<i class="pl-orb" style="background:radial-gradient(circle at 32% 28%,'+shade(t[2],1.18)+','+t[2]+' 55%,'+t[3]+')"></i>'
+      +'<span>'+t[1]+'</span></button>';
+  }).join("");
+  sheet.innerHTML='<div class="pl-theme-scrim"></div><div class="pl-theme-card">'
+    +'<div class="pl-theme-grab"></div>'
+    +'<div class="pl-theme-head"><div><h3>تم رنگی 🎨</h3><p>رنگ دلخواهت رو انتخاب کن، همون لحظه اعمال می‌شه</p></div>'
+    +'<button type="button" class="pl-theme-close" aria-label="بستن">✕</button></div>'
+    +'<div class="pl-theme-grid" role="radiogroup" aria-label="رنگ‌ها">'+opts+'</div>'
+    +'<label class="pl-theme-custom"><input type="color" id="plThemeColor" value="#e8b949" aria-label="رنگ دلخواه">'
+    +'<span><b>رنگ دلخواه</b><small>هر رنگی دوست داری خودت بساز</small></span></label>'
+    +'</div>';
+  document.body.appendChild(sheet);
+  function open(){sheet.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){sheet.classList.add("open")})});haptic()}
+  function close(){sheet.classList.remove("open");setTimeout(function(){sheet.hidden=true},380)}
+  tab.addEventListener("click",open);
+  sheet.querySelector(".pl-theme-scrim").addEventListener("click",close);
+  sheet.querySelector(".pl-theme-close").addEventListener("click",close);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!sheet.hidden)close()});
+  sheet.querySelectorAll(".pl-theme-opt").forEach(function(el){
+    el.addEventListener("click",function(){
+      var v={id:el.dataset.plThemeId};save(v);apply(v);haptic();
+    });
+  });
+  var colorInput=sheet.querySelector("#plThemeColor"),colorTimer=null;
+  colorInput.addEventListener("input",function(){
+    var hex=colorInput.value,v={id:"custom",hex:hex};
+    apply(v);
+    clearTimeout(colorTimer);colorTimer=setTimeout(function(){save(v)},250);
+  });
+  var cur=load();
+  if(cur&&cur.id==="custom"&&cur.hex)colorInput.value=cur.hex;
+  apply(cur);
 })();
 </script>
 </body>
