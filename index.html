@@ -2142,7 +2142,7 @@ input.seek-range{height:44px!important}
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_IDS = new Set([8968960760]); // Yousef, NUMERIC Telegram ID only, never username
-    const APP_VERSION = "20261222-pedilearn-theme-v1";
+    const APP_VERSION = "20261222-pedilearn-dragwiggle-v2";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -4074,27 +4074,32 @@ body.pl-tajrobi .course-card[data-id="fizik"]{display:none!important}
 .pl-grade:active{transform:scale(.97)}
 @media(max-width:380px){.pl-grade-grid{gap:11px!important}.pl-grade{min-height:92px!important;border-radius:21px!important;padding:13px 4px 11px!important}.pl-grade b{font-size:15.5px!important}}
 </style>
-<!-- pedilearn-dragorder-v1: long-press jiggle drag reorder (Samsung/iOS style),
-     wiggle + soft blur on siblings, lifted sharp card, dashed blurred slot,
-     haptics, edge auto-scroll, order saved per group in localStorage.
+<!-- pedilearn-dragorder-v2: long-press drag reorder, REFINED per owner
+     2026-12-22: shake ONLY the boxes, tiny + gentle (ملیح ریز), every box
+     moves in ONE aligned direction/phase (no random out-of-phase chaos,
+     no blur on text), lifted card stays straight (no tilt), slot keeps
+     the exact footprint so nothing jumps. Premium, calm, Samsung-like.
      Groups: home boxes, grade cards, course cards. Pointer Events only
      (HTML5 DnD has no touch); long-press gateway so normal scroll/tap
      stay untouched: move >12px before 380ms cancels into scroll. -->
-<style id="pedilearn-dragorder-v1">
+<style id="pedilearn-dragorder-v2">
 [data-pl-drag]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .pl-drag-hintline{font-size:10.5px;font-weight:800;color:rgba(245,196,81,.72);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .pl-drag-reset{border:1px solid rgba(232,185,73,.35);background:rgba(232,185,73,.10);color:#f5c451;border-radius:99px;width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px;line-height:1;cursor:pointer;padding:0;font-family:inherit}
-@keyframes plWiggle{0%{transform:rotate(-1.15deg) translateY(0)}100%{transform:rotate(1.15deg) translateY(-1.5px)}}
-@keyframes plSlotPulse{0%,100%{border-color:rgba(232,185,73,.45);background:rgba(232,185,73,.05)}50%{border-color:rgba(232,185,73,.85);background:rgba(232,185,73,.11)}}
-.pl-jiggle>[data-pl-drag]{animation:plWiggle .23s ease-in-out infinite alternate;filter:blur(.55px) brightness(.93) saturate(1.07);transition:filter .25s ease}
-.pl-jiggle>[data-pl-drag]:nth-child(odd){animation-delay:-.115s;animation-direction:alternate-reverse}
-.pl-jiggle>[data-pl-drag]:nth-child(3n){animation-duration:.27s}
-.pl-drag-float{position:fixed!important;z-index:9999!important;pointer-events:none!important;margin:0!important;animation:none!important;filter:none!important;opacity:.98;transform:scale(1.045) rotate(-.6deg);box-shadow:0 30px 70px rgba(0,0,0,.62),0 0 0 1.5px rgba(232,185,73,.75),0 0 44px rgba(232,185,73,.35)!important;transition:none!important;will-change:left,top}
-.pl-drop-slot{box-sizing:border-box;border:1.5px dashed rgba(232,185,73,.65);border-radius:22px;background:rgba(232,185,73,.07);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);animation:plSlotPulse 1s ease-in-out infinite}
+/* one shared, aligned motion: same keyframes, same phase, same tempo for
+   every box — they breathe together instead of rattling against each other */
+@keyframes plWiggle{from{transform:rotate(-.32deg)}to{transform:rotate(.32deg)}}
+@keyframes plWiggleHome{from{transform:rotate(-.14deg)}to{transform:rotate(.14deg)}}
+.pl-jiggle>[data-pl-drag]{animation:plWiggle .34s cubic-bezier(.45,0,.55,1) infinite alternate;transform-origin:50% 50%;will-change:transform;transition:opacity .3s ease}
+.pl-jiggle-home>[data-pl-drag]{animation-name:plWiggleHome}
+/* siblings stay crisp: no blur, only a whisper of dim so the held box leads */
+.pl-jiggle>[data-pl-drag]{opacity:.94}
+.pl-drag-float{position:fixed!important;z-index:9999!important;pointer-events:none!important;margin:0!important;animation:none!important;filter:none!important;opacity:1!important;transform:scale(1.02);transform-origin:50% 50%;box-shadow:0 24px 54px rgba(0,0,0,.55),0 0 0 1px rgba(var(--pla-rgb,232,185,73),.55),0 0 30px rgba(var(--pla-rgb,232,185,73),.22)!important;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease!important;will-change:left,top}
+.pl-drop-slot{box-sizing:border-box;border:1.5px dashed rgba(var(--pla-rgb,232,185,73),.45);border-radius:22px;background:rgba(var(--pla-rgb,232,185,73),.045);transition:border-color .25s ease,background .25s ease}
 body.pl-drag-active{overscroll-behavior:none;-webkit-user-select:none;user-select:none;touch-action:none;cursor:grabbing}
-#plDragHint{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);z-index:10000;background:linear-gradient(135deg,rgba(38,30,10,.92),rgba(16,14,22,.94));border:1px solid rgba(232,185,73,.55);color:#ffe9a8;font-size:13px;font-weight:900;padding:11px 18px;border-radius:99px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;white-space:nowrap;font-family:inherit}
+#plDragHint{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);z-index:10000;background:rgba(14,15,22,.88);border:1px solid rgba(var(--pla-rgb,232,185,73),.35);color:#f5ead0;font-size:12px;font-weight:800;letter-spacing:.1px;padding:8px 15px;border-radius:99px;box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;white-space:nowrap;font-family:inherit}
 #plDragHint.show{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){.pl-jiggle>[data-pl-drag]{animation:none;filter:none}.pl-drop-slot{animation:none}}
+@media(prefers-reduced-motion:reduce){.pl-jiggle>[data-pl-drag]{animation:none;opacity:1}.pl-drag-float{transform:none;transition:none!important}}
 </style>
 <script>
 (function(){
@@ -4288,7 +4293,10 @@ body.pl-drag-active{overscroll-behavior:none;-webkit-user-select:none;user-selec
     var slot=document.createElement("div");
     slot.className="pl-drop-slot";
     slot.style.width=rect.width+"px";slot.style.height=rect.height+"px";
-    try{slot.style.borderRadius=getComputedStyle(item).borderRadius;}catch(e){}
+    try{var cs=getComputedStyle(item);slot.style.borderRadius=cs.borderRadius;
+      /* exact footprint incl. margins: layout must not jump when lifting */
+      slot.style.marginTop=cs.marginTop;slot.style.marginBottom=cs.marginBottom;
+      slot.style.marginLeft=cs.marginLeft;slot.style.marginRight=cs.marginRight;}catch(e){}
     item.parentNode.insertBefore(slot,item.nextSibling);
     drag={group:group,item:item,slot:slot,id:pending.id,
       offX:pending.x-rect.left,offY:pending.y-rect.top,
@@ -4297,7 +4305,8 @@ body.pl-drag-active{overscroll-behavior:none;-webkit-user-select:none;user-selec
     item.style.width=rect.width+"px";item.style.height=rect.height+"px";
     item.style.left=rect.left+"px";item.style.top=rect.top+"px";
     item.classList.add("pl-drag-float");
-    containers[group].classList.add("pl-jiggle");
+    drag.startedAt=performance.now();
+    containers[group].classList.add("pl-jiggle","pl-jiggle-"+group);
     document.body.classList.add("pl-drag-active");
     haptic("medium");
     showHint("✋ بکش و جابه‌جا کن — ول کنی ذخیره می‌شه",true);
@@ -4335,6 +4344,7 @@ body.pl-drag-active{overscroll-behavior:none;-webkit-user-select:none;user-selec
     var first={};
     sibs.forEach(function(el){var r=el.getBoundingClientRect();first[el.dataset.plKey]=[r.left,r.top];});
     parent.insertBefore(drag.slot,target);
+    var startedAt=drag.startedAt||performance.now();
     sibs.forEach(function(el){
       var f=first[el.dataset.plKey];if(!f)return;
       var r=el.getBoundingClientRect(),dx=f[0]-r.left,dy=f[1]-r.top;
@@ -4342,9 +4352,15 @@ body.pl-drag-active{overscroll-behavior:none;-webkit-user-select:none;user-selec
       el.style.animation="none";el.style.transition="none";
       el.style.transform="translate("+dx+"px,"+dy+"px)";
       requestAnimationFrame(function(){
-        el.style.transition="transform .2s cubic-bezier(.22,1,.36,1)";
+        el.style.transition="transform .3s cubic-bezier(.22,1,.36,1)";
         el.style.transform="";
-        setTimeout(function(){el.style.animation="";el.style.transition="";},220);
+        setTimeout(function(){
+          el.style.transition="";
+          /* rejoin the shared wiggle in the SAME phase as every other box
+             (alternate cycle = 680ms) so all stay aligned, never rattling */
+          el.style.animation="";
+          el.style.animationDelay=(-((performance.now()-startedAt)%680))+"ms";
+        },310);
       });
     });
     var idx=Array.prototype.indexOf.call(parent.children,drag.slot);
@@ -4363,7 +4379,8 @@ body.pl-drag-active{overscroll-behavior:none;-webkit-user-select:none;user-selec
     drag.slot.replaceWith(item);
     item.classList.remove("pl-drag-float");
     item.style.width="";item.style.height="";item.style.left="";item.style.top="";
-    containers[group].classList.remove("pl-jiggle");
+    containers[group].classList.remove("pl-jiggle","pl-jiggle-"+group);
+    itemsOf(group).forEach(function(el){el.style.animationDelay="";el.style.transform="";el.style.transition="";});
     document.body.classList.remove("pl-drag-active");
     drag=null;
     suppressClickUntil=Date.now()+400;
