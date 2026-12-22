@@ -2191,7 +2191,7 @@ setTimeout(reveal,2800);})();
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_IDS = new Set([8968960760]); // Yousef, NUMERIC Telegram ID only, never username
-    const APP_VERSION = "20261222-pedilearn-glasscards-v2";
+    const APP_VERSION = "20261222-pedilearn-glassall-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -4780,6 +4780,185 @@ html,body{background:var(--pl-bg)!important}
     if(card&&e.pointerType==="mouse"&&(!e.relatedTarget||!card.contains(e.relatedTarget)))clear(false);
   },{passive:true});
   window.addEventListener("scroll",function(){if(card)clear(false);},{passive:true});
+})();
+</script>
+
+<!-- pedilearn-glassall-v1 + pedilearn-tiltall-v1: owner 2026-12-22 approved
+     subject-card glass/tilt and ordered it everywhere ("کل آیکون بخش های
+     مینی اپ اونطوری"). Same frosted glass + finger tilt/shine on every
+     section surface, control and icon tile. Subject/type colors preserved
+     via --glass-c (--hero-c/--tc/--resume-c/--card-c); theme tints the rest.
+     Passive listeners, no preventDefault: scroll, taps, drag-reorder,
+     flashcard flip, seek and player gestures untouched. -->
+<style id="pedilearn-glassall-v1">
+/* per-surface glass tint: subject color wins, theme otherwise */
+.course-hero,.chapter-row{--glass-c:var(--hero-c,var(--pla))}
+.track-card{--glass-c:var(--tc,var(--pla))}
+.continue-card{--glass-c:var(--resume-c,var(--pla))}
+.shab-entry,.dstreak{--glass-c:#f59e0b}
+.track-tag,.track-dl-btn,.lyrics-soon-badge{--glass-c:var(--tc,var(--pla))}
+.ch-num,.hero-badge{--glass-c:var(--hero-c,var(--pla))}
+.continue-play{--glass-c:var(--resume-c,var(--pla))}
+.card-pct,.voice-chip,.card-icon{--glass-c:var(--card-c,var(--pla))}
+.shab-done{--glass-c:#00c2a8}
+:where(.topbar-lark,.stats-glass,.dstreak,.continue-card,.featured-card,.pl-grade,.pl-menu,.pl-empty,.pl-shared-note,.course-hero,.chapter-row,.shab-entry,.track-card,#player,.notes-sheet,.note-item,.shab-hero,.shab-menu-card,.shab-subj,.shab-voice,.shab-done,.pl-hero,.pl-track,.pl-guard-card,.pl-ref-card,.pl-theme-card,.dtour-card,.dtour-tip,.lock-card,.lyr-empty,.toast,.pl-profile,.notes-chip,.icon-circle,#plThemeTab,.pl-switch,.f-tab,.back-btn,.pl-back,.shab-back,.pl-opt,.hero-badge,.voice-chip,.card-pct,.track-tag,.lyrics-soon-badge,.continue-play,.track-play-btn,.track-dl-btn,.mini-btn,.mini-ctl,.t-btn,.act-btn,.center-badge,#btnBackToLine,#btnLyrClose,.now-ctl,.now-play,.pill-btn,.shab-tab,.shab-btn,.pl-guard-btn,.pl-ref-btn,.pl-theme-opt,.pl-theme-custom,.pl-theme-close,.dtour-btn,.dtour-help,.lock-submit,.lock-now,.user-pill,.lock-chip,.sj-chip,.se-chip,.pl-chip,.pl-chip2,.notes-badge,.dstreak-dot,.shab-cat,.shab-count,.shab-phase span,.pl-guard-step,.pl-guard-chips span,.pl-guard-hello,.pl-ref-link,.note-del,.dtour-close){--glass-c:var(--pla);--g-shine-x:86%;--g-shine-y:-6%;--g-shine-o:0}
+:where(.topbar-lark,.stats-glass,.dstreak,.continue-card,.featured-card,.pl-grade,.pl-menu,.pl-empty,.pl-shared-note,.course-hero,.chapter-row,.shab-entry,.track-card,#player,.notes-sheet,.note-item,.shab-hero,.shab-menu-card,.shab-subj,.shab-voice,.shab-done,.pl-hero,.pl-track,.pl-guard-card,.pl-ref-card,.pl-theme-card,.dtour-card,.dtour-tip,.lock-card,.lyr-empty,.toast,.pl-profile,.notes-chip,.icon-circle,#plThemeTab,.pl-switch,.f-tab,.back-btn,.pl-back,.shab-back,.pl-opt,.hero-badge,.voice-chip,.card-pct,.track-tag,.lyrics-soon-badge,.continue-play,.track-play-btn,.track-dl-btn,.mini-btn,.mini-ctl,.t-btn,.act-btn,.center-badge,#btnBackToLine,#btnLyrClose,.now-ctl,.now-play,.pill-btn,.shab-tab,.shab-btn,.pl-guard-btn,.pl-ref-btn,.pl-theme-opt,.pl-theme-custom,.pl-theme-close,.dtour-btn,.dtour-help,.lock-submit,.lock-now,.user-pill,.lock-chip,.sj-chip,.se-chip,.pl-chip,.pl-chip2,.notes-badge,.dstreak-dot,.shab-cat,.shab-count,.shab-phase span,.pl-guard-step,.pl-guard-chips span,.pl-guard-hello,.pl-ref-link,.note-del,.dtour-close){position:relative}
+.topbar-lark,.stats-glass,.dstreak,.continue-card,.featured-card,.pl-grade,.pl-menu,.pl-empty,.pl-shared-note,.course-hero,.chapter-row,.shab-entry,.track-card,#player,.notes-sheet,.note-item,.shab-hero,.shab-menu-card,.shab-subj,.shab-voice,.shab-done,.pl-hero,.pl-track,.pl-guard-card,.pl-ref-card,.pl-theme-card,.dtour-card,.dtour-tip,.lock-card,.lyr-empty,.toast{
+  background:
+    radial-gradient(130% 95% at 88% -10%,color-mix(in srgb,var(--glass-c) 20%,transparent),transparent 58%),
+    linear-gradient(152deg,rgba(255,255,255,.10),rgba(255,255,255,.032) 44%,color-mix(in srgb,var(--glass-c) 8%,rgba(255,255,255,.014)) 100%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);
+  border:1px solid color-mix(in srgb,var(--glass-c) 24%,rgba(255,255,255,.16))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05),
+    0 16px 36px rgba(0,0,0,.34),0 7px 20px color-mix(in srgb,var(--glass-c) 14%,transparent)!important;
+  transform-style:preserve-3d}
+/* flashcard faces: glass too, but flip transform stays theirs */
+.shab-face{--glass-c:var(--pla);
+  background:radial-gradient(130% 95% at 88% -10%,color-mix(in srgb,var(--glass-c) 18%,transparent),transparent 58%),
+    linear-gradient(152deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 44%,color-mix(in srgb,var(--pla) 9%,rgba(16,19,28,.72)) 100%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);
+  border:1px solid color-mix(in srgb,var(--glass-c) 26%,rgba(255,255,255,.16))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 22px 48px rgba(0,0,0,.42)!important}
+.shab-face.back{--glass-c:#00c2a8}
+/* lyrics bars: frosted glass strips (no tilt, full width) */
+#lyricsView .lyr-top-wrap,#lyricsView .lyr-controls{
+  background:linear-gradient(152deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 50%,color-mix(in srgb,var(--pla) 7%,rgba(10,12,20,.55)))!important;
+  -webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%)}
+/* controls & chips: smaller frosted glass */
+.pl-profile,.notes-chip,.icon-circle,#plThemeTab,.pl-switch,.f-tab,.back-btn,.pl-back,.shab-back,.pl-opt,.hero-badge,.voice-chip,.card-pct,.track-tag,.lyrics-soon-badge,.continue-play,.track-play-btn,.track-dl-btn,.mini-btn,.mini-ctl,.t-btn,.act-btn,.center-badge,#btnBackToLine,#btnLyrClose,.now-ctl,.now-play,.pill-btn,.shab-tab,.shab-btn,.pl-guard-btn,.pl-ref-btn,.pl-theme-opt,.pl-theme-custom,.pl-theme-close,.dtour-btn,.dtour-help,.lock-submit,.lock-now,.user-pill,.lock-chip,.sj-chip,.se-chip,.pl-chip,.pl-chip2,.notes-badge,.dstreak-dot,.shab-cat,.shab-count,.shab-phase span,.pl-guard-step,.pl-guard-chips span,.pl-guard-hello,.pl-ref-link,.note-del,.dtour-close{
+  background:linear-gradient(152deg,rgba(255,255,255,.13),rgba(255,255,255,.045) 48%,color-mix(in srgb,var(--glass-c) 10%,rgba(255,255,255,.02)))!important;
+  -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
+  border:1px solid color-mix(in srgb,var(--glass-c) 26%,rgba(255,255,255,.18))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05),
+    0 8px 20px rgba(0,0,0,.28),0 4px 12px color-mix(in srgb,var(--glass-c) 13%,transparent)!important;
+  transform-style:preserve-3d}
+/* filled/selected states keep their identity color, gain glass depth */
+.pl-grade.on,.f-tab.active,.pl-opt.on,.shab-tab.on,.shab-phase span.on,.shab-subj.active .sj-chip,.dstreak-day.done .dstreak-dot,.pl-theme-opt.on,.act-btn.active,.pl-guard-step.on{
+  background:linear-gradient(150deg,color-mix(in srgb,var(--pla) 72%,#fff),var(--pla) 58%,var(--pla2))!important;color:var(--pl-on)!important;
+  border-color:color-mix(in srgb,var(--pla) 65%,rgba(255,255,255,.3))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,0,0,.16),
+    0 10px 24px rgba(var(--pla-rgb),.34)!important}
+.continue-play,.track-play-btn,.now-play,.t-btn.play-main,.pl-guard-main,.pl-ref-main,.dtour-btn.primary,.shab-btn.gold,.lock-submit,.se-chip,.pl-chip2,.notes-badge,.shab-cat{
+  background:linear-gradient(150deg,color-mix(in srgb,var(--pla) 72%,#fff),var(--pla) 58%,var(--pla2))!important;color:var(--pl-on)!important;
+  border:1px solid color-mix(in srgb,var(--pla) 60%,rgba(255,255,255,.35))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -7px 14px rgba(0,0,0,.18),
+    0 12px 28px rgba(var(--pla-rgb),.36)!important}
+.shab-btn.ok{background:linear-gradient(150deg,#5eead4,#00c2a8 60%,#0d9488)!important;color:#04241d!important;border-color:rgba(94,234,212,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 28px rgba(0,194,168,.32)!important}
+.shab-btn.bad{background:linear-gradient(150deg,#fda4af,#fb7185 55%,#e11d48)!important;color:#fff!important;border-color:rgba(253,164,175,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 12px 28px rgba(225,29,72,.32)!important}
+.shab-face.back .shab-cat{background:linear-gradient(150deg,#5eead4,#00c2a8 60%,#0d9488)!important;color:#04241d!important}
+/* specular shine layer tracking the finger (never blocks taps) */
+:where(.topbar-lark,.stats-glass,.dstreak,.continue-card,.featured-card,.pl-grade,.pl-menu,.pl-empty,.pl-shared-note,.course-hero,.chapter-row,.shab-entry,.track-card,#player,.notes-sheet,.note-item,.shab-hero,.shab-menu-card,.shab-subj,.shab-voice,.shab-done,.pl-hero,.pl-track,.pl-guard-card,.pl-ref-card,.pl-theme-card,.dtour-card,.dtour-tip,.lock-card,.lyr-empty,.toast,.pl-profile,.notes-chip,.icon-circle,#plThemeTab,.pl-switch,.f-tab,.back-btn,.pl-back,.shab-back,.pl-opt,.hero-badge,.voice-chip,.card-pct,.track-tag,.lyrics-soon-badge,.continue-play,.track-play-btn,.track-dl-btn,.mini-btn,.mini-ctl,.t-btn,.act-btn,.center-badge,#btnBackToLine,#btnLyrClose,.now-ctl,.now-play,.pill-btn,.shab-tab,.shab-btn,.pl-guard-btn,.pl-ref-btn,.pl-theme-opt,.pl-theme-custom,.pl-theme-close,.dtour-btn,.dtour-help,.lock-submit,.lock-now,.user-pill,.lock-chip,.sj-chip,.se-chip,.pl-chip,.pl-chip2,.notes-badge,.dstreak-dot,.shab-cat,.shab-count,.shab-phase span,.pl-guard-step,.pl-guard-chips span,.pl-guard-hello,.pl-ref-link,.note-del,.dtour-close)::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background:
+    radial-gradient(220px 160px at var(--g-shine-x,86%) var(--g-shine-y,-6%),rgba(255,255,255,calc(.07 + var(--g-shine-o,0)*.17)),rgba(255,255,255,.02) 46%,transparent 68%),
+    linear-gradient(118deg,transparent 34%,rgba(255,255,255,.07) 47%,rgba(255,255,255,.015) 55%,transparent 67%)}
+:where(.topbar-lark,.stats-glass,.dstreak,.continue-card,.featured-card,.pl-grade,.pl-menu,.pl-empty,.pl-shared-note,.course-hero,.chapter-row,.shab-entry,.track-card,#player,.notes-sheet,.note-item,.shab-hero,.shab-menu-card,.shab-subj,.shab-voice,.shab-done,.pl-hero,.pl-track,.pl-guard-card,.pl-ref-card,.pl-theme-card,.dtour-card,.dtour-tip,.lock-card,.lyr-empty,.toast,.pl-profile,.notes-chip,.icon-circle,#plThemeTab,.pl-switch,.f-tab,.back-btn,.pl-back,.shab-back,.pl-opt,.hero-badge,.voice-chip,.card-pct,.track-tag,.lyrics-soon-badge,.continue-play,.track-play-btn,.track-dl-btn,.mini-btn,.mini-ctl,.t-btn,.act-btn,.center-badge,#btnBackToLine,#btnLyrClose,.now-ctl,.now-play,.pill-btn,.shab-tab,.shab-btn,.pl-guard-btn,.pl-ref-btn,.pl-theme-opt,.pl-theme-custom,.pl-theme-close,.dtour-btn,.dtour-help,.lock-submit,.lock-now,.user-pill,.lock-chip,.sj-chip,.se-chip,.pl-chip,.pl-chip2,.notes-badge,.dstreak-dot,.shab-cat,.shab-count,.shab-phase span,.pl-guard-step,.pl-guard-chips span,.pl-guard-hello,.pl-ref-link,.note-del,.dtour-close)>*{position:relative;z-index:1}
+/* icon tiles & covers: glass frame, own artwork/colors untouched */
+.pl-avatar,.dstreak-flame,.continue-cover,.featured-card img,.course-hero img,.ch-num,.sm-ic,.se-flame,.sv-play,.pl-ref-icon,.pl-guard-orb,.dtour-card img,.lock-logo,.card-icon,#pCover,#lyrCover,.now-cover,.pl-orb,.pl-guard-hello img,.pl-guard-hello i,.pl-guard-step b{
+  border:1px solid rgba(255,255,255,.30)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 26px rgba(0,0,0,.45),
+    0 0 0 1px rgba(255,255,255,.06),0 6px 18px color-mix(in srgb,var(--glass-c,var(--pla)) 26%,transparent)!important}
+.ch-num,.sm-ic,.se-flame,.sv-play,.pl-ref-icon,.dstreak-flame{
+  background:radial-gradient(120% 100% at 82% -8%,rgba(255,255,255,.28),transparent 55%),
+    linear-gradient(152deg,color-mix(in srgb,var(--glass-c,var(--pla)) 30%,rgba(255,255,255,.10)),color-mix(in srgb,var(--glass-c,var(--pla)) 14%,rgba(255,255,255,.03)))!important;
+  -webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%)}
+.pl-avatar,.pl-guard-orb,.pl-orb,.pl-guard-hello i,.pl-guard-step b{
+  background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--pla) 55%,#fff),var(--pla) 56%,var(--pla2))!important;
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.5),inset 0 -7px 14px rgba(0,0,0,.24),
+    0 10px 24px rgba(var(--pla-rgb),.36)!important}
+/* progress tracks: glass groove, glowing fill */
+.card-bar,.continue-progress,.tp-track,.shab-prog,.mini-progress-bar{
+  background:rgba(255,255,255,.10)!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.07)!important}
+input.seek-range::-webkit-slider-thumb{background:radial-gradient(circle at 34% 28%,#fff,color-mix(in srgb,var(--pla) 45%,#fff) 62%,var(--pla))!important;
+  border:1px solid rgba(255,255,255,.65)!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.8),0 4px 12px rgba(var(--pla-rgb),.45)!important}
+/* ---- tilt ---- */
+.pl-gtilting{transform:perspective(760px) rotateX(var(--g-tilt-x,0deg)) rotateY(var(--g-tilt-y,0deg)) scale(.988)!important;
+  transition:transform .14s ease-out,border-color .25s ease,box-shadow .25s ease!important;
+  border-color:color-mix(in srgb,var(--glass-c,var(--pla)) 46%,rgba(255,255,255,.26))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.06),
+    0 24px 48px rgba(0,0,0,.44),0 10px 28px color-mix(in srgb,var(--glass-c,var(--pla)) 24%,transparent)!important}
+.pl-gtilting>*{transform:translateZ(14px)}
+.pl-gtilting :where(.card-icon,.continue-cover,.featured-card img,.course-hero img,.ch-num,.sm-ic,.se-flame,.sv-play,.pl-avatar,.dstreak-flame,.pl-ref-icon,.pl-guard-orb,.now-cover){transform:translateZ(12px)}
+:where(.topbar-lark,.stats-glass,.dstreak,.continue-card,.featured-card,.pl-grade,.pl-menu,.pl-empty,.pl-shared-note,.course-hero,.chapter-row,.shab-entry,.track-card,#player,.notes-sheet,.note-item,.shab-hero,.shab-menu-card,.shab-subj,.shab-voice,.shab-done,.pl-hero,.pl-track,.pl-guard-card,.pl-ref-card,.pl-theme-card,.dtour-card,.dtour-tip,.lock-card,.lyr-empty,.toast,.pl-profile,.notes-chip,.icon-circle,#plThemeTab,.pl-switch,.f-tab,.back-btn,.pl-back,.shab-back,.pl-opt,.hero-badge,.voice-chip,.card-pct,.track-tag,.lyrics-soon-badge,.continue-play,.track-play-btn,.track-dl-btn,.mini-btn,.mini-ctl,.t-btn,.act-btn,.center-badge,#btnBackToLine,#btnLyrClose,.now-ctl,.now-play,.pill-btn,.shab-tab,.shab-btn,.pl-guard-btn,.pl-ref-btn,.pl-theme-opt,.pl-theme-custom,.pl-theme-close,.dtour-btn,.dtour-help,.lock-submit,.lock-now,.user-pill,.lock-chip,.sj-chip,.se-chip,.pl-chip,.pl-chip2,.notes-badge,.dstreak-dot,.shab-cat,.shab-count,.shab-phase span,.pl-guard-step,.pl-guard-chips span,.pl-guard-hello,.pl-ref-link,.note-del,.dtour-close)>*{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.pl-gtilt-reset{transition:transform .5s cubic-bezier(.22,1.4,.36,1),border-color .3s ease,box-shadow .3s ease!important}
+#player.pl-gtilting{transform:perspective(760px) rotateX(var(--g-tilt-x,0deg)) rotateY(var(--g-tilt-y,0deg)) scale(.988)!important}
+#player.hidden{transform:translateY(160%)!important}
+/* drag-reorder float & flashcard flip always win over tilt */
+.pl-drag-float{transform:scale(1.02)!important}
+.shab-face.pl-gtilting{transform:none!important}
+@media(prefers-reduced-motion:reduce){.pl-gtilting{transform:none!important}.pl-gtilting>*{transform:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .topbar-lark,.stats-glass,.dstreak,.continue-card,.featured-card,.pl-grade,.pl-menu,.pl-empty,.pl-shared-note,.course-hero,.chapter-row,.shab-entry,.track-card,#player,.notes-sheet,.note-item,.shab-hero,.shab-menu-card,.shab-subj,.shab-voice,.shab-done,.pl-hero,.pl-track,.pl-guard-card,.pl-ref-card,.pl-theme-card,.dtour-card,.dtour-tip,.lock-card,.lyr-empty,.toast,.pl-profile,.notes-chip,.icon-circle,#plThemeTab,.pl-switch,.f-tab,.back-btn,.pl-back,.shab-back,.pl-opt,.hero-badge,.voice-chip,.card-pct,.track-tag,.lyrics-soon-badge,.continue-play,.track-play-btn,.track-dl-btn,.mini-btn,.mini-ctl,.t-btn,.act-btn,.center-badge,#btnBackToLine,#btnLyrClose,.now-ctl,.now-play,.pill-btn,.shab-tab,.shab-btn,.pl-guard-btn,.pl-ref-btn,.pl-theme-opt,.pl-theme-custom,.pl-theme-close,.dtour-btn,.dtour-help,.lock-submit,.lock-now,.user-pill,.lock-chip,.sj-chip,.se-chip,.pl-chip,.pl-chip2,.notes-badge,.dstreak-dot,.shab-cat,.shab-count,.shab-phase span,.pl-guard-step,.pl-guard-chips span,.pl-guard-hello,.pl-ref-link,.note-del,.dtour-close,.shab-face{background:linear-gradient(165deg,color-mix(in srgb,var(--glass-c,var(--pla)) 10%,rgba(20,22,34,.95)),rgba(11,13,21,.97))!important}}
+@media(prefers-reduced-transparency:reduce){
+  .topbar-lark,.stats-glass,.dstreak,.continue-card,.featured-card,.pl-grade,.pl-menu,.pl-empty,.pl-shared-note,.course-hero,.chapter-row,.shab-entry,.track-card,#player,.notes-sheet,.note-item,.shab-hero,.shab-menu-card,.shab-subj,.shab-voice,.shab-done,.pl-hero,.pl-track,.pl-guard-card,.pl-ref-card,.pl-theme-card,.dtour-card,.dtour-tip,.lock-card,.lyr-empty,.toast,.pl-profile,.notes-chip,.icon-circle,#plThemeTab,.pl-switch,.f-tab,.back-btn,.pl-back,.shab-back,.pl-opt,.hero-badge,.voice-chip,.card-pct,.track-tag,.lyrics-soon-badge,.continue-play,.track-play-btn,.track-dl-btn,.mini-btn,.mini-ctl,.t-btn,.act-btn,.center-badge,#btnBackToLine,#btnLyrClose,.now-ctl,.now-play,.pill-btn,.shab-tab,.shab-btn,.pl-guard-btn,.pl-ref-btn,.pl-theme-opt,.pl-theme-custom,.pl-theme-close,.dtour-btn,.dtour-help,.lock-submit,.lock-now,.user-pill,.lock-chip,.sj-chip,.se-chip,.pl-chip,.pl-chip2,.notes-badge,.dstreak-dot,.shab-cat,.shab-count,.shab-phase span,.pl-guard-step,.pl-guard-chips span,.pl-guard-hello,.pl-ref-link,.note-del,.dtour-close,.shab-face{-webkit-backdrop-filter:none;backdrop-filter:none;
+    background:linear-gradient(165deg,color-mix(in srgb,var(--glass-c,var(--pla)) 9%,#141624),#0d0f18)!important}}
+</style>
+<script>
+(function(){
+  "use strict";
+  /* pedilearn-tiltall-v1: one delegated tilt engine for every glass
+     surface/control/icon section. Course cards keep their own engine. */
+  var SEL=".topbar-lark,.stats-glass,.dstreak,.continue-card,.featured-card,.pl-grade,.pl-menu,.pl-empty,.pl-shared-note,.course-hero,.chapter-row,.shab-entry,.track-card,#player,.notes-sheet,.note-item,.shab-hero,.shab-menu-card,.shab-subj,.shab-voice,.shab-done,.pl-hero,.pl-track,.pl-guard-card,.pl-ref-card,.pl-theme-card,.dtour-card,.dtour-tip,.lock-card,.lyr-empty,.toast,.pl-profile,.notes-chip,.icon-circle,#plThemeTab,.pl-switch,.f-tab,.back-btn,.pl-back,.shab-back,.pl-opt,.hero-badge,.voice-chip,.card-pct,.track-tag,.lyrics-soon-badge,.continue-play,.track-play-btn,.track-dl-btn,.mini-btn,.mini-ctl,.t-btn,.act-btn,.center-badge,#btnBackToLine,#btnLyrClose,.now-ctl,.now-play,.pill-btn,.shab-tab,.shab-btn,.pl-guard-btn,.pl-ref-btn,.pl-theme-opt,.pl-theme-custom,.pl-theme-close,.dtour-btn,.dtour-help,.lock-submit,.lock-now,.user-pill,.lock-chip,.sj-chip,.se-chip,.pl-chip,.pl-chip2,.notes-badge,.dstreak-dot,.shab-cat,.shab-count,.shab-phase span,.pl-guard-step,.pl-guard-chips span,.pl-guard-hello,.pl-ref-link,.note-del,.dtour-close";
+  var SKIP="input,textarea,select,.seek-range,.lyr-line,#lyrLines,.course-card,.pl-drag-float,.dtour-spotlight";
+  var NOTILT=".notes-sheet,.pl-theme-card,.toast,#plThemeTab,#btnBackToLine";
+  var el=null,raf=0,lastEv=null,downAt=0;
+  function clear(instant){
+    if(!el)return;
+    var c=el;el=null;
+    c.classList.remove("pl-gtilting");
+    if(!instant){c.classList.add("pl-gtilt-reset");setTimeout(function(){c.classList.remove("pl-gtilt-reset")},520);}
+    c.style.setProperty("--g-shine-o","0");
+    c.style.setProperty("--g-shine-x","86%");c.style.setProperty("--g-shine-y","-6%");
+    c.style.removeProperty("--g-tilt-x");c.style.removeProperty("--g-tilt-y");
+  }
+  function apply(){
+    raf=0;
+    if(!el||!lastEv)return;
+    if(document.body.classList.contains("pl-drag-active")||el.classList.contains("pl-drag-float")){clear(true);return;}
+    var r=el.getBoundingClientRect();if(!r.width||!r.height)return;
+    var px=Math.max(0,Math.min(1,(lastEv.clientX-r.left)/r.width));
+    var py=Math.max(0,Math.min(1,(lastEv.clientY-r.top)/r.height));
+    var amp=r.width>300?5.2:(r.width<64?10:7.2); /* big surfaces subtle, icons lively */
+    el.style.setProperty("--g-tilt-x",((0.5-py)*amp).toFixed(2)+"deg");
+    el.style.setProperty("--g-tilt-y",((px-0.5)*amp).toFixed(2)+"deg");
+    el.style.setProperty("--g-shine-x",(px*100).toFixed(1)+"%");
+    el.style.setProperty("--g-shine-y",(py*100).toFixed(1)+"%");
+    el.style.setProperty("--g-shine-o","1");
+    el.classList.remove("pl-gtilt-reset");
+    el.classList.add("pl-gtilting");
+  }
+  function queue(e){lastEv=e;if(!raf)raf=requestAnimationFrame(apply);}
+  function pick(e){
+    var t=e.target;
+    if(!t||!t.closest)return null;
+    if(t.closest(SKIP))return null;
+    var c=t.closest(SEL);
+    if(!c||c.disabled||c.getAttribute("aria-disabled")==="true")return null;
+    if(c.matches(NOTILT)||c.closest(".shab-face"))return null;
+    return c;
+  }
+  document.addEventListener("pointerdown",function(e){
+    if(e.button!==undefined&&e.button>0)return;
+    var c=pick(e);
+    if(!c){if(el)clear(false);return;}
+    if(el&&el!==c)clear(true);
+    el=c;downAt=Date.now();queue(e);
+  },{passive:true});
+  document.addEventListener("pointermove",function(e){
+    if(e.pointerType==="mouse"&&!el){
+      var c=pick(e);if(!c)return;el=c;
+    }
+    if(!el)return;
+    if(e.pointerType!=="mouse"&&e.buttons===0){clear(false);return;}
+    queue(e);
+  },{passive:true});
+  ["pointerup","pointercancel"].forEach(function(t){
+    document.addEventListener(t,function(){clear(false);},{passive:true});
+  });
+  document.addEventListener("pointerout",function(e){
+    if(el&&e.pointerType==="mouse"&&(!e.relatedTarget||!el.contains(e.relatedTarget)))clear(false);
+  },{passive:true});
+  window.addEventListener("scroll",function(){if(el)clear(false);},{passive:true});
 })();
 </script>
 </body>
