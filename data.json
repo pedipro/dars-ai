@@ -4177,6 +4177,52 @@
          ]
         }
        ]
+      },
+      {
+       "id": "zist3",
+       "title": "زیست‌شناسی ۳",
+       "icon": "🧬",
+       "color": "#22c55e",
+       "description": "مولکول‌های اطلاعاتی تا رفتارهای جانوران — دوازدهم تجربی",
+       "chapters": [
+        {
+         "id": "zist3-ch1",
+         "number": 1,
+         "title": "مولکول‌های اطلاعاتی",
+         "description": "نوکلئیک اسیدها، همانندسازی دنا و پروتئین‌ها",
+         "sections": [
+          {
+           "id": "zist3-ch1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "نوکلئیک اسیدها، همانندسازی دنا و پروتئین‌ها",
+           "audios": [
+            {
+             "id": "g12t-zist3-ch1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۱ زیست‌شناسی ۳ — مولکول‌های اطلاعاتی",
+             "file": "audio/g12t-zist3-ch1-summary.ogg",
+             "duration": 576
+            },
+            {
+             "id": "g12t-zist3-ch1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ زیست‌شناسی ۳ — مولکول‌های اطلاعاتی — قسمت 1",
+             "file": "audio/g12t-zist3-ch1-comp-p1.ogg",
+             "duration": 519
+            },
+            {
+             "id": "g12t-zist3-ch1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ زیست‌شناسی ۳ — مولکول‌های اطلاعاتی — قسمت 2",
+             "file": "audio/g12t-zist3-ch1-comp-p2.ogg",
+             "duration": 550
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     }
