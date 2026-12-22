@@ -2145,7 +2145,7 @@ input.seek-range{height:44px!important}
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_IDS = new Set([8968960760]); // Yousef, NUMERIC Telegram ID only, never username
-    const APP_VERSION = "20261222-pedilearn-themefull-v2";
+    const APP_VERSION = "20261222-pedilearn-guardfix-v3";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3983,20 +3983,23 @@ body.pl-tajrobi .course-card[data-id="fizik"]{display:none!important}
   document.addEventListener("play",function(e){
     if(!window.__pedilearnGuard.verified&&e.target&&e.target.tagName==="AUDIO"){e.target.pause();}
   },true);
+  var lastGuardErr="";
   async function liveVerify(force){
     try{
       var init=initData();
-      if(!init)return null;
-      var ctl=new AbortController(); setTimeout(function(){ctl.abort()},9000);
-      var r=await fetch(PL_GUARD_API+"/verify-member",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({init_data:init,force:!!force}),signal:ctl.signal});
-      if(!r.ok)return null; /* 502 = Telegram unreachable, NOT non-member */
+      if(!init){lastGuardErr="no-initdata";return null;}
+      var ctl=new AbortController(); setTimeout(function(){ctl.abort()},16000);
+      var r=await fetch(PL_GUARD_API+"/verify-member",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({init_data:init,force:!!force}),signal:ctl.signal,cache:"no-store"});
+      if(!r.ok){lastGuardErr="http-"+r.status;return null;} /* 502 = Telegram unreachable, NOT non-member */
       var d=await r.json();
-      return d.ok===true?true:(d.ok===false?false:null);
-    }catch(e){return null;}
+      if(d.ok===true)return true;
+      if(d.ok===false){lastGuardErr="status-"+(d.status||"?");return false;}
+      lastGuardErr="bad-response";return null;
+    }catch(e){lastGuardErr=(e&&e.name==="AbortError")?"timeout":"network";return null;}
   }
-  var checking=false;
+  var checking=false,queuedForce=false;
   async function check(retries,force){
-    if(checking)return;
+    if(checking){if(force)queuedForce=true;return;}
     checking=true;
     try{
       var user=resolveUser();
@@ -4008,18 +4011,18 @@ body.pl-tajrobi .course-card[data-id="fizik"]{display:none!important}
         return;
       }
       var live=await liveVerify(force);
-      /* pedilearn-guardfix-v2: a fresh (re)join can take a few seconds to
-         show in getChatMember — auto-retry twice before locking, guard
-         stays up (fail-closed) meanwhile */
-      for(var i=0;live===false&&i<2;i++){
-        await new Promise(function(res){setTimeout(res,i===0?1200:2500)});
+      /* pedilearn-guardfix-v3: auto-retry BOTH false (fresh rejoin lag in
+         getChatMember) and null (slow/blocked network to workers.dev,
+         502, timeout) before locking; guard stays up (fail-closed). */
+      for(var i=0;live!==true&&i<3;i++){
+        await new Promise(function(res){setTimeout(res,[1200,2500,4000][i])});
         live=await liveVerify(true);
       }
       if(live===true){unlock();return;}
       if(live===false){lockLeft();return;}
       /* unreachable / invalid: fail closed, retry in place */
-      lock("بررسی عضویت انجام نشد","نتونستیم عضویتت رو تو کانال <b>@pedilearn</b> بررسی کنیم. اینترنتت رو چک کن و «عضو شدم، بررسی کن» رو بزن.",2);
-    }finally{checking=false;}
+      lock("بررسی عضویت انجام نشد","نتونستیم عضویتت رو تو کانال <b>@pedilearn</b> بررسی کنیم. اینترنتت رو چک کن و «عضو شدم، بررسی کن» رو بزن.<br><small style=\"opacity:.55\">کد خطا: "+lastGuardErr+"</small>",2);
+    }finally{checking=false;if(queuedForce){queuedForce=false;check(0,true);}}
   }
   async function revalidate(fromBackground){
     if(!window.__pedilearnGuard.verified){check(2);return;}
