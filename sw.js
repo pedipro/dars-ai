@@ -1,5 +1,8 @@
-// dars-ai SW v3: index network-first, NEVER intercept audio/Range
-const C='dars-v3';
+// dars-ai SW v4: index network-first, NEVER intercept audio/Range.
+// pedilearn-perf-v1: per-track lyrics + shab cards stale-while-revalidate
+// (instant repeat opens, background refresh); data.json stays network-first
+// so new voices appear immediately.
+const C='dars-v4';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
@@ -11,7 +14,14 @@ self.addEventListener('fetch',e=>{
     return;
   }
   if(/\.json$/i.test(u.pathname)){
-    e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>{if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)));
+    if(/\/data\.json$/i.test(u.pathname)){
+      e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>{if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)));
+      return;
+    }
+    e.respondWith(caches.open(C).then(c=>c.match(e.request,{ignoreSearch:true}).then(hit=>{
+      const net=fetch(e.request).then(r=>{if(r.ok)c.put(e.request,r.clone());return r}).catch(()=>hit);
+      return hit||net;
+    })));
     return;
   }
   if(/\.(webp|woff2)$/i.test(u.pathname)){

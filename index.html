@@ -2180,7 +2180,7 @@ setTimeout(reveal,2800);})();
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_IDS = new Set([8968960760]); // Yousef, NUMERIC Telegram ID only, never username
-    const APP_VERSION = "20261222-pedilearn-glassslider-v1";
+    const APP_VERSION = "20261222-pedilearn-perf-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -2202,6 +2202,35 @@ setTimeout(reveal,2800);})();
 
 
     let COURSES=[]; let LYRICS={};
+    /* pedilearn-perf-v1: lyrics used to be one 6.9MB lyrics.json fetched and
+       JSON-parsed at boot on every phone (2.1MB gzip) although only the
+       playing track's lines are ever shown. Now each track's lines live in
+       lyrics/<file>.json (median ~34KB) and load on demand when the track
+       starts / lyrics open; full lyrics.json stays as fallback only.
+       Rust/WASM cannot help here: cost was network + JSON parse + GPU
+       backdrop-blur paint, not JS CPU. */
+    const _lyrInflight={};
+    function ensureLyrics(track){
+      if(!track||!track.file)return Promise.resolve([]);
+      const base=track.file.split('/').pop();
+      if(LYRICS[base]){track.lines=LYRICS[base];return Promise.resolve(track.lines);}
+      if(_lyrInflight[base])return _lyrInflight[base];
+      window.__lyricsLoaded=false;
+      const done=lines=>{LYRICS[base]=lines||[];track.lines=LYRICS[base];
+        if(state.playingTrack&&state.playingTrack.file===track.file){
+          state.playingTrack.lines=track.lines;window.__lyricsLoaded=true;
+          if(lyrView.classList.contains('open')){renderLyrics._f="";renderLyrics();updateActiveLine(true);}}
+        return track.lines;};
+      _lyrInflight[base]=fetch('lyrics/'+encodeURIComponent(base)+'.json?v='+APP_VERSION)
+        .then(r=>{if(!r.ok)throw new Error('no-split');return r.json();})
+        .then(done)
+        .catch(()=>fetch('lyrics.json?v='+APP_VERSION).then(r=>r.json())
+          .then(l=>done(l[base]||[]))
+          .catch(()=>{window.__lyricsError=true;return done([]);}))
+        .finally(()=>{delete _lyrInflight[base];});
+      return _lyrInflight[base];
+    }
+    window.__plEnsureLyrics=ensureLyrics;
     const COVER={term1:'covers/term1.webp',hesaban:'covers/hesaban.webp',hendese:'covers/hendese.webp',gosaste:'covers/gosaste.webp',fizik:'covers/fizik.webp',shimi:'covers/shimi.webp',farsi:'covers/farsi.webp',arabi:'covers/arabi.webp',dini:'covers/dini.webp',zaban:'covers/zaban.webp',salamat:'covers/salamat.webp',hoviyat:'covers/hoviyat.webp',test:'covers/test.webp','american-file-1':'covers/american-file-1.webp','american-file-2':'covers/american-file-2.webp','american-file-3':'covers/american-file-3.webp',music:'covers/music.webp'};
     const CAT={hesaban:'spec',hendese:'spec',gosaste:'spec',fizik:'spec',shimi:'spec','american-file-1':'lang','american-file-2':'lang','american-file-3':'lang',music:'lang'};
     const BADGE={grammar:"گرامر",vocabulary:"واژگان",practical:"کاربردی",prerequisite:'پیش‌نیاز',summary:'خلاصه سریع',comprehensive:'درس جامع',teaching:'آموزش',shab:'شب امتحانی'};
@@ -2213,7 +2242,9 @@ setTimeout(reveal,2800);})();
     async function loadRealData(){
       const d=await fetch('data.json?v='+APP_VERSION,{cache:'no-store'}).then(r=>r.json());
       LYRICS={};
-      window.__lyricsLoaded=false;fetch('lyrics.json?v='+APP_VERSION).then(r=>r.json()).then(l=>{window.__lyricsLoaded=true;LYRICS=l;COURSES.forEach(c=>c.chapters.forEach(ch=>ch.tracks.forEach(t=>{t.lines=LYRICS[t.file.split('/').pop()]||[]})));if(state.playingTrack){state.playingTrack.lines=LYRICS[state.playingTrack.file.split('/').pop()]||state.playingTrack.lines||[];}if(lyrView.classList.contains('open'))renderLyrics._f="";renderLyrics();if(state.currentView==='tracks'&&state.selectedCourse&&state.selectedChapter){const _y=window.scrollY;openChapter(state.selectedCourse,state.selectedChapter);window.scrollTo(0,_y);}}).catch(()=>{window.__lyricsError=true;window.__lyricsLoaded=true;if(lyrView.classList.contains("open"))renderLyrics._f="";renderLyrics();if(state.currentView==="tracks"&&state.selectedCourse&&state.selectedChapter){const _y=window.scrollY;openChapter(state.selectedCourse,state.selectedChapter);window.scrollTo(0,_y);}});
+      window.__lyricsLoaded=false;
+      const _plIdle=window.requestIdleCallback?cb=>requestIdleCallback(cb,{timeout:4000}):cb=>setTimeout(cb,2500);
+      _plIdle(()=>{fetch('lyrics/index.json?v='+APP_VERSION).then(r=>r.ok?r.json():null).then(m=>{if(Array.isArray(m)){window.__lyrManifest=new Set(m);if(state.currentView==='tracks'&&state.selectedCourse&&state.selectedChapter){const _y=window.scrollY;openChapter(state.selectedCourse,state.selectedChapter);window.scrollTo(0,_y);}}}).catch(()=>{});});
       const subs=d.levels[0].grades[0].subjects;
       COURSES=subs.map(s=>{
         const chapters=s.chapters.map(ch=>{
@@ -2394,7 +2425,7 @@ const tracks = chapter.tracks;
             <div class="track-top"><span class="track-tag">${t.badge}</span><span class="track-dur">${t.durLabel}</span></div>
             <div class="track-title" dir="auto">${toFa(t.title)}</div>
             <div class="track-progress"><span class="tp-track"><span class="tp-fill" style="display:block;width:${t.progress}%"></span></span></div>
-            <div class="track-meta"><span class="tp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tp-status">${t.progress>=100?"✓ تمام‌شده":t.progress?`${toFa(t.progress)}٪ شنیده‌شده · ${toFa(Math.max(1,Math.round(t.duration*(100-t.progress)/100/60)))} دقیقه مانده`:"شروع نشده"}</span>${(t.lines&&t.lines.length)?`<button class="lyrics-soon-badge" data-lyridx="${i}">متن همگام</button>`:window.__lyricsLoaded?`<span class="lyrics-soon-badge" aria-disabled="true">متن به‌زودی</span>`:`<button class="lyrics-soon-badge" data-lyridx="${i}">متن همگام</button>`}</div>
+            <div class="track-meta"><span class="tp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tp-status">${t.progress>=100?"✓ تمام‌شده":t.progress?`${toFa(t.progress)}٪ شنیده‌شده · ${toFa(Math.max(1,Math.round(t.duration*(100-t.progress)/100/60)))} دقیقه مانده`:"شروع نشده"}</span>${((t.lines&&t.lines.length)||!window.__lyrManifest||window.__lyrManifest.has(t.file.split('/').pop()))?`<button class="lyrics-soon-badge" data-lyridx="${i}">متن همگام</button>`:`<span class="lyrics-soon-badge" aria-disabled="true">متن به‌زودی</span>`}</div>
             <div class="track-foot"><button class="track-play-btn" data-tidx="${i}"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg> پخش ویس</button><button class="track-dl-btn" data-dlidx="${i}" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button></div>
           </div>`
         )
@@ -2420,6 +2451,8 @@ const tracks = chapter.tracks;
       const reqId=++state.playRequestId;
       state.playingCourse = course;
       state.playingTrack = track;
+      ensureLyrics(track);
+      if(!tick._run){tick._run=true;lastTickWall=0;requestAnimationFrame(tick);}
       state.activeIdx = 0;
       const resume=(progressStore[track.file]||{}).t||0;
       state.currentTime = (resume>5 && resume<track.duration-10)?resume:0;
@@ -2646,7 +2679,7 @@ function lightWords(el,frac,line,now){
     function setAppVh(){const tg=window.Telegram?.WebApp;const h=Math.min((tg&&tg.viewportHeight)||window.innerHeight,window.innerHeight)||window.innerHeight;if(h)document.documentElement.style.setProperty('--app-vh',h+'px');}
     setAppVh(); window.addEventListener('resize',setAppVh);
     window.Telegram?.WebApp?.onEvent?.('viewportChanged',setAppVh);
-    function openLyricsView() { if(state.playingTrack)renderLyrics._f="";renderLyrics();
+    function openLyricsView() { if(state.playingTrack){ensureLyrics(state.playingTrack);renderLyrics._f="";}renderLyrics();
       if(!LYRICS_ENABLED){ showToast("🎧 متن همگام — در حال ساخت"); return; }
       setAppVh(); document.body.classList.add('lyrics-open');
       lyrView.classList.add("open"); setPlayerMode("lyrics");
@@ -2683,6 +2716,7 @@ function lightWords(el,frac,line,now){
     // Playback Clock — audio.currentTime is source of truth
     let lastSave=0;
     function tick(now) {
+      tick._run=true;
       if(lastTickWall && state.playingTrack && !audio.paused){
         const delta=Math.min(2,(now-lastTickWall)/1000);
         if(delta>0){listenSeconds+=delta; if(now-lastListenSave>5000){lastListenSave=now;saveListenTime();}}
@@ -2699,7 +2733,7 @@ function lightWords(el,frac,line,now){
         if(now-lastSave>5000){lastSave=now;saveProgress();}
       }
       /* dars-free-access-v1: download free for everyone after password */
-    requestAnimationFrame(tick);
+    if(state.playingTrack)requestAnimationFrame(tick);else tick._run=false;
     }
 
 
@@ -2729,7 +2763,7 @@ function lightWords(el,frac,line,now){
     audio.addEventListener('timeupdate',syncTrackCards);
     // Saved Notes Sheet
     function saveCurrentLine(type) {
-      if(!state.playingTrack||!state.playingTrack.lines||!state.playingTrack.lines.length){showToast("متن همگام این ویس هنوز آماده نیست");return;}
+      if(!state.playingTrack||!state.playingTrack.lines||!state.playingTrack.lines.length){if(state.playingTrack)ensureLyrics(state.playingTrack);showToast("متن همگام این ویس هنوز آماده نیست");return;}
       const _lines=state.playingTrack.lines,_t=audio.currentTime||0;let _idx=0;for(let i=0;i<_lines.length;i++){if(_lines[i].t<=_t+0.05)_idx=i;else break;}state.activeIdx=_idx;
       const line = _lines[_idx];
       if (!line) return;
@@ -2854,7 +2888,7 @@ function lightWords(el,frac,line,now){
     $("lyrDownload").addEventListener("click", () => downloadTrack(state.playingTrack));
     $("miniDlBtn").addEventListener("click", (e)=>{ e.stopPropagation(); downloadTrack(state.playingTrack); });
     $("lyrLoop").addEventListener("click", () => {
-      state.loopSentence = !state.loopSentence;
+      state.loopSentence = !state.loopSentence; if(state.loopSentence&&state.playingTrack)ensureLyrics(state.playingTrack);
       $("lyrLoop").classList.toggle("active", state.loopSentence);
       showToast(state.loopSentence ? "تکرار جمله فعال شد" : "تکرار جمله خاموش شد");
     });
@@ -3531,7 +3565,7 @@ function init(){
  if(list&&window.MutationObserver){new MutationObserver(function(){injectEntry()}).observe(list,{childList:true})}
  injectEntry();
  /* داده واقعی کارت‌ها اگر فایلش باشد، بدون تغییر کد جایگزین نمونه می‌شود */
- try{fetch("shab-dini.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+ try{fetch("shab-dini.json?v="+(typeof APP_VERSION!=="undefined"?APP_VERSION:"1")).then(function(r){return r.ok?r.json():null}).then(function(d){
    var arr=d&&(d.cards||d);if(arr&&arr.length){cards=arr;reset(1)}
  }).catch(function(){})}catch(e){}
  window.__shab={open:openShab,close:closeShab,setCards:function(a){if(a&&a.length){cards=a;reset(1)}},state:function(){return{phase:state.phase,cat:state.cat,total:state.total,done:state.done,wrong:Object.keys(state.wrong)}}};
@@ -5186,6 +5220,46 @@ input.seek-range::-webkit-slider-thumb{background:radial-gradient(circle at 34% 
 .notes-empty{color:rgba(255,255,255,.72)!important}
 .note-del{color:rgba(255,255,255,.68)!important}
 </style>
+
+<!-- pedilearn-perf-v1: owner 2026-12-22 tested on a normal phone: heavy.
+     Root causes measured: (1) backdrop blur 13-26px on dozens of glass
+     surfaces repainted every scroll frame; (2) 6.9MB lyrics.json at boot
+     (now split per track, above). Blur beyond ~8px over this dark
+     gradient is visually indistinguishable, so cap it; small chips get
+     no backdrop at all (they sit on cards, near-opaque, blur invisible).
+     Glass slider still drives opacity/shine/border and a smaller blur
+     range. Floating player + theme sheet keep real blur (single
+     elements where glass is actually seen). Colors/layout untouched. -->
+<style id="pedilearn-perf-v1">
+.topbar-lark,.stats-glass,.dstreak,.continue-card,.featured-card,.pl-menu,.pl-empty,.pl-shared-note,.course-hero,.chapter-row,.shab-entry,.track-card,.notes-sheet,.note-item,.shab-hero,.shab-menu-card,.shab-subj,.shab-voice,.shab-done,.pl-hero,.pl-track,.pl-guard-card,.pl-ref-card,.dtour-card,.dtour-tip,.lock-card,.lyr-empty,.toast,.course-card{
+  -webkit-backdrop-filter:blur(calc(2px + var(--pl-glass)*6px)) saturate(140%)!important;
+  backdrop-filter:blur(calc(2px + var(--pl-glass)*6px)) saturate(140%)!important}
+.pl-profile,.notes-chip,.icon-circle,#plThemeTab,.pl-switch,.f-tab,.back-btn,.pl-back,.shab-back,.pl-opt,.hero-badge,.voice-chip,.card-pct,.track-tag,.lyrics-soon-badge,.track-dl-btn,.mini-btn,.mini-ctl,.t-btn,.act-btn,.center-badge,#btnBackToLine,#btnLyrClose,.now-ctl,.pill-btn,.shab-tab,.shab-btn,.pl-guard-btn,.pl-ref-btn,.pl-theme-opt,.pl-theme-custom,.pl-theme-close,.dtour-btn,.dtour-help,.lock-submit,.lock-now,.user-pill,.lock-chip,.sj-chip,.dtour-close,.pl-glass-ctl{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.shab-face,#lyricsView .lyr-top-wrap,#lyricsView .lyr-controls{
+  -webkit-backdrop-filter:blur(calc(2px + var(--pl-glass)*6px)) saturate(140%)!important;
+  backdrop-filter:blur(calc(2px + var(--pl-glass)*6px)) saturate(140%)!important}
+#player,.pl-theme-card{
+  -webkit-backdrop-filter:blur(calc(4px + var(--pl-glass)*8px)) saturate(150%)!important;
+  backdrop-filter:blur(calc(4px + var(--pl-glass)*8px)) saturate(150%)!important}
+.pl-theme-scrim{-webkit-backdrop-filter:blur(4px)!important;backdrop-filter:blur(4px)!important}
+/* offscreen cards skip paint/layout until near viewport; intrinsic size
+   keeps scrollbar stable. Drag targets are onscreen when touched. */
+.course-card{content-visibility:auto;contain-intrinsic-size:auto 196px}
+.track-card{content-visibility:auto;contain-intrinsic-size:auto 104px}
+.chapter-row{content-visibility:auto;contain-intrinsic-size:auto 76px}
+/* no animation work while app hidden */
+html.pl-hidden *,html.pl-hidden *::before,html.pl-hidden *::after{animation-play-state:paused!important}
+/* fullscreen ambient blurs 70-90px + drift animation repaint constantly;
+   36-40px over a cover image looks identical */
+.lyr-ambient{filter:blur(36px) saturate(1.7) brightness(.5)}
+.lyr-ambient-cover{filter:blur(40px) saturate(1.45) brightness(.42)}
+.lyr-orb{filter:blur(40px)}
+.course-grid::before{filter:none}
+</style>
+<script>/* pedilearn-perf-v1: pause animations when hidden */
+document.addEventListener("visibilitychange",function(){document.documentElement.classList.toggle("pl-hidden",document.hidden);});
+</script>
 </body>
 </html>
 
