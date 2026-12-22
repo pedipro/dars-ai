@@ -2180,7 +2180,7 @@ setTimeout(reveal,2800);})();
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_IDS = new Set([8968960760]); // Yousef, NUMERIC Telegram ID only, never username
-    const APP_VERSION = "20261222-pedilearn-perf-v1";
+    const APP_VERSION = "20261222-pedilearn-glassrefine-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -5260,6 +5260,141 @@ html.pl-hidden *,html.pl-hidden *::before,html.pl-hidden *::after{animation-play
 <script>/* pedilearn-perf-v1: pause animations when hidden */
 document.addEventListener("visibilitychange",function(){document.documentElement.classList.toggle("pl-hidden",document.hidden);});
 </script>
+<!-- pedilearn-glass-refine-v1: owner 2026-12-22 "یو ای خیلی چرت،
+     مورفیس خیلی زننده شده، یکم بهترش کن". Refine, not remove: glass
+     stays everywhere but restrained/premium - darker, more opaque
+     surfaces, hairline borders, whisper of shine, no diagonal sheen
+     stripes, colored glow/shadow cut by ~2/3, filled buttons deeper
+     (less pastel), tilt amplitude halved, accent text glow softened.
+     Theme colors, subject colors, glass slider (--pl-glass still drives
+     opacity in a narrower, tasteful range) and layout untouched. -->
+<style id="pedilearn-glass-refine-v1">
+/* ambient light behind course grid: barely-there wash, not neon pools */
+.course-grid::before{background:
+    radial-gradient(300px 220px at 88% 2%,rgba(var(--pla-rgb),.07),transparent 65%),
+    radial-gradient(340px 260px at 4% 34%,rgba(var(--pla2-rgb),.05),transparent 65%),
+    radial-gradient(320px 240px at 92% 68%,rgba(var(--pla-rgb),.04),transparent 65%),
+    radial-gradient(300px 220px at 8% 98%,rgba(var(--pla2-rgb),.04),transparent 65%)}
+/* ---- large surfaces: dark frosted glass, slider in narrower range ---- */
+.topbar-lark,.stats-glass,.dstreak,.continue-card,.featured-card,.pl-menu,.pl-empty,.pl-shared-note,.course-hero,.chapter-row,.shab-entry,.track-card,.notes-sheet,.note-item,.shab-hero,.shab-menu-card,.shab-subj,.shab-voice,.shab-done,.pl-hero,.pl-track,.pl-guard-card,.pl-ref-card,.dtour-card,.dtour-tip,.lock-card,.lyr-empty,.toast,.course-card{
+  background:
+    radial-gradient(130% 95% at 88% -10%,color-mix(in srgb,var(--glass-c,var(--card-c,var(--pla))) calc(4% + var(--pl-glass)*7%),transparent),transparent 58%),
+    linear-gradient(152deg,rgba(255,255,255,calc(.02 + var(--pl-glass)*.045)),rgba(255,255,255,calc(.008 + var(--pl-glass)*.016)) 44%,transparent 100%),
+    linear-gradient(165deg,rgba(20,23,36,calc(.97 - var(--pl-glass)*.30)),rgba(11,13,21,calc(.98 - var(--pl-glass)*.28)))!important;
+  -webkit-backdrop-filter:blur(calc(2px + var(--pl-glass)*6px)) saturate(122%)!important;
+  backdrop-filter:blur(calc(2px + var(--pl-glass)*6px)) saturate(122%)!important;
+  border:1px solid color-mix(in srgb,var(--glass-c,var(--card-c,var(--pla))) calc(8% + var(--pl-glass)*8%),rgba(255,255,255,calc(.06 + var(--pl-glass)*.06)))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(255,255,255,.03),
+    0 12px 28px rgba(0,0,0,.30),0 5px 14px color-mix(in srgb,var(--glass-c,var(--card-c,var(--pla))) 6%,transparent)!important}
+.course-card::before{opacity:.32}
+.course-card:active{filter:brightness(1.03);
+  border-color:color-mix(in srgb,var(--card-c) 26%,rgba(255,255,255,.14))}
+/* ---- small controls & chips: quiet glass, hairline edge ---- */
+.pl-profile,.notes-chip,.icon-circle,#plThemeTab,.pl-switch,.f-tab,.back-btn,.pl-back,.shab-back,.pl-opt,.hero-badge,.voice-chip,.card-pct,.track-tag,.lyrics-soon-badge,.track-dl-btn,.mini-btn,.mini-ctl,.t-btn,.act-btn,.center-badge,#btnBackToLine,#btnLyrClose,.now-ctl,.pill-btn,.shab-tab,.shab-btn,.pl-guard-btn,.pl-ref-btn,.pl-theme-opt,.pl-theme-custom,.pl-theme-close,.dtour-btn,.dtour-help,.lock-submit,.lock-now,.user-pill,.lock-chip,.sj-chip,.se-chip,.pl-chip,.pl-chip2,.notes-badge,.dstreak-dot,.shab-cat,.shab-count,.shab-phase span,.pl-guard-step,.pl-guard-chips span,.pl-guard-hello,.pl-ref-link,.note-del,.dtour-close{
+  background:
+    linear-gradient(152deg,rgba(255,255,255,calc(.025 + var(--pl-glass)*.05)),rgba(255,255,255,calc(.01 + var(--pl-glass)*.02)) 48%,transparent),
+    linear-gradient(165deg,rgba(22,25,39,calc(.97 - var(--pl-glass)*.26)),rgba(13,15,24,calc(.98 - var(--pl-glass)*.24)))!important;
+  border:1px solid color-mix(in srgb,var(--glass-c,var(--pla)) calc(9% + var(--pl-glass)*8%),rgba(255,255,255,calc(.07 + var(--pl-glass)*.06)))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),inset 0 -1px 0 rgba(255,255,255,.03),
+    0 6px 16px rgba(0,0,0,.24)!important}
+/* ---- shine: one soft finger glow, diagonal stripe gone ---- */
+:where(.topbar-lark,.stats-glass,.dstreak,.continue-card,.featured-card,.pl-menu,.pl-empty,.pl-shared-note,.course-hero,.chapter-row,.shab-entry,.track-card,.notes-sheet,.note-item,.shab-hero,.shab-menu-card,.shab-subj,.shab-voice,.shab-done,.pl-hero,.pl-track,.pl-guard-card,.pl-ref-card,.dtour-card,.dtour-tip,.lock-card,.lyr-empty,.toast,.pl-profile,.notes-chip,.icon-circle,#plThemeTab,.pl-switch,.f-tab,.back-btn,.pl-back,.shab-back,.pl-opt,.hero-badge,.voice-chip,.card-pct,.track-tag,.lyrics-soon-badge,.track-dl-btn,.mini-btn,.mini-ctl,.t-btn,.act-btn,.center-badge,#btnBackToLine,#btnLyrClose,.now-ctl,.pill-btn,.shab-tab,.shab-btn,.pl-guard-btn,.pl-ref-btn,.pl-theme-opt,.pl-theme-custom,.pl-theme-close,.dtour-btn,.dtour-help,.lock-submit,.lock-now,.user-pill,.lock-chip,.sj-chip,.dtour-close,#player,.pl-theme-card,.shab-face)::after{
+  background:radial-gradient(220px 160px at var(--g-shine-x,86%) var(--g-shine-y,-6%),rgba(255,255,255,calc(.012 + var(--pl-glass)*.028 + var(--g-shine-o,0)*.07)),rgba(255,255,255,.008) 46%,transparent 68%)}
+.course-card::after{background:radial-gradient(240px 180px at var(--shine-x,86%) var(--shine-y,-6%),rgba(255,255,255,calc(.035 + var(--shine-o,0)*.07)),rgba(255,255,255,.012) 46%,transparent 68%)}
+/* ---- filled / selected: deeper, less pastel, softer shadow ---- */
+.pl-grade.on,.f-tab.active,.pl-opt.on,.shab-tab.on,.shab-phase span.on,.shab-subj.active .sj-chip,.dstreak-day.done .dstreak-dot,.act-btn.active,.pl-guard-step.on,
+.continue-play,.track-play-btn,.now-play,.t-btn.play-main,.pl-guard-main,.pl-ref-main,.dtour-btn.primary,.shab-btn.gold,.lock-submit,.se-chip,.pl-chip2,.notes-badge,.shab-cat{
+  background:linear-gradient(150deg,color-mix(in srgb,var(--pla) 90%,#fff),var(--pla) 60%,var(--pla2))!important;
+  border-color:color-mix(in srgb,var(--pla) 55%,rgba(255,255,255,.18))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -5px 10px rgba(0,0,0,.14),
+    0 8px 20px rgba(var(--pla-rgb),.20)!important}
+.shab-btn.ok{background:linear-gradient(150deg,#2dd4bf,#0d9488 62%,#0f766e)!important;border-color:rgba(45,212,191,.35)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 20px rgba(13,148,136,.22)!important}
+.shab-btn.bad{background:linear-gradient(150deg,#fb7185,#e11d48 60%,#be123c)!important;border-color:rgba(251,113,133,.35)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 20px rgba(190,18,60,.22)!important}
+.shab-face.back .shab-cat{background:linear-gradient(150deg,#2dd4bf,#0d9488 62%,#0f766e)!important}
+/* theme sheet selected card: quieter ring */
+.pl-theme-opt.on{background:linear-gradient(165deg,rgba(var(--pla-rgb),.14),rgba(var(--pla-rgb),.05))!important;
+  border-color:rgba(var(--pla-rgb),.55)!important;
+  box-shadow:0 0 0 1px rgba(var(--pla-rgb),.28),inset 0 1px 0 rgba(255,255,255,.10),0 8px 20px rgba(0,0,0,.28)!important}
+.pl-theme-opt .pl-orb{box-shadow:inset 0 2px 5px rgba(255,255,255,.30),inset 0 -6px 12px rgba(0,0,0,.24),0 8px 18px rgba(0,0,0,.36)!important}
+/* ---- icon tiles & covers: thin frame, no colored halo ---- */
+.pl-avatar,.dstreak-flame,.continue-cover,.featured-card img,.course-hero img,.ch-num,.sm-ic,.se-flame,.sv-play,.pl-ref-icon,.pl-guard-orb,.dtour-card img,.lock-logo,.card-icon,#pCover,#lyrCover,.now-cover,.pl-orb,.pl-guard-hello img,.pl-guard-hello i,.pl-guard-step b{
+  border:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 20px rgba(0,0,0,.38),
+    0 4px 12px color-mix(in srgb,var(--glass-c,var(--card-c,var(--pla))) 10%,transparent)!important}
+.ch-num,.sm-ic,.se-flame,.sv-play,.pl-ref-icon,.dstreak-flame{
+  background:radial-gradient(120% 100% at 82% -8%,rgba(255,255,255,.14),transparent 55%),
+    linear-gradient(152deg,color-mix(in srgb,var(--glass-c,var(--pla)) 18%,rgba(255,255,255,.05)),color-mix(in srgb,var(--glass-c,var(--pla)) 8%,rgba(255,255,255,.015)))!important}
+.pl-avatar,.pl-guard-orb,.pl-orb,.pl-guard-hello i,.pl-guard-step b{
+  background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--pla) 78%,#fff),var(--pla) 58%,var(--pla2))!important;
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.30),inset 0 -6px 12px rgba(0,0,0,.20),
+    0 8px 20px rgba(var(--pla-rgb),.22)!important}
+/* ---- floating player + theme sheet + flashcards + lyrics bars ---- */
+#player{
+  background:
+    radial-gradient(130% 120% at 88% -20%,color-mix(in srgb,var(--glass-c,var(--pla)) calc(5% + var(--pl-glass)*8%),transparent),transparent 58%),
+    linear-gradient(152deg,rgba(255,255,255,calc(.025 + var(--pl-glass)*.04)),transparent 55%),
+    linear-gradient(165deg,color-mix(in srgb,var(--pla) 8%,rgba(24,27,40,calc(.99 - var(--pl-glass)*.20))),color-mix(in srgb,var(--pla) 4%,rgba(11,13,21,calc(.99 - var(--pl-glass)*.18))) 72%)!important;
+  -webkit-backdrop-filter:blur(calc(4px + var(--pl-glass)*8px)) saturate(132%)!important;
+  backdrop-filter:blur(calc(4px + var(--pl-glass)*8px)) saturate(132%)!important;
+  border:1px solid color-mix(in srgb,var(--pla) calc(12% + var(--pl-glass)*10%),rgba(255,255,255,.10))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 20px 48px rgba(0,0,0,.72),
+    0 8px 22px color-mix(in srgb,var(--pla) 9%,transparent)!important}
+.pl-theme-card{
+  background:
+    radial-gradient(130% 95% at 88% -10%,color-mix(in srgb,var(--pla) calc(4% + var(--pl-glass)*7%),transparent),transparent 58%),
+    linear-gradient(152deg,rgba(255,255,255,calc(.02 + var(--pl-glass)*.04)),transparent 55%),
+    linear-gradient(170deg,rgba(19,22,34,calc(.985 - var(--pl-glass)*.24)),rgba(12,14,22,calc(.99 - var(--pl-glass)*.22)))!important;
+  -webkit-backdrop-filter:blur(calc(4px + var(--pl-glass)*8px)) saturate(132%)!important;
+  backdrop-filter:blur(calc(4px + var(--pl-glass)*8px)) saturate(132%)!important}
+.shab-face{
+  background:radial-gradient(130% 95% at 88% -10%,color-mix(in srgb,var(--glass-c,var(--pla)) calc(4% + var(--pl-glass)*8%),transparent),transparent 58%),
+    linear-gradient(152deg,rgba(255,255,255,calc(.02 + var(--pl-glass)*.045)),transparent 55%),
+    linear-gradient(165deg,rgba(20,23,36,calc(.97 - var(--pl-glass)*.30)),rgba(11,13,21,calc(.98 - var(--pl-glass)*.28)))!important;
+  -webkit-backdrop-filter:blur(calc(2px + var(--pl-glass)*6px)) saturate(122%)!important;
+  backdrop-filter:blur(calc(2px + var(--pl-glass)*6px)) saturate(122%)!important;
+  border:1px solid color-mix(in srgb,var(--glass-c,var(--pla)) calc(9% + var(--pl-glass)*8%),rgba(255,255,255,.08))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 16px 38px rgba(0,0,0,.38)!important}
+#lyricsView .lyr-top-wrap,#lyricsView .lyr-controls{
+  background:linear-gradient(152deg,rgba(255,255,255,calc(.015 + var(--pl-glass)*.035)),transparent 55%),
+    linear-gradient(165deg,rgba(15,18,29,calc(.97 - var(--pl-glass)*.30)),rgba(10,12,20,calc(.98 - var(--pl-glass)*.28)))!important;
+  -webkit-backdrop-filter:blur(calc(2px + var(--pl-glass)*6px)) saturate(122%)!important;
+  backdrop-filter:blur(calc(2px + var(--pl-glass)*6px)) saturate(122%)!important}
+/* glass slider control itself, quieter */
+.pl-glass-ctl{border:1px solid color-mix(in srgb,var(--pla) calc(10% + var(--pl-glass)*10%),rgba(255,255,255,.08));
+  background:linear-gradient(152deg,rgba(255,255,255,calc(.02 + var(--pl-glass)*.04)),transparent 55%),
+    linear-gradient(165deg,rgba(22,25,39,calc(.97 - var(--pl-glass)*.26)),rgba(13,15,24,calc(.98 - var(--pl-glass)*.24)));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 20px rgba(0,0,0,.26)}
+.pl-glass-val{background:linear-gradient(150deg,color-mix(in srgb,var(--pla) 90%,#fff),var(--pla) 60%,var(--pla2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 5px 14px rgba(var(--pla-rgb),.22)}
+/* ---- progress + seek: glow turned down ---- */
+.course-card .card-bar span{box-shadow:0 0 6px color-mix(in srgb,var(--card-c) 35%,transparent)}
+input.seek-range::-webkit-slider-thumb{box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 3px 9px rgba(var(--pla-rgb),.28)!important}
+/* ---- tilt: half the angle, softer lift (engines untouched) ---- */
+.pl-gtilting{transform:perspective(820px) rotateX(calc(var(--g-tilt-x,0deg)*.55)) rotateY(calc(var(--g-tilt-y,0deg)*.55)) scale(.992)!important;
+  border-color:color-mix(in srgb,var(--glass-c,var(--pla)) 24%,rgba(255,255,255,.14))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 36px rgba(0,0,0,.38),
+    0 7px 18px color-mix(in srgb,var(--glass-c,var(--pla)) 10%,transparent)!important}
+.pl-gtilting>*{transform:translateZ(8px)}
+.course-card.pl-tilting{transform:perspective(820px) rotateX(calc(var(--tilt-x,0deg)*.55)) rotateY(calc(var(--tilt-y,0deg)*.55)) scale(.99);
+  border-color:color-mix(in srgb,var(--card-c) 24%,rgba(255,255,255,.14));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 36px rgba(0,0,0,.38),
+    0 7px 18px color-mix(in srgb,var(--card-c) 10%,transparent)}
+.course-card.pl-tilting>*{transform:translateZ(9px)}
+.course-card.pl-tilting .card-icon{transform:translateZ(6px)}
+#player.pl-gtilting{transform:perspective(820px) rotateX(calc(var(--g-tilt-x,0deg)*.55)) rotateY(calc(var(--g-tilt-y,0deg)*.55)) scale(.992)!important}
+/* ---- accent text: keep lifted color, glow becomes a whisper ---- */
+.pl-switch-row .pl-switch small,.pl-brand-center h1 span,.brand-kicker,
+.dstreak-label,.voice-chip,.notes-chip,.top-actions .notes-chip,
+.top-actions .dtour-help,.dtour-help,.pl-drag-reset,#plDragHint,
+.pl-guard-brand span,.pl-guard-card p b,.pl-ref-card p b,
+.note-item small,.lyr-line.marked::after,#nowRepeatBtn.active,
+.mini-btn.active,.act-btn.active,.shab-count,.shab-cat,
+.shab-menu-card .sm-go,.shab-voice .sv-play,.lock-chip,
+.dl-lock-note,.lyrics-soon-badge,.pl-chip,.pl-chip2,.sj-chip,.se-chip,
+#plBoot .pl-boot-brand span,.continue-kicker,.featured-kicker{
+  text-shadow:0 0 8px rgba(var(--pla-rgb),.20),0 1px 2px rgba(0,0,0,.55)}
+@media(prefers-reduced-motion:reduce){.pl-gtilting,.course-card.pl-tilting{transform:none!important}}
+</style>
 </body>
 </html>
 
