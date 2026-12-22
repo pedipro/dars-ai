@@ -2180,7 +2180,7 @@ setTimeout(reveal,2800);})();
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_IDS = new Set([8968960760]); // Yousef, NUMERIC Telegram ID only, never username
-    const APP_VERSION = "20261222-pedilearn-miniplayer-solid-v1";
+    const APP_VERSION = "20261222-pedilearn-glassslider-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3058,7 +3058,7 @@ var haptic=function(){try{tg().HapticFeedback.impactOccurred('light')}catch(e){}
    the count is always exact. No 20-min/referral mention (silent). */
 var ALL=[
  {sel:'.pl-switch-row',t:'پایه و رشته 🎓',p:'از اینجا پایه (دهم، یازدهم، دوازدهم) و رشته‌ت (ریاضی‌فیزیک، تجربی، انسانی) رو انتخاب کن؛ انتخابت ذخیره می‌شه. دوازدهم ریاضی کامل آماده‌ست و درس‌های مشترک تجربی هم هستن.'},
- {sel:'#plThemeTab',t:'تم رنگی 🎨',p:'با این تب کوچیک رنگ کل اپ رو عوض کن؛ ۸ تم آماده داره و می‌تونی رنگ دلخواه خودت رو هم بسازی. انتخابت یادش می‌مونه.'},
+ {sel:'#plThemeTab',t:'تم رنگی 🎨',p:'با این تب کوچیک رنگ کل اپ رو عوض کن؛ ۸ تم آماده داره، رنگ دلخواه خودت رو هم می‌تونی بسازی و مقدار شیشه‌ای‌بودن اپ رو با اسلایدر عقب و جلو کنی. انتخابت یادش می‌مونه.'},
  {sel:'#dstreakCard',t:'استریک روزانه 🔥',p:'هر روز فقط ۵ دقیقه گوش بده تا شعله‌ت روشن بمونه و زنجیره‌ت بزرگ‌تر شه؛ یه روز جا بندازی از اول شروع می‌شه، ولی بهترین رکوردت می‌مونه.'},
  {sel:'#continueCard',fb:'#featuredTerm1',t:'پخش و متن همگام 🎧',p:'روی نوار پخش بزنی پلیر تمام‌صفحه باز می‌شه: متن همگام با صدا، تنظیم سرعت، پرش سریع و دانلود ویس با کیفیت اصلی.'},
  {sel:'.stats-glass',t:'شخصی‌سازی صفحه ✋',p:'انگشتت رو روی هر باکس نگه دار تا بلرزه، بعد بکش و جاش رو عوض کن؛ ترتیب جدید خودکار ذخیره می‌شه و با دکمه بازنشانی برمی‌گرده.'},
@@ -5006,6 +5006,148 @@ input.seek-range::-webkit-slider-thumb{background:radial-gradient(circle at 34% 
 #player .mini-btn,#player .mini-ctl{
   background:linear-gradient(152deg,rgba(255,255,255,.15),rgba(255,255,255,.06) 55%,color-mix(in srgb,var(--pla) 12%,rgba(255,255,255,.03)))!important}
 </style>
+
+<!-- pedilearn-glassslider-v1: owner 2026-12-22 asked for a personal hand
+     slider in the theme sheet to move the glassmorphism amount back and
+     forth. --pl-glass (0..1, default .7 = current look) drives surface
+     opacity, backdrop blur/saturate, border and shine everywhere; the
+     mini player and theme sheet stay more solid so text never drowns.
+     Saved per device in localStorage pedilearn-glass-v1. -->
+<style id="pedilearn-glassslider-v1">
+:root{--pl-glass:.7;--pl-glass-pct:70%}
+.topbar-lark,.stats-glass,.dstreak,.continue-card,.featured-card,.pl-menu,.pl-empty,.pl-shared-note,.course-hero,.chapter-row,.shab-entry,.track-card,.notes-sheet,.note-item,.shab-hero,.shab-menu-card,.shab-subj,.shab-voice,.shab-done,.pl-hero,.pl-track,.pl-guard-card,.pl-ref-card,.dtour-card,.dtour-tip,.lock-card,.lyr-empty,.toast{
+  background:
+    radial-gradient(130% 95% at 88% -10%,color-mix(in srgb,var(--glass-c,var(--pla)) calc(8% + var(--pl-glass)*16%),transparent),transparent 58%),
+    linear-gradient(152deg,rgba(255,255,255,calc(.03 + var(--pl-glass)*.10)),rgba(255,255,255,calc(.012 + var(--pl-glass)*.03)) 44%,color-mix(in srgb,var(--glass-c,var(--pla)) calc(3% + var(--pl-glass)*7%),transparent) 100%),
+    linear-gradient(165deg,rgba(21,24,38,calc(.98 - var(--pl-glass)*.60)),rgba(11,13,21,calc(.99 - var(--pl-glass)*.58)))!important;
+  -webkit-backdrop-filter:blur(calc(4px + var(--pl-glass)*22px)) saturate(calc(115% + var(--pl-glass)*75%));
+  backdrop-filter:blur(calc(4px + var(--pl-glass)*22px)) saturate(calc(115% + var(--pl-glass)*75%));
+  border:1px solid color-mix(in srgb,var(--glass-c,var(--pla)) calc(14% + var(--pl-glass)*16%),rgba(255,255,255,calc(.08 + var(--pl-glass)*.12)))!important}
+.pl-profile,.notes-chip,.icon-circle,#plThemeTab,.pl-switch,.f-tab,.back-btn,.pl-back,.shab-back,.pl-opt,.hero-badge,.voice-chip,.card-pct,.track-tag,.lyrics-soon-badge,.track-dl-btn,.mini-btn,.mini-ctl,.t-btn,.act-btn,.center-badge,#btnBackToLine,#btnLyrClose,.now-ctl,.pill-btn,.shab-tab,.shab-btn,.pl-guard-btn,.pl-ref-btn,.pl-theme-opt,.pl-theme-custom,.pl-theme-close,.dtour-btn,.dtour-help,.lock-submit,.lock-now,.user-pill,.lock-chip,.sj-chip,.dtour-close{
+  background:
+    linear-gradient(152deg,rgba(255,255,255,calc(.04 + var(--pl-glass)*.11)),rgba(255,255,255,calc(.015 + var(--pl-glass)*.035)) 48%,color-mix(in srgb,var(--glass-c,var(--pla)) calc(3% + var(--pl-glass)*8%),transparent)),
+    linear-gradient(165deg,rgba(23,26,40,calc(.98 - var(--pl-glass)*.52)),rgba(13,15,24,calc(.99 - var(--pl-glass)*.50)))!important;
+  -webkit-backdrop-filter:blur(calc(3px + var(--pl-glass)*15px)) saturate(calc(115% + var(--pl-glass)*70%));
+  backdrop-filter:blur(calc(3px + var(--pl-glass)*15px)) saturate(calc(115% + var(--pl-glass)*70%));
+  border:1px solid color-mix(in srgb,var(--glass-c,var(--pla)) calc(15% + var(--pl-glass)*16%),rgba(255,255,255,calc(.09 + var(--pl-glass)*.12)))!important}
+.shab-face{
+  background:radial-gradient(130% 95% at 88% -10%,color-mix(in srgb,var(--glass-c,var(--pla)) calc(8% + var(--pl-glass)*15%),transparent),transparent 58%),
+    linear-gradient(152deg,rgba(255,255,255,calc(.03 + var(--pl-glass)*.10)),rgba(255,255,255,calc(.012 + var(--pl-glass)*.03)) 44%,transparent 100%),
+    linear-gradient(165deg,rgba(21,24,38,calc(.98 - var(--pl-glass)*.55)),rgba(11,13,21,calc(.99 - var(--pl-glass)*.53)))!important;
+  -webkit-backdrop-filter:blur(calc(4px + var(--pl-glass)*20px)) saturate(calc(115% + var(--pl-glass)*70%));
+  backdrop-filter:blur(calc(4px + var(--pl-glass)*20px)) saturate(calc(115% + var(--pl-glass)*70%))!important}
+#lyricsView .lyr-top-wrap,#lyricsView .lyr-controls{
+  background:linear-gradient(152deg,rgba(255,255,255,calc(.02 + var(--pl-glass)*.07)),rgba(255,255,255,calc(.01 + var(--pl-glass)*.02)) 50%,transparent),
+    linear-gradient(165deg,rgba(16,19,30,calc(.97 - var(--pl-glass)*.50)),rgba(10,12,20,calc(.98 - var(--pl-glass)*.48)))!important;
+  -webkit-backdrop-filter:blur(calc(4px + var(--pl-glass)*20px)) saturate(calc(115% + var(--pl-glass)*70%));
+  backdrop-filter:blur(calc(4px + var(--pl-glass)*20px)) saturate(calc(115% + var(--pl-glass)*70%))!important}
+/* floating mini player + theme sheet: glass follows the slider but with a
+   solidity floor, so nothing underneath ever shows through the text */
+#player{
+  background:
+    radial-gradient(130% 120% at 88% -20%,color-mix(in srgb,var(--glass-c,var(--pla)) calc(10% + var(--pl-glass)*16%),transparent),transparent 58%),
+    linear-gradient(152deg,rgba(255,255,255,calc(.04 + var(--pl-glass)*.09)),rgba(255,255,255,calc(.015 + var(--pl-glass)*.03)) 44%,transparent 100%),
+    linear-gradient(165deg,color-mix(in srgb,var(--pla) 12%,rgba(25,28,41,calc(.99 - var(--pl-glass)*.34))),color-mix(in srgb,var(--pla) 5%,rgba(11,13,21,calc(.99 - var(--pl-glass)*.32))) 72%)!important;
+  -webkit-backdrop-filter:blur(calc(6px + var(--pl-glass)*20px)) saturate(calc(120% + var(--pl-glass)*65%));
+  backdrop-filter:blur(calc(6px + var(--pl-glass)*20px)) saturate(calc(120% + var(--pl-glass)*65%))!important}
+.pl-theme-card{
+  background:
+    radial-gradient(130% 95% at 88% -10%,color-mix(in srgb,var(--pla) calc(7% + var(--pl-glass)*13%),transparent),transparent 58%),
+    linear-gradient(152deg,rgba(255,255,255,calc(.03 + var(--pl-glass)*.08)),rgba(255,255,255,calc(.01 + var(--pl-glass)*.025)) 45%,transparent 100%),
+    linear-gradient(170deg,rgba(20,23,36,calc(.985 - var(--pl-glass)*.38)),rgba(12,14,22,calc(.99 - var(--pl-glass)*.36)))!important;
+  -webkit-backdrop-filter:blur(calc(6px + var(--pl-glass)*22px)) saturate(calc(118% + var(--pl-glass)*68%));
+  backdrop-filter:blur(calc(6px + var(--pl-glass)*22px)) saturate(calc(118% + var(--pl-glass)*68%))!important}
+.pl-theme-scrim{-webkit-backdrop-filter:blur(calc(2px + var(--pl-glass)*9px));backdrop-filter:blur(calc(2px + var(--pl-glass)*9px))}
+/* specular shine follows the amount too */
+:where(.topbar-lark,.stats-glass,.dstreak,.continue-card,.featured-card,.pl-menu,.pl-empty,.pl-shared-note,.course-hero,.chapter-row,.shab-entry,.track-card,.notes-sheet,.note-item,.shab-hero,.shab-menu-card,.shab-subj,.shab-voice,.shab-done,.pl-hero,.pl-track,.pl-guard-card,.pl-ref-card,.dtour-card,.dtour-tip,.lock-card,.lyr-empty,.toast,.pl-profile,.notes-chip,.icon-circle,#plThemeTab,.pl-switch,.f-tab,.back-btn,.pl-back,.shab-back,.pl-opt,.hero-badge,.voice-chip,.card-pct,.track-tag,.lyrics-soon-badge,.track-dl-btn,.mini-btn,.mini-ctl,.t-btn,.act-btn,.center-badge,#btnBackToLine,#btnLyrClose,.now-ctl,.pill-btn,.shab-tab,.shab-btn,.pl-guard-btn,.pl-ref-btn,.pl-theme-opt,.pl-theme-custom,.pl-theme-close,.dtour-btn,.dtour-help,.lock-submit,.lock-now,.user-pill,.lock-chip,.sj-chip,.dtour-close,#player,.pl-theme-card,.shab-face)::after{
+  background:
+    radial-gradient(220px 160px at var(--g-shine-x,86%) var(--g-shine-y,-6%),rgba(255,255,255,calc(.02 + var(--pl-glass)*.06 + var(--g-shine-o,0)*.17)),rgba(255,255,255,.02) 46%,transparent 68%),
+    linear-gradient(118deg,transparent 34%,rgba(255,255,255,calc(.015 + var(--pl-glass)*.065)) 47%,rgba(255,255,255,.015) 55%,transparent 67%)}
+/* ---- slider UI inside the theme sheet ---- */
+.pl-glass-ctl{margin-top:12px;padding:14px 16px 12px;border-radius:19px;
+  border:1px solid color-mix(in srgb,var(--pla) calc(16% + var(--pl-glass)*18%),rgba(255,255,255,.12));
+  background:linear-gradient(152deg,rgba(255,255,255,calc(.03 + var(--pl-glass)*.09)),rgba(255,255,255,.015) 50%,color-mix(in srgb,var(--pla) calc(3% + var(--pl-glass)*8%),transparent)),
+    linear-gradient(165deg,rgba(23,26,40,calc(.97 - var(--pl-glass)*.42)),rgba(13,15,24,calc(.98 - var(--pl-glass)*.40)));
+  -webkit-backdrop-filter:blur(calc(4px + var(--pl-glass)*16px)) saturate(calc(115% + var(--pl-glass)*65%));
+  backdrop-filter:blur(calc(4px + var(--pl-glass)*16px)) saturate(calc(115% + var(--pl-glass)*65%));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 26px rgba(0,0,0,.30)}
+.pl-glass-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pl-glass-head b{font-size:13.5px;font-weight:950;color:#f8fafc}
+.pl-glass-head small{display:block;font-size:11.5px;color:rgba(248,250,252,.55);font-weight:700;margin-top:2px}
+.pl-glass-val{flex:none;min-width:52px;text-align:center;padding:5px 9px;border-radius:99px;
+  font-size:12.5px;font-weight:950;color:var(--pl-on);
+  background:linear-gradient(150deg,color-mix(in srgb,var(--pla) 72%,#fff),var(--pla) 58%,var(--pla2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px rgba(var(--pla-rgb),.35)}
+.pl-glass-range{direction:ltr;margin-top:12px}
+.pl-glass-range input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:0;
+  background:transparent;cursor:pointer;touch-action:pan-x}
+.pl-glass-range input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;
+  background:linear-gradient(to right,var(--pla) var(--pl-glass-pct),rgba(255,255,255,.14) var(--pl-glass-pct));
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.10)}
+.pl-glass-range input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+  width:28px;height:28px;margin-top:-10px;border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--pla) 45%,#fff),var(--pla) 58%,var(--pla2));
+  border:1.5px solid rgba(255,255,255,.65);
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.55),inset 0 -6px 12px rgba(0,0,0,.22),0 8px 20px rgba(var(--pla-rgb),.45);
+  transition:transform .15s ease}
+.pl-glass-range input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
+.pl-glass-range input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.45)}
+.pl-glass-range input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:var(--pla)}
+.pl-glass-range input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--pla) 45%,#fff),var(--pla) 58%,var(--pla2));
+  border:1.5px solid rgba(255,255,255,.65);box-shadow:0 8px 20px rgba(var(--pla-rgb),.45)}
+.pl-glass-ends{direction:ltr;display:flex;justify-content:space-between;margin-top:2px;
+  font-size:11px;font-weight:800;color:rgba(248,250,252,.55)}
+.pl-glass-reset{margin-top:10px;width:100%;padding:8px;border-radius:13px;cursor:pointer;font-family:inherit;
+  font-size:12px;font-weight:900;color:rgba(248,250,252,.8);
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
+.pl-glass-reset:active{transform:scale(.98)}
+@media(prefers-reduced-transparency:reduce){
+.topbar-lark,.stats-glass,.dstreak,.continue-card,.featured-card,.pl-menu,.pl-empty,.pl-shared-note,.course-hero,.chapter-row,.shab-entry,.track-card,.notes-sheet,.note-item,.shab-hero,.shab-menu-card,.shab-subj,.shab-voice,.shab-done,.pl-hero,.pl-track,.pl-guard-card,.pl-ref-card,.dtour-card,.dtour-tip,.lock-card,.lyr-empty,.toast,.pl-profile,.notes-chip,.icon-circle,#plThemeTab,.pl-switch,.f-tab,.back-btn,.pl-back,.shab-back,.pl-opt,.hero-badge,.voice-chip,.card-pct,.track-tag,.lyrics-soon-badge,.track-dl-btn,.mini-btn,.mini-ctl,.t-btn,.act-btn,.center-badge,#btnBackToLine,#btnLyrClose,.now-ctl,.pill-btn,.shab-tab,.shab-btn,.pl-guard-btn,.pl-ref-btn,.pl-theme-opt,.pl-theme-custom,.pl-theme-close,.dtour-btn,.dtour-help,.lock-submit,.lock-now,.user-pill,.lock-chip,.sj-chip,.dtour-close,#player,.pl-theme-card,.shab-face{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--glass-c,var(--pla)) 9%,#141624),#0d0f18)!important}}
+</style>
+<script>
+(function(){
+  "use strict";
+  var KEY="pedilearn-glass-v1",DEFAULT=70,FA=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+  function fa(v){return String(v).replace(/\d/g,function(d){return FA[+d]})}
+  function clamp(v){v=Math.round(+v);return isFinite(v)?Math.max(0,Math.min(100,v)):DEFAULT}
+  function load(){try{var v=localStorage.getItem(KEY);return v===null?DEFAULT:clamp(v)}catch(e){return DEFAULT}}
+  var cur=load(),input=null,valEl=null;
+  function apply(v,save){
+    cur=clamp(v);
+    var root=document.documentElement;
+    root.style.setProperty("--pl-glass",String(cur/100));
+    root.style.setProperty("--pl-glass-pct",cur+"%");
+    if(input&&+input.value!==cur)input.value=cur;
+    if(valEl)valEl.textContent=fa(cur)+"٪";
+    if(input)input.setAttribute("aria-valuetext",fa(cur)+" درصد شیشه‌ای");
+    if(save){try{localStorage.setItem(KEY,String(cur))}catch(e){}}
+  }
+  apply(cur,false);
+  var card=document.querySelector("#plThemeSheet .pl-theme-card");
+  if(!card)return;
+  var box=document.createElement("div");
+  box.className="pl-glass-ctl";
+  box.innerHTML='<div class="pl-glass-head"><span><b>مقدار شیشه‌ای 🪟</b>'
+    +'<small>با دستت عقب و جلو کن؛ همون لحظه روی کل اپ اعمال می‌شه</small></span>'
+    +'<span class="pl-glass-val" id="plGlassVal"></span></div>'
+    +'<div class="pl-glass-range"><input type="range" id="plGlassRange" min="0" max="100" step="1" '
+    +'aria-label="مقدار شیشه‌ای بودن اپ"></div>'
+    +'<div class="pl-glass-ends"><span>مات‌تر</span><span>شفاف‌تر ✨</span></div>'
+    +'<button type="button" class="pl-glass-reset" id="plGlassReset">برگردون به پیش‌فرض</button>';
+  card.appendChild(box);
+  input=box.querySelector("#plGlassRange");
+  valEl=box.querySelector("#plGlassVal");
+  apply(cur,false);
+  function haptic(){try{var h=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback;if(h)h.selectionChanged();}catch(e){}}
+  input.addEventListener("input",function(){apply(input.value,true)});
+  input.addEventListener("change",haptic);
+  box.addEventListener("pointerdown",function(e){e.stopPropagation()});
+  box.querySelector("#plGlassReset").addEventListener("click",function(){apply(DEFAULT,true);haptic()});
+})();
+</script>
 </body>
 </html>
 
