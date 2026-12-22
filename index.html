@@ -2191,7 +2191,7 @@ setTimeout(reveal,2800);})();
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_IDS = new Set([8968960760]); // Yousef, NUMERIC Telegram ID only, never username
-    const APP_VERSION = "20261222-pedilearn-bootfix-v1";
+    const APP_VERSION = "20261222-pedilearn-glasscards-v2";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -4634,6 +4634,154 @@ html,body{background:var(--pl-bg)!important}
 .app-frame,.topbar-lark,.pl-grade,.track-card,.shab-face,.pl-theme-card,#player{transition:background-color .45s ease,border-color .45s ease}
 ::selection{background:rgba(var(--pla-rgb),.4)}
 </style>
+<!-- pedilearn-glasscards-v1: premium glassmorphism subject cards (owner
+     2026-12-22 screenshot: course cards circled, "glass morphism").
+     Translucent frosted glass: backdrop blur+saturate over ambient theme
+     glows, specular sheen, inner top highlight, soft colored shadow.
+     Each subject KEEPS its own color (--card-c from data, untouched);
+     theme only tints the ambient light behind the grid. -->
+<style id="pedilearn-glasscards-v1">
+/* ambient light behind the grid so the frosted glass has something to refract */
+.course-grid{position:relative;isolation:isolate}
+.course-grid::before{content:"";position:absolute;inset:-24px -14px;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(300px 220px at 88% 2%,rgba(var(--pla-rgb),.20),transparent 65%),
+    radial-gradient(340px 260px at 4% 34%,rgba(var(--pla2-rgb),.13),transparent 65%),
+    radial-gradient(320px 240px at 92% 68%,rgba(var(--pla-rgb),.11),transparent 65%),
+    radial-gradient(300px 220px at 8% 98%,rgba(var(--pla2-rgb),.10),transparent 65%);
+  filter:blur(6px)}
+.course-card{
+  border-radius:26px;
+  background:
+    radial-gradient(130% 95% at 86% -8%,color-mix(in srgb,var(--card-c) 24%,transparent),transparent 58%),
+    linear-gradient(152deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 42%,color-mix(in srgb,var(--card-c) 9%,rgba(255,255,255,.015)) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(165%);
+  backdrop-filter:blur(18px) saturate(165%);
+  border:1px solid color-mix(in srgb,var(--card-c) 26%,rgba(255,255,255,.17));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.24),
+    inset 0 -1px 0 rgba(255,255,255,.05),
+    inset 1px 0 0 rgba(255,255,255,.06),
+    0 18px 38px rgba(0,0,0,.36),
+    0 8px 22px color-mix(in srgb,var(--card-c) 16%,transparent);
+  transition:transform .22s var(--ease),border-color .25s ease,box-shadow .25s ease,filter .25s ease}
+/* colored glow pooling in the top corner, under the content */
+.course-card::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(150px 110px at 88% 6%,color-mix(in srgb,var(--card-c) 34%,transparent),transparent 70%);
+  opacity:.75}
+/* diagonal specular sheen, like light sliding over real glass */
+.course-card::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background:
+    radial-gradient(240px 180px at var(--shine-x,86%) var(--shine-y,-6%),rgba(255,255,255,calc(.10 + var(--shine-o,0)*.16)),rgba(255,255,255,.03) 46%,transparent 68%),
+    linear-gradient(118deg,transparent 32%,rgba(255,255,255,.085) 46%,rgba(255,255,255,.02) 54%,transparent 66%);
+  transition:opacity .35s ease}
+.course-card>*{position:relative;z-index:1}
+.course-card:active{transform:scale(.97);filter:brightness(1.07);
+  border-color:color-mix(in srgb,var(--card-c) 45%,rgba(255,255,255,.22))}
+.course-card .card-icon{border-radius:18px;border:1px solid rgba(255,255,255,.30);
+  box-shadow:0 12px 26px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.07),
+    0 6px 18px color-mix(in srgb,var(--card-c) 30%,transparent)}
+.course-card .card-pct{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.80);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.course-card h3{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.course-card .course-sub{color:rgba(255,255,255,.64)}
+.course-card .card-bar{background:rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.07)}
+.course-card .card-bar span{background:linear-gradient(90deg,var(--card-c),color-mix(in srgb,var(--card-c) 55%,#fff));
+  box-shadow:0 0 10px color-mix(in srgb,var(--card-c) 65%,transparent)}
+.course-card .voice-chip{background:rgba(0,194,168,.13);border:1px solid rgba(0,194,168,.32);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+/* lifted card while drag-reordering keeps the glass, just deeper shadow */
+.course-card.pl-drag-float{background:
+    radial-gradient(130% 95% at 86% -8%,color-mix(in srgb,var(--card-c) 26%,transparent),transparent 58%),
+    linear-gradient(152deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 42%,color-mix(in srgb,var(--card-c) 12%,rgba(20,22,34,.55)) 100%)}
+/* no backdrop-filter support / reduced transparency: stay readable, near-opaque */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .course-card{background:
+    radial-gradient(130% 95% at 86% -8%,color-mix(in srgb,var(--card-c) 24%,transparent),transparent 58%),
+    linear-gradient(165deg,color-mix(in srgb,var(--pla) 8%,rgba(20,22,34,.94)),rgba(11,13,21,.97))}}
+@media(prefers-reduced-transparency:reduce){
+  .course-card{-webkit-backdrop-filter:none;backdrop-filter:none;
+    background:linear-gradient(165deg,color-mix(in srgb,var(--pla) 8%,#141624),#0d0f18)}}
+</style>
+<!-- pedilearn-tiltshine-v1: finger-move live tilt + shine on subject
+     cards (owner follow-up 2026-12-22). Card tilts toward the finger
+     (max ~4deg, perspective) and the specular shine tracks the touch
+     point; release springs back flat. Passive listeners only, no
+     preventDefault: scroll, tap-to-open and long-press drag-reorder
+     stay untouched; tilt clears the moment drag mode takes over. -->
+<style id="pedilearn-tiltshine-v1">
+.course-card{--shine-x:86%;--shine-y:-6%;--shine-o:0;transform-style:preserve-3d}
+.course-card.pl-tilting{transform:perspective(720px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) scale(.985);
+  transition:transform .14s ease-out,border-color .25s ease,box-shadow .25s ease,filter .25s ease;
+  border-color:color-mix(in srgb,var(--card-c) 42%,rgba(255,255,255,.24));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 -1px 0 rgba(255,255,255,.06),
+    0 24px 46px rgba(0,0,0,.42),0 10px 28px color-mix(in srgb,var(--card-c) 24%,transparent)}
+.course-card.pl-tilting>*{transform:translateZ(16px)}
+.course-card.pl-tilting .card-icon{transform:translateZ(10px)}
+.course-card>*{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.course-card.pl-tilt-reset{transition:transform .5s cubic-bezier(.22,1.4,.36,1),border-color .3s ease,box-shadow .3s ease}
+/* drag-reorder float always wins over tilt */
+.course-card.pl-drag-float{transform:scale(1.02)}
+@media(prefers-reduced-motion:reduce){.course-card.pl-tilting{transform:none}.course-card.pl-tilting>*{transform:none}}
+</style>
+<script>
+(function(){
+  "use strict";
+  var grid=document.getElementById("courseGrid");
+  if(!grid)return;
+  var card=null,raf=0,lastEv=null;
+  function clear(instant){
+    if(!card)return;
+    var c=card;card=null;
+    c.classList.remove("pl-tilting");
+    if(!instant){c.classList.add("pl-tilt-reset");setTimeout(function(){c.classList.remove("pl-tilt-reset")},520);}
+    c.style.setProperty("--shine-o","0");
+    c.style.setProperty("--shine-x","86%");c.style.setProperty("--shine-y","-6%");
+    c.style.removeProperty("--tilt-x");c.style.removeProperty("--tilt-y");
+  }
+  function apply(){
+    raf=0;
+    if(!card||!lastEv)return;
+    if(document.body.classList.contains("pl-drag-active")||card.classList.contains("pl-drag-float")){clear(true);return;}
+    var r=card.getBoundingClientRect();if(!r.width||!r.height)return;
+    var px=Math.max(0,Math.min(1,(lastEv.clientX-r.left)/r.width));
+    var py=Math.max(0,Math.min(1,(lastEv.clientY-r.top)/r.height));
+    card.style.setProperty("--tilt-x",((0.5-py)*8).toFixed(2)+"deg");
+    card.style.setProperty("--tilt-y",((px-0.5)*8).toFixed(2)+"deg");
+    card.style.setProperty("--shine-x",(px*100).toFixed(1)+"%");
+    card.style.setProperty("--shine-y",(py*100).toFixed(1)+"%");
+    card.style.setProperty("--shine-o","1");
+    card.classList.remove("pl-tilt-reset");
+    card.classList.add("pl-tilting");
+  }
+  function queue(e){lastEv=e;if(!raf)raf=requestAnimationFrame(apply);}
+  grid.addEventListener("pointerdown",function(e){
+    var c=e.target.closest?e.target.closest(".course-card"):null;
+    if(!c)return;
+    if(card&&card!==c)clear(true);
+    card=c;queue(e);
+  },{passive:true});
+  grid.addEventListener("pointermove",function(e){
+    if(e.pointerType==="mouse"&&!card){
+      var c=e.target.closest?e.target.closest(".course-card"):null;
+      if(!c)return;card=c;
+    }
+    if(!card)return;
+    if(e.pointerType!=="mouse"&&e.buttons===0){clear(false);return;}
+    queue(e);
+  },{passive:true});
+  ["pointerup","pointercancel"].forEach(function(t){
+    grid.addEventListener(t,function(){clear(false);},{passive:true});
+  });
+  grid.addEventListener("pointerout",function(e){
+    if(card&&e.pointerType==="mouse"&&(!e.relatedTarget||!card.contains(e.relatedTarget)))clear(false);
+  },{passive:true});
+  window.addEventListener("scroll",function(){if(card)clear(false);},{passive:true});
+})();
+</script>
 </body>
 </html>
 
