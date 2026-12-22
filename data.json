@@ -4249,6 +4249,20 @@
            "description": "رونویسی، ترجمه و تنظیم بیان ژن",
            "audios": [
             {
+             "id": "g12t-zist3-ch2-prereq-p1",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۲ زیست‌شناسی ۳ — زبان فصل جریان اطلاعات در یاخته — قسمت 1",
+             "file": "audio/g12t-zist3-ch2-prereq-p1.ogg",
+             "duration": 535
+            },
+            {
+             "id": "g12t-zist3-ch2-prereq-p2",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۲ زیست‌شناسی ۳ — زبان فصل جریان اطلاعات در یاخته — قسمت 2",
+             "file": "audio/g12t-zist3-ch2-prereq-p2.ogg",
+             "duration": 588
+            },
+            {
              "id": "g12t-zist3-ch2-summary",
              "type": "summary",
              "title": "خلاصه سریع فصل ۲ زیست‌شناسی ۳ — جریان اطلاعات در یاخته",
