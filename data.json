@@ -4547,6 +4547,52 @@
          ]
         }
        ]
+      },
+      {
+       "id": "ens12-riaziamar3",
+       "title": "ریاضی و آمار ۳",
+       "icon": "📊",
+       "color": "#f59e0b",
+       "description": "آمار و احتمال، الگوهای خطی و غیرخطی — دوازدهم انسانی",
+       "chapters": [
+        {
+         "id": "ens12-riaziamar3-ch1d1",
+         "number": 1,
+         "title": "فصل ۱ آمار و احتمال — درس ۱: شمارش",
+         "description": "اصل جمع و ضرب، جایگشت، تبدیل و ترکیب",
+         "sections": [
+          {
+           "id": "ens12-riaziamar3-ch1d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "اصل جمع و ضرب، جایگشت، تبدیل و ترکیب",
+           "audios": [
+            {
+             "id": "g12t-ens12-riaziamar-ch1-d1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع ریاضی و آمار ۳ — فصل ۱ درس ۱: شمارش",
+             "file": "audio/g12t-ens12-riaziamar-ch1-d1-summary.ogg",
+             "duration": 448
+            },
+            {
+             "id": "g12t-ens12-riaziamar-ch1-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۳ — فصل ۱ درس ۱: شمارش — قسمت 1",
+             "file": "audio/g12t-ens12-riaziamar-ch1-d1-comp-p1.ogg",
+             "duration": 449
+            },
+            {
+             "id": "g12t-ens12-riaziamar-ch1-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۳ — فصل ۱ درس ۱: شمارش — قسمت 2",
+             "file": "audio/g12t-ens12-riaziamar-ch1-d1-comp-p2.ogg",
+             "duration": 463
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     }
