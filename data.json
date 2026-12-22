@@ -4508,6 +4508,43 @@
            ]
           }
          ]
+        },
+        {
+         "id": "riazi3taj-ch4",
+         "number": 4,
+         "title": "مشتق — درس اول: آشنایی با مفهوم مشتق",
+         "description": "شیب خط مماس و تعریف مشتق",
+         "sections": [
+          {
+           "id": "riazi3taj-ch4-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "شیب خط مماس و تعریف مشتق",
+           "audios": [
+            {
+             "id": "g12t-riazi3-ch4-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۴ ریاضی ۳ — آشنایی با مفهوم مشتق",
+             "file": "audio/g12t-riazi3-ch4-summary.ogg",
+             "duration": 395
+            },
+            {
+             "id": "g12t-riazi3-ch4-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۴ ریاضی ۳ — آشنایی با مفهوم مشتق — قسمت 1",
+             "file": "audio/g12t-riazi3-ch4-comp-p1.ogg",
+             "duration": 438
+            },
+            {
+             "id": "g12t-riazi3-ch4-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۴ ریاضی ۳ — آشنایی با مفهوم مشتق — قسمت 2",
+             "file": "audio/g12t-riazi3-ch4-comp-p2.ogg",
+             "duration": 420
+            }
+           ]
+          }
+         ]
         }
        ]
       }
