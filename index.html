@@ -5148,6 +5148,44 @@ input.seek-range::-webkit-slider-thumb{background:radial-gradient(circle at 34% 
   box.querySelector("#plGlassReset").addEventListener("click",function(){apply(DEFAULT,true);haptic()});
 })();
 </script>
+
+<!-- pedilearn-readability-v1: owner 2026-12-22 screenshot (violet) - small
+     accent labels (رشته/پایه, streak, chips) unreadable in some themes.
+     Raw --pla as small text on tinted glass = low contrast (ruby 5.9:1,
+     violet 7.4:1 on bg, worse on glass) and muted text was .4-.6 white.
+     Fix: --pla-text = accent lifted toward white (still tinted, works for
+     custom colors too, even near-black picks) + deep soft glow text-shadow
+     (owner asked deep glow); muted raised. Filled buttons (--pl-on on
+     --pla) and subject-card own colors untouched. -->
+<style id="pedilearn-readability-v1">
+:root{--pla-text:color-mix(in srgb,var(--pla) 55%,#ffffff);
+  --muted:rgba(255,255,255,.80);--muted-2:rgba(255,255,255,.62)}
+/* accent small text: lifted color + deep glow */
+.pl-switch-row .pl-switch small,.pl-brand-center h1 span,.brand-kicker,
+.dstreak-label,.voice-chip,.notes-chip,.top-actions .notes-chip,
+.top-actions .dtour-help,.dtour-help,.pl-drag-reset,#plDragHint,
+.pl-guard-brand span,.pl-guard-card p b,.pl-ref-card p b,
+.note-item small,.lyr-line.marked::after,#nowRepeatBtn.active,
+.mini-btn.active,.act-btn.active,.shab-count,.shab-cat,
+.shab-menu-card .sm-go,.shab-voice .sv-play,.lock-chip,
+.dl-lock-note,.lyrics-soon-badge,.pl-chip,.pl-chip2,.sj-chip,.se-chip,
+#plBoot .pl-boot-brand span,.continue-kicker,.featured-kicker{
+  color:var(--pla-text)!important;
+  text-shadow:0 0 14px rgba(var(--pla-rgb),.45),0 1px 2px rgba(0,0,0,.55)}
+.pl-switch-row .pl-switch small{font-size:11.5px;font-weight:800}
+.pl-switch-row .pl-switch{color:#ffffff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.pl-switch-row .pl-switch span{font-weight:900}
+/* muted small text: raise floor so it reads on glass in every theme */
+.dstreak-day{color:rgba(255,255,255,.68)!important}
+.dstreak-day.today{color:#ffffff!important}
+.dstreak-best{color:rgba(255,255,255,.66)!important}
+.dstreak-best b{color:rgba(255,255,255,.92)!important}
+.dstreak-msg{color:rgba(255,255,255,.78)!important}
+.stat-col span{opacity:.82!important}
+.shab-hint{color:rgba(255,255,255,.68)!important}
+.notes-empty{color:rgba(255,255,255,.72)!important}
+.note-del{color:rgba(255,255,255,.68)!important}
+</style>
 </body>
 </html>
 
