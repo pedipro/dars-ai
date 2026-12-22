@@ -4434,6 +4434,43 @@
            ]
           }
          ]
+        },
+        {
+         "id": "riazi3taj-ch2",
+         "number": 2,
+         "title": "مثلثات",
+         "description": "تناوب، تانژانت، نسبت‌های دو برابر کمان و معادلات مثلثاتی",
+         "sections": [
+          {
+           "id": "riazi3taj-ch2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "تناوب، تانژانت، نسبت‌های دو برابر کمان و معادلات مثلثاتی",
+           "audios": [
+            {
+             "id": "g12t-riazi3-ch2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۲ ریاضی ۳ — مثلثات",
+             "file": "audio/g12t-riazi3-ch2-summary.ogg",
+             "duration": 444
+            },
+            {
+             "id": "g12t-riazi3-ch2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ ریاضی ۳ — مثلثات — قسمت 1",
+             "file": "audio/g12t-riazi3-ch2-comp-p1.ogg",
+             "duration": 446
+            },
+            {
+             "id": "g12t-riazi3-ch2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ ریاضی ۳ — مثلثات — قسمت 2",
+             "file": "audio/g12t-riazi3-ch2-comp-p2.ogg",
+             "duration": 445
+            }
+           ]
+          }
+         ]
         }
        ]
       }
