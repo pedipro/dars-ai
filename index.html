@@ -2191,7 +2191,7 @@ setTimeout(reveal,2800);})();
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_IDS = new Set([8968960760]); // Yousef, NUMERIC Telegram ID only, never username
-    const APP_VERSION = "20261222-pedilearn-glassall-v1";
+    const APP_VERSION = "20261222-pedilearn-tourv4-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3060,18 +3060,26 @@ body.dtour-open{overflow:hidden!important}
 <script id="dars-tour-v3-js">
 (function(){
 "use strict";
-var KEY='dars_tour_v3_done',fa=function(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})};
+var KEY='dars_tour_v4_done',fa=function(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})};
 var tg=function(){return window.Telegram&&window.Telegram.WebApp};
 var haptic=function(){try{tg().HapticFeedback.impactOccurred('light')}catch(e){}};
-var steps=[
- {sel:'#featuredTerm1',t:'ترم اول، آماده امتحان',p:'خلاصه‌ها و درس‌های جامع محدوده امتحان دی‌ماه اینجا جمع شدن؛ از همین‌جا سریع شروع کن.'},
- {sel:'#filterTabs',t:'فیلتر درس‌ها',p:'با این دکمه‌ها سریع بین درس‌های تخصصی، عمومی و زبان جابه‌جا شو.'},
- {sel:'#courseGrid .course-card',t:'درس‌ها و فصل‌ها',p:'هر درس رو بزنی فصل‌ها و ویس‌های پیش‌نیاز، خلاصه و جامع باز می‌شن.'},
- {sel:'#btnHomeNotes',t:'نکات من',p:'نکته‌ها و جمله‌های مهم امتحانی که نشان‌دار می‌کنی همیشه اینجا دم دستتن.'},
- {sel:'#continueCard',fb:'#featuredTerm1',t:'پخش و متن همگام',p:'روی نوار پخش بزنی پلیر تمام‌صفحه با متن همگام با صدا، تنظیم سرعت و پرش سریع باز می‌شه.'},
- {sel:'#dstreakCard',fb:'#featuredTerm1',t:'استریک روزانه 🔥',p:'هر روز فقط ۵ دقیقه گوش بده تا شعله‌ت روشن بمونه و زنجیره‌ت بزرگ‌تر شه؛ یه روز جا بندازی از اول شروع می‌شه!'}
+/* pedilearn-tour-v4: all current sections. Steps whose target is not
+   visible for this grade/track (e.g. ترم اول in تجربی, درس‌ها in دهم)
+   are filtered out at start and numbering/segments are rebuilt, so
+   the count is always exact. No 20-min/referral mention (silent). */
+var ALL=[
+ {sel:'.pl-switch-row',t:'پایه و رشته 🎓',p:'از اینجا پایه (دهم، یازدهم، دوازدهم) و رشته‌ت (ریاضی‌فیزیک، تجربی، انسانی) رو انتخاب کن؛ انتخابت ذخیره می‌شه. دوازدهم ریاضی کامل آماده‌ست و درس‌های مشترک تجربی هم هستن.'},
+ {sel:'#plThemeTab',t:'تم رنگی 🎨',p:'با این تب کوچیک رنگ کل اپ رو عوض کن؛ ۸ تم آماده داره و می‌تونی رنگ دلخواه خودت رو هم بسازی. انتخابت یادش می‌مونه.'},
+ {sel:'#dstreakCard',t:'استریک روزانه 🔥',p:'هر روز فقط ۵ دقیقه گوش بده تا شعله‌ت روشن بمونه و زنجیره‌ت بزرگ‌تر شه؛ یه روز جا بندازی از اول شروع می‌شه، ولی بهترین رکوردت می‌مونه.'},
+ {sel:'#continueCard',fb:'#featuredTerm1',t:'پخش و متن همگام 🎧',p:'روی نوار پخش بزنی پلیر تمام‌صفحه باز می‌شه: متن همگام با صدا، تنظیم سرعت، پرش سریع و دانلود ویس با کیفیت اصلی.'},
+ {sel:'.pl-grades',t:'شخصی‌سازی صفحه ✋',p:'انگشتت رو روی هر باکس نگه دار تا بلرزه، بعد بکش و جاش رو عوض کن؛ ترتیب جدید خودکار ذخیره می‌شه و با دکمه بازنشانی برمی‌گرده.'},
+ {sel:'#featuredTerm1',t:'ترم اول و شب امتحانی 🌙',p:'خلاصه‌ها و درس‌های جامع محدوده امتحان دی‌ماه اینجاست؛ داخلش بخش «شب امتحانی» با فلش‌کارت و ویس سؤال‌ها و نکته‌های پرتکرار رو داری.'},
+ {sel:'#filterTabs',t:'فیلتر درس‌ها',p:'با این دکمه‌ها سریع بین درس‌های تخصصی، عمومی و زبان جابه‌جا شو؛ امریکن انگلیش فایل رو تو بخش زبان پیدا می‌کنی.'},
+ {sel:'#courseGrid .course-card',t:'درس‌ها و فصل‌ها 📚',p:'هر درس رو بزنی فصل‌ها و سه ویس هر فصل باز می‌شن: پیش‌نیاز، خلاصه سریع و درس جامع. انگشتت رو روی کارت‌ها حرکت بده، شیشه‌ای می‌درخشن.'},
+ {sel:'#btnHomeNotes',t:'نکات من ⚡',p:'نکته‌ها و جمله‌های مهم امتحانی که نشان‌دار می‌کنی همیشه اینجا دم دستتن. هر وقت خواستی این راهنما رو دوباره ببینی، دکمه ؟ بالای صفحه رو بزن.'}
 ];
-var root,spot,tip,welcome,idx=-1,open=false;
+var steps=ALL.slice();
+var root,spot,tip,welcome,idx=-1,open=false,trackRaf=0;
 function el(html){var d=document.createElement('div');d.innerHTML=html;return d.firstElementChild}
 function build(){
  if(root)return;
@@ -3079,7 +3087,7 @@ function build(){
  '<div class="dtour-tip"><span class="dtour-caret"></span><div class="dtour-segs">'+steps.map(function(){return '<i></i>'}).join('')+'</div>'+
  '<div class="dtour-head"><span class="dtour-count"></span><button class="dtour-close" aria-label="بستن تور">×</button></div><h3></h3><p></p>'+
  '<div class="dtour-actions"><button class="dtour-btn dtour-prev">قبلی</button><button class="dtour-btn primary dtour-next">بعدی</button><button class="dtour-skip">رد کردن</button></div></div></div>');
- welcome=el('<div class="dtour-welcome" hidden role="dialog" aria-modal="true" aria-label="خوش‌آمدگویی"><div class="dtour-card"><img src="covers/header.webp" alt="pedilearn"><h2>به pedilearn خوش اومدی</h2><p>درس‌های دهم، یازدهم و دوازدهم رو با ویس، متن همگام و نکات امتحانی توی ۳۰ ثانیه یاد بگیر چطور سریع‌تر بخونی.</p><button class="dtour-btn primary dtour-start">شروع تور (۴۰ ثانیه)</button><button class="dtour-skip dtour-wskip">رد کردن</button></div></div>');
+ welcome=el('<div class="dtour-welcome" hidden role="dialog" aria-modal="true" aria-label="خوش‌آمدگویی"><div class="dtour-card"><img src="covers/header.webp" alt="pedilearn"><h2>به pedilearn خوش اومدی</h2><p>درس‌ها رو با ویس، متن همگام، فلش‌کارت شب امتحانی و تم دلخواهت بخون؛ توی حدود ۱ دقیقه همه بخش‌های اپ رو نشونت می‌دم.</p><button class="dtour-btn primary dtour-start">شروع تور (حدود ۱ دقیقه)</button><button class="dtour-skip dtour-wskip">رد کردن</button></div></div>');
  document.body.appendChild(root);document.body.appendChild(welcome);
  spot=root.querySelector('.dtour-spotlight');tip=root.querySelector('.dtour-tip');
  root.querySelector('.dtour-next').onclick=function(){haptic();idx>=steps.length-1?finish(true):show(idx+1)};
@@ -3089,16 +3097,23 @@ function build(){
  welcome.querySelector('.dtour-start').onclick=function(){haptic();welcome.hidden=true;root.hidden=false;show(0)};
  welcome.querySelector('.dtour-wskip').onclick=function(){finish(false)};
 }
-function target(s){var e=document.querySelector(s.sel);if(!e||!e.getBoundingClientRect().width)e=s.fb?document.querySelector(s.fb):null;return e&&e.getBoundingClientRect().width?e:null}
+function visible(e){if(!e)return false;var r=e.getBoundingClientRect();if(r.width<4||r.height<4)return false;var cs=getComputedStyle(e);return cs.display!=='none'&&cs.visibility!=='hidden'&&cs.opacity!=='0'}
+function target(s){var e=document.querySelector(s.sel);if(!visible(e))e=s.fb?document.querySelector(s.fb):null;return visible(e)?e:null}
 function place(e){
  var r=e.getBoundingClientRect(),pad=6;
  spot.style.left=(r.left-pad)+'px';spot.style.top=(r.top-pad)+'px';spot.style.width=(r.width+pad*2)+'px';spot.style.height=(r.height+pad*2)+'px';
- var below=r.top<innerHeight/2,tw=tip.offsetWidth,th=tip.offsetHeight;
+ var tw=tip.offsetWidth,th=tip.offsetHeight;
  var left=Math.max(16,Math.min(r.left+r.width/2-tw/2,innerWidth-tw-16));
- var top=below?r.bottom+16:r.top-th-16;
+ var belowSpace=innerHeight-r.bottom,aboveSpace=r.top,below,top;
+ if(belowSpace>=th+28){below=true;top=r.bottom+16}
+ else if(aboveSpace>=th+28){below=false;top=r.top-th-16}
+ else{below=belowSpace>=aboveSpace;top=below?innerHeight-th-12:12}
  top=Math.max(12,Math.min(top,innerHeight-th-12));
  tip.className='dtour-tip '+(below?'below':'above');tip.style.left=left+'px';tip.style.top=top+'px';
- tip.querySelector('.dtour-caret').style.left=Math.max(24,Math.min(r.left+r.width/2-left,tw-24))+'px';
+ var caret=tip.querySelector('.dtour-caret');
+ var overlaps=(top<r.bottom&&top+th>r.top);
+ caret.style.display=overlaps?'none':'';
+ caret.style.left=Math.max(24,Math.min(r.left+r.width/2-left,tw-24))+'px';
 }
 function show(i){
  while(i>=0&&i<steps.length&&!target(steps[i]))i+=(i>idx?1:-1);
@@ -3110,7 +3125,8 @@ function show(i){
  tip.querySelector('.dtour-prev').disabled=i===0;
  tip.querySelector('.dtour-next').textContent=i===steps.length-1?'بریم شروع کنیم!':'بعدی';
  e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
- setTimeout(function(){if(open)place(e)},380);requestAnimationFrame(function(){place(e)});
+ cancelAnimationFrame(trackRaf);var t0=performance.now();
+ (function track(){if(!open||steps[idx]!==s)return;place(e);if(performance.now()-t0<650)trackRaf=requestAnimationFrame(track)})();
  tip.querySelector('.dtour-next').focus({preventScroll:true});
 }
 function sparkle(){
@@ -3121,13 +3137,20 @@ function sparkle(){
 }
 function finish(done){
  try{localStorage.setItem(KEY,'1')}catch(e){}
- open=false;if(root)root.hidden=true;if(welcome)welcome.hidden=true;document.body.classList.remove('dtour-open');
+ open=false;cancelAnimationFrame(trackRaf);if(root)root.hidden=true;if(welcome)welcome.hidden=true;document.body.classList.remove('dtour-open');
  try{tg().BackButton.hide()}catch(e){}
  if(done){sparkle();try{tg().HapticFeedback.notificationOccurred('success')}catch(e){}
   if(window.showToast)showToast('همه‌چیز آماده‌ست، موفق باشی!');}
 }
 function start(){
- build();open=true;document.body.classList.add('dtour-open');welcome.hidden=false;root.hidden=true;
+ if(open)return;
+ var guard=document.getElementById('plGuard');
+ if(guard&&!guard.hidden)return; /* never open behind the membership guard */
+ build();
+ steps=ALL.filter(function(st){return !!target(st)});
+ if(!steps.length)return;
+ tip.querySelector('.dtour-segs').innerHTML=steps.map(function(){return '<i></i>'}).join('');
+ idx=-1;open=true;document.body.classList.add('dtour-open');welcome.hidden=false;root.hidden=true;
  try{tg().BackButton.show()}catch(e){}
  welcome.querySelector('.dtour-start').focus({preventScroll:true});
 }
@@ -3149,22 +3172,32 @@ var tries=0;(function addHelp(){
   b.onclick=start;bar.insertBefore(b,bar.firstChild);
  }else if(!bar&&tries++<40)setTimeout(addHelp,250);
 })();
-// first time: only after unlock + home rendered
+// first time (v4): only after membership guard cleared + boot finished
+// + home rendered. Polling while locked is intentional: a user who joins
+// the channel mid-session still gets the tour right after unlocking.
 (function auto(){
  var done=false;try{done=!!localStorage.getItem(KEY)}catch(e){}
  if(done)return;
+ var tries=0;
  var check=function(){
-  var unlocked=true; // pedilearn-nopassword-v1
+  try{if(localStorage.getItem(KEY)||open)return}catch(e){}
+  var guard=document.getElementById('plGuard');
+  var boot=document.getElementById('plBoot');
   var home=document.getElementById('viewHome');
-  if(unlocked&&home&&home.classList.contains('active')&&document.querySelector('#courseGrid .course-card')){
-   (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){requestAnimationFrame(function(){if(!localStorage.getItem(KEY))start()})});
-  }else setTimeout(check,600);
+  var ready=(!guard||guard.hidden)&&(!boot||boot.classList.contains('done')||!document.body.contains(boot))
+    &&home&&home.classList.contains('active')&&document.getElementById('plThemeTab')
+    &&(document.querySelector('#courseGrid .course-card')||document.querySelector('.pl-grades'));
+  if(ready){
+   (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
+    setTimeout(function(){try{if(!localStorage.getItem(KEY)&&!open)start()}catch(e){start()}},350);
+   });
+  }else if(tries++<900)setTimeout(check,700);
  };
  setTimeout(check,900);
 })();
 })();
 </script>
-<!-- dars-tour-v3 dars-centerfix-v3 -->
+<!-- dars-tour-v3 dars-centerfix-v3 pedilearn-tour-v4 -->
 <style id="dars-streak-v1">
 .dstreak{margin:0 0 12px;padding:18px 16px 14px;border-radius:20px;background:radial-gradient(320px 180px at 50% -40px,rgba(var(--pla-rgb),.16),transparent 70%),rgba(255,255,255,.04);border:1px solid rgba(var(--pla-rgb),.22);text-align:center}
 .dstreak-hero{display:flex;flex-direction:column;align-items:center;gap:2px}
