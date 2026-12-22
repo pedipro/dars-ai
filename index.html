@@ -2131,8 +2131,8 @@ input.seek-range{height:44px!important}
     // DATA — ALL 11 GRADE 12 COURSES + TERM 1 (PRESERVING EXACT SITE ACCENTS)
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
-    const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261222-pedilearn-usage-v1";
+    const OWNER_IDS = new Set([8968960760]); // Yousef, NUMERIC Telegram ID only, never username
+    const APP_VERSION = "20261222-pedilearn-serverlimit-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -2141,7 +2141,7 @@ input.seek-range{height:44px!important}
     const TG_USER = window.__plTgUser || window.Telegram?.WebApp?.initDataUnsafe?.user || null;
     const normUser=(v)=>(v||"").trim().replace(/^@/,"").toLowerCase();
     let savedAuthUser="";
-    const IS_OWNER = OWNER_USERNAMES.has(normUser(TG_USER?.username) || normUser(savedAuthUser)); // re-evaluated every load, guest state never cached
+    const IS_OWNER = OWNER_IDS.has(Number(TG_USER?.id)); // numeric ID only; server is authoritative for the limit
     const isLockedCourse = (id) => false; // pedilearn-nopassword-v1: everything free, no password
     const NOTES_KEY = "dars_ai_notes_v1";
     const SPEEDS = [1, 1.25, 1.5, 1.75, 2, 0.75];
@@ -3714,7 +3714,7 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
 })();
 </script>
 <!-- /dars-pedilearn-switcher-v2 -->
-<!-- pedilearn-referral-v1: 20min free listening (not shown upfront), 3 referrals unlock -->
+<!-- pedilearn-serverlimit-v1: 20min free listening SERVER-side per user_id (not shown upfront), 3 referrals unlock -->
 <style>
 #plRefGate{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,5,9,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s ease}
 #plRefGate.open{opacity:1;pointer-events:auto}
@@ -3746,53 +3746,104 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
 </div>
 <script>
 (function(){
-  var FREE_LIMIT=20*60, KEY="pedilearn-free-seconds-v1", UNLOCK_KEY="pedilearn-unlocked-v1";
-  var tg=window.Telegram&&window.Telegram.WebApp, user=window.__plTgUser||(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user);
-  var owners={"ffffhje":1,"xqen10":1};
-  var isOwner=!!(user&&owners[String(user.username||"").toLowerCase()]);
-  try{
-    if(new URLSearchParams(location.search).get("pl_unlock")==="1")localStorage.setItem(UNLOCK_KEY,"1");
-  }catch(e){}
-  function unlocked(){try{return isOwner||localStorage.getItem(UNLOCK_KEY)==="1"}catch(e){return isOwner}}
-  function used(){try{return parseFloat(localStorage.getItem(KEY)||"0")||0}catch(e){return 0}}
-  function save(v){try{localStorage.setItem(KEY,String(v))}catch(e){}}
-  var link=user&&user.id?("https://t.me/pedi12xbot?start=ref_"+user.id):"https://t.me/pedi12xbot";
+  /* pedilearn-serverlimit-v1: 20-min free limit is SERVER-side per numeric
+     Telegram user_id (Worker Durable Object, server-timed heartbeats).
+     No localStorage counter, no pl_unlock param, no username owner check:
+     clearing storage / editing client state changes nothing. Playback
+     needs a live server lease (25s, renewed by 10s heartbeats while
+     playing); no lease = pause + referral gate (fail-closed). */
+  var API="https://pedilearn-guard.yosef-pro2025.workers.dev";
+  try{localStorage.removeItem("pedilearn-free-seconds-v1");
+      localStorage.removeItem("pedilearn-unlocked-v1");}catch(e){}
+  var tg=window.Telegram&&window.Telegram.WebApp;
+  var session="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+  var state=null;           /* last server verdict {allowed,unlocked,owner} */
+  var leaseUntil=0, beating=false, wantPlay=false;
+  function initData(){
+    var init=(tg&&tg.initData)||"";
+    if(!init){try{init=new URLSearchParams(location.hash.slice(1)).get("tgWebAppData")||""}catch(e){}}
+    if(!init){try{init=new URLSearchParams(location.search).get("tgWebAppData")||""}catch(e){}}
+    return init;
+  }
+  function user(){
+    var u=window.__plTgUser||(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user);
+    if((!u||!u.id)&&initData()){try{u=JSON.parse(new URLSearchParams(initData()).get("user")||"null")}catch(e){}}
+    return u;
+  }
   var gate=document.getElementById("plRefGate"), audio=document.getElementById("globalAudio");
-  document.getElementById("plRefLink").textContent=link;
-  function show(){gate.classList.add("open");try{tg&&tg.HapticFeedback.notificationOccurred("warning")}catch(e){}}
+  function link(){var u=user();return u&&u.id?("https://t.me/pedi12xbot?start=ref_"+u.id):"https://t.me/pedi12xbot";}
+  function show(){document.getElementById("plRefLink").textContent=link();
+    gate.classList.add("open");try{tg&&tg.HapticFeedback.notificationOccurred("warning")}catch(e){}}
   function hide(){gate.classList.remove("open")}
-  function exhausted(){return !unlocked()&&used()>=FREE_LIMIT}
+  async function call(path,extra){
+    var init=initData(); if(!init)throw new Error("no initData");
+    var ctl=new AbortController(); setTimeout(function(){ctl.abort()},8000);
+    var r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(Object.assign({init_data:init},extra||{})),signal:ctl.signal,cache:"no-store"});
+    if(!r.ok)throw new Error(path+" "+r.status);
+    return r.json();
+  }
+  async function heartbeat(playing){
+    if(beating)return state; beating=true;
+    try{
+      var d=await call("/limit/heartbeat",{playing:!!playing,session:session});
+      state=d;
+      if(d.allowed){leaseUntil=Date.now()+(d.lease_seconds||25)*1000;hide();}
+      else{leaseUntil=0;if(audio&&!audio.paused)audio.pause();show();}
+      return d;
+    }catch(e){return null;}
+    finally{beating=false;}
+  }
+  async function status(){
+    try{var d=await call("/limit/status",{});state=d;
+      if(d.allowed)hide(); return d;}catch(e){return null;}
+  }
   document.getElementById("plRefClose").addEventListener("click",hide);
   document.getElementById("plRefCopy").addEventListener("click",function(){
     var done=function(){var b=document.getElementById("plRefCopy");b.textContent="✅ کپی شد!";setTimeout(function(){b.textContent="📋 کپی لینک شخصی"},2200)};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(done).catch(done);else done();
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link()).then(done).catch(done);else done();
   });
   document.getElementById("plRefShare").addEventListener("click",function(){
     var text="🎧 PediLearn رو امتحان کن؛ درس‌های دوازدهم رو با ویس و فلش‌کارت شب امتحانی یاد می‌گیری 🔥";
-    var url="https://t.me/share/url?url="+encodeURIComponent(link)+"&text="+encodeURIComponent(text);
+    var url="https://t.me/share/url?url="+encodeURIComponent(link())+"&text="+encodeURIComponent(text);
     if(tg&&tg.openTelegramLink)tg.openTelegramLink(url);else window.open(url,"_blank");
   });
-  document.getElementById("plRefCheck").addEventListener("click",function(){
+  document.getElementById("plRefCheck").addEventListener("click",async function(){
+    /* live server re-check first; bot status only if still locked */
+    var d=await status();
+    if(d&&d.allowed){hide();if(wantPlay&&audio)audio.play().catch(function(){});return;}
     var url="https://t.me/pedi12xbot?start=refstatus";
     if(tg&&tg.openTelegramLink)tg.openTelegramLink(url);else window.open(url,"_blank");
   });
   if(audio){
-    audio.addEventListener("play",function(){
-      if(exhausted()){audio.pause();show();}
+    audio.addEventListener("play",async function(){
+      wantPlay=true;
+      if(Date.now()<leaseUntil-3000)return; /* lease still valid */
+      var d=await heartbeat(true);
+      if(!d){audio.pause();show();} /* unreachable = fail-closed */
+      /* denied: heartbeat() already paused + showed gate */
     });
-    var lastSave=Date.now();
+    audio.addEventListener("pause",function(){
+      if(audio.ended||audio.currentTime===0)return;
+      heartbeat(false); /* flush server-side counting at pause */
+    });
     setInterval(function(){
-      if(unlocked()||audio.paused||audio.ended)return;
-      var v=used()+0.5;save(v);
-      if(v>=FREE_LIMIT){audio.pause();show();}
-      lastSave=Date.now();
-    },500);
-    document.addEventListener("visibilitychange",function(){if(document.hidden)save(used())});
+      if(audio.paused||audio.ended)return;
+      if(Date.now()>=leaseUntil){audio.pause();show();heartbeat(true);return;}
+      if(Date.now()>=leaseUntil-15000)heartbeat(true); /* renew ~every 10s */
+    },1000);
+    document.addEventListener("visibilitychange",function(){
+      if(document.hidden&&!audio.paused)heartbeat(true);});
+    window.addEventListener("pagehide",function(){
+      if(!audio.paused){try{fetch(API+"/limit/heartbeat",{method:"POST",
+        headers:{"Content-Type":"application/json"},keepalive:true,
+        body:JSON.stringify({init_data:initData(),playing:false,session:session})});}catch(e){}}});
   }
-  window.__pedilearnReferral={used:used,unlocked:unlocked,link:link,show:show};
+  status(); /* know server verdict on open; gate only surfaces on play */
+  window.__pedilearnReferral={state:function(){return state},link:link,show:show,check:status};
 })();
 </script>
-<!-- /pedilearn-referral-v1 -->
+<!-- /pedilearn-serverlimit-v1 -->
 <!-- pedilearn-worker-guard-v1 script -->
 <script>
 (function(){
@@ -3944,7 +3995,8 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
   window.__pedilearnGuard.recheck=function(){revalidate(true)};
 })();
 </script>
-<!-- pedilearn-usage-v1: per-user listening minutes -> Worker KV (owner /member table) -->
+<!-- pedilearn-usage-v2: one-time lifetime-total seed; listening minutes
+     are counted server-side by /limit/heartbeat (owner /member table) -->
 <script>
 (function(){
   "use strict";
@@ -3955,31 +4007,15 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
     if(!init){try{init=new URLSearchParams(location.search).get("tgWebAppData")||""}catch(e){}}
     return init;
   }
-  function send(seconds,mode){
-    var init=initData(); seconds=Math.floor(seconds);
-    if(!init||seconds<=0)return;
-    try{fetch(API+"/usage",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({init_data:init,seconds:seconds,mode:mode||"tick"}),
-      keepalive:true,cache:"no-store"}).catch(function(){});}catch(e){}
-  }
-  /* one-time backfill: local lifetime listen total already on this device */
   try{
     if(!localStorage.getItem("pedilearn-usage-seeded-v1")){
-      var total=parseFloat(localStorage.getItem("dars-listen-seconds")||"0")||0;
-      if(total>0)send(total,"seed");
+      var total=parseFloat(localStorage.getItem("dars-listen-seconds")||"0")||0,init=initData();
+      if(total>0&&init)fetch(API+"/usage",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({init_data:init,seconds:Math.floor(total),mode:"seed"}),
+        keepalive:true,cache:"no-store"}).catch(function(){});
       localStorage.setItem("pedilearn-usage-seeded-v1","1");
     }
   }catch(e){}
-  var audio=document.getElementById("globalAudio"),acc=0,last=Date.now();
-  setInterval(function(){
-    var now=Date.now(),dt=(now-last)/1000;last=now;
-    if(audio&&!audio.paused&&!audio.ended&&dt>0&&dt<5)acc+=dt;
-    if(acc>=15){send(acc);acc=0;}
-  },1000);
-  function flush(){if(acc>=1){send(acc);acc=0;}}
-  if(audio)audio.addEventListener("pause",flush);
-  document.addEventListener("visibilitychange",function(){if(document.hidden)flush();});
-  window.addEventListener("pagehide",flush);
 })();
 </script>
 </body>
