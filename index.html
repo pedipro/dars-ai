@@ -1920,7 +1920,7 @@ input.seek-range{height:44px!important}
         <div class="pl-grade-grid">
           <button type="button" class="pl-grade" data-pl-grade="10"><b>دهم</b><small>سه رشته</small><span>به‌زودی</span></button>
           <button type="button" class="pl-grade" data-pl-grade="11"><b>یازدهم</b><small>سه رشته</small><span>به‌زودی</span></button>
-          <button type="button" class="pl-grade" data-pl-grade="12"><b>دوازدهم</b><small>ریاضی آماده</small><span class="pl-ready">✅ آماده</span></button>
+          <button type="button" class="pl-grade" data-pl-grade="12"><b>دوازدهم</b><small>ریاضی + مشترک تجربی</small><span class="pl-ready">✅ آماده</span></button>
         </div>
       </section>
 
@@ -2132,7 +2132,7 @@ input.seek-range{height:44px!important}
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_IDS = new Set([8968960760]); // Yousef, NUMERIC Telegram ID only, never username
-    const APP_VERSION = "20261222-pedilearn-serverlimit-v1";
+    const APP_VERSION = "20261222-pedilearn-tajrobi-shared-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3632,7 +3632,7 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
  var NAMES={"10":"پایه دهم","11":"پایه یازدهم","12":"پایه دوازدهم"};
  var TRACKS=[["ریاضی‌فیزیک","درس‌ها و شب امتحانی رشته ریاضی"],["علوم تجربی","درس‌ها و شب امتحانی رشته تجربی"],["علوم انسانی","درس‌ها و شب امتحانی رشته انسانی"]];
  var view=document.getElementById("plGradeView"),title=document.getElementById("plGradeTitle"),box=document.getElementById("plTracks");
- function open(g){title.textContent=NAMES[g]||"پایه";box.innerHTML=TRACKS.map(function(t){return '<button type="button" class="pl-track" data-pl-track="'+t[0]+'"><span><b>'+t[0]+'</b><small>'+t[1]+'</small></span><span class="pl-chip">خالی · به‌زودی</span></button>'}).join("");view.hidden=false;requestAnimationFrame(function(){view.classList.add("open")});try{Telegram.WebApp.HapticFeedback.impactOccurred("light")}catch(e){}}
+ function open(g){title.textContent=NAMES[g]||"پایه";box.innerHTML=TRACKS.map(function(t){var chip=(g==="12"&&t[0]==="ریاضی‌فیزیک")?"✅ آماده":(g==="12"&&t[0]==="علوم تجربی")?"درس‌های مشترک ✅":"خالی · به‌زودی";return '<button type="button" class="pl-track" data-pl-track="'+t[0]+'"><span><b>'+t[0]+'</b><small>'+t[1]+'</small></span><span class="pl-chip">'+chip+'</span></button>'}).join("");view.hidden=false;requestAnimationFrame(function(){view.classList.add("open")});try{Telegram.WebApp.HapticFeedback.impactOccurred("light")}catch(e){}}
  function close(){view.classList.remove("open");setTimeout(function(){view.hidden=true},380)}
  document.addEventListener("click",function(e){
   var g=e.target.closest&&e.target.closest("[data-pl-grade]");
@@ -3665,6 +3665,18 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
 .pl-empty .pl-chip2{display:inline-block;margin-top:12px;background:#e8b949;color:#171106;font-weight:900;font-size:11.5px;border-radius:999px;padding:5px 12px}
 @media(max-width:380px){.pl-switch{padding:8px 9px;font-size:12px}.pl-brand-center{gap:7px}.brand-sub{font-size:11px!important}}
 @media(prefers-reduced-motion:reduce){.pl-menu{animation:none}.pl-switch{transition:none}}
+/* pedilearn-tajrobi-shared-v1: grade12 تجربی shows ONLY shared subjects
+   (شیمی/فارسی/عربی/دینی/زبان/سلامت/هویت + امریکن فایل/آهنگ).
+   حسابان/هندسه/گسسته ریاضی‌ان و فیزیک۳ کتابش با تجربی فرق داره — مخفی. */
+body.pl-tajrobi .course-card[data-id="hesaban"],
+body.pl-tajrobi .course-card[data-id="hendese"],
+body.pl-tajrobi .course-card[data-id="gosaste"],
+body.pl-tajrobi .course-card[data-id="fizik"]{display:none!important}
+.pl-shared-note{border:1px solid rgba(232,185,73,.45);background:linear-gradient(160deg,rgba(232,185,73,.13),rgba(255,255,255,.03) 60%);border-radius:22px;padding:20px 18px;text-align:center;margin:16px 0}
+.pl-shared-note[hidden]{display:none!important}
+.pl-shared-note h3{margin:0;font-size:19px;font-weight:950}
+.pl-shared-note p{color:#cbd5e1;line-height:1.9;font-size:13.5px;margin:8px 0 0}
+.pl-shared-note .pl-chip2{display:inline-block;margin-top:12px;background:#e8b949;color:#171106;font-weight:900;font-size:11.5px;border-radius:999px;padding:5px 12px}
 </style>
 <script>
 (function(){
@@ -3686,11 +3698,19 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
   document.getElementById("plTrackLabel").textContent=tName()[1];
   document.getElementById("plBrandSub").textContent="پایه "+gName()+" · "+tName()[2];
   document.querySelectorAll("[data-pl-grade]").forEach(function(el){el.classList.toggle("on",el.dataset.plGrade===grade)});
-  var real=(grade==="12"&&track==="riazi");
+  /* pedilearn-tajrobi-shared-v1: دوازدهم تجربی = درس‌های مشترک با ریاضی
+     (همون کتاب، همون ویس‌ها)؛ حسابان/هندسه/گسسته/فیزیک و کارت ترم اول
+     (که فصل‌های ریاضی داره) تو تجربی نشون داده نمی‌شن. */
+  var taj=(grade==="12"&&track==="tajrobi");
+  var real=(grade==="12"&&(track==="riazi"||taj));
+  document.body.classList.toggle("pl-tajrobi",taj);
   var head=document.getElementById("filterTabs");head=head?head.closest(".sec-head"):null;
-  [feat,head,document.getElementById("courseGrid"),document.getElementById("continueCard")].forEach(function(el){if(el)el.style.display=real?"":"none"});
-  empty.hidden=real;
-  if(!real)empty.innerHTML="<h3>پایه "+gName()+" · "+tName()[2]+"</h3><p>این بخش فعلاً خالیه؛ درس‌ها، فلش‌کارت‌ها و ویس‌های شب امتحانی این پایه و رشته به‌زودی اینجا میان.</p><span class='pl-chip2'>خالی · به‌زودی</span>";
+  if(feat)feat.style.display=(real&&!taj)?"":"none";
+  [head,document.getElementById("courseGrid"),document.getElementById("continueCard")].forEach(function(el){if(el)el.style.display=real?"":"none"});
+  empty.hidden=real&&!taj;
+  empty.className=taj?"pl-shared-note":"pl-empty";
+  if(taj)empty.innerHTML="<h3>🧬 دوازدهم تجربی</h3><p>درس‌های مشترک با ریاضی همین حالا آماده‌ست: شیمی، فارسی، عربی، دین و زندگی، زبان، سلامت و هویت اجتماعی — همون کتاب، همون ویس‌ها. زیست‌شناسی و ریاضی تجربی هم به‌زودی میان.</p><span class='pl-chip2'>درس‌های مشترک ✅ آماده</span>";
+  else if(!real)empty.innerHTML="<h3>پایه "+gName()+" · "+tName()[2]+"</h3><p>این بخش فعلاً خالیه؛ درس‌ها، فلش‌کارت‌ها و ویس‌های شب امتحانی این پایه و رشته به‌زودی اینجا میان.</p><span class='pl-chip2'>خالی · به‌زودی</span>";
  }
  function openMenu(kind){
   var opts=kind==="grade"?GRADES:TRACKS,cur=kind==="grade"?grade:track;
