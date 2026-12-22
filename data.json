@@ -4617,6 +4617,161 @@
              "title": "درس جامع ریاضی و آمار ۳ — فصل ۱ درس ۲: احتمال — قسمت 1",
              "file": "audio/g12t-ens12-riaziamar-ch1-d2-comp-p1.ogg",
              "duration": 468
+            },
+            {
+             "id": "g12t-ens12-riaziamar-ch1-d2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۳ — فصل ۱ درس ۲: احتمال — قسمت 2",
+             "file": "audio/g12t-ens12-riaziamar-ch1-d2-comp-p2.ogg",
+             "duration": 487
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-riaziamar3-ch1d3",
+         "number": 3,
+         "title": "فصل ۱ آمار و احتمال — درس ۳: چرخه آمار در حل مسائل",
+         "description": "پنج گام چرخه آمار",
+         "sections": [
+          {
+           "id": "ens12-riaziamar3-ch1d3-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "پنج گام چرخه آمار",
+           "audios": [
+            {
+             "id": "g12t-ens12-riaziamar-ch1-d3-summary",
+             "type": "summary",
+             "title": "خلاصه سریع ریاضی و آمار ۳ — فصل ۱ درس ۳: چرخه آمار",
+             "file": "audio/g12t-ens12-riaziamar-ch1-d3-summary.ogg",
+             "duration": 319
+            },
+            {
+             "id": "g12t-ens12-riaziamar-ch1-d3-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۳ — فصل ۱ درس ۳: چرخه آمار — قسمت 1",
+             "file": "audio/g12t-ens12-riaziamar-ch1-d3-comp-p1.ogg",
+             "duration": 351
+            },
+            {
+             "id": "g12t-ens12-riaziamar-ch1-d3-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۳ — فصل ۱ درس ۳: چرخه آمار — قسمت 2",
+             "file": "audio/g12t-ens12-riaziamar-ch1-d3-comp-p2.ogg",
+             "duration": 356
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-riaziamar3-ch2d1",
+         "number": 4,
+         "title": "فصل ۲ الگوهای خطی — درس ۱: مدل‌سازی و دنباله",
+         "description": "مدل‌سازی، سری زمانی و دنباله",
+         "sections": [
+          {
+           "id": "ens12-riaziamar3-ch2d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "مدل‌سازی، سری زمانی و دنباله",
+           "audios": [
+            {
+             "id": "g12t-ens12-riaziamar-ch2-d1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع ریاضی و آمار ۳ — فصل ۲ درس ۱: مدل‌سازی و دنباله",
+             "file": "audio/g12t-ens12-riaziamar-ch2-d1-summary.ogg",
+             "duration": 270
+            },
+            {
+             "id": "g12t-ens12-riaziamar-ch2-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۳ — فصل ۲ درس ۱: مدل‌سازی و دنباله — قسمت 1",
+             "file": "audio/g12t-ens12-riaziamar-ch2-d1-comp-p1.ogg",
+             "duration": 288
+            },
+            {
+             "id": "g12t-ens12-riaziamar-ch2-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۳ — فصل ۲ درس ۱: مدل‌سازی و دنباله — قسمت 2",
+             "file": "audio/g12t-ens12-riaziamar-ch2-d1-comp-p2.ogg",
+             "duration": 280
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-riaziamar3-ch2d2",
+         "number": 5,
+         "title": "فصل ۲ الگوهای خطی — درس ۲: دنباله‌های حسابی",
+         "description": "اختلاف مشترک، جمله عمومی و مجموع",
+         "sections": [
+          {
+           "id": "ens12-riaziamar3-ch2d2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "اختلاف مشترک، جمله عمومی و مجموع",
+           "audios": [
+            {
+             "id": "g12t-ens12-riaziamar-ch2-d2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع ریاضی و آمار ۳ — فصل ۲ درس ۲: دنباله‌های حسابی",
+             "file": "audio/g12t-ens12-riaziamar-ch2-d2-summary.ogg",
+             "duration": 255
+            },
+            {
+             "id": "g12t-ens12-riaziamar-ch2-d2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۳ — فصل ۲ درس ۲: دنباله‌های حسابی — قسمت 1",
+             "file": "audio/g12t-ens12-riaziamar-ch2-d2-comp-p1.ogg",
+             "duration": 301
+            },
+            {
+             "id": "g12t-ens12-riaziamar-ch2-d2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۳ — فصل ۲ درس ۲: دنباله‌های حسابی — قسمت 2",
+             "file": "audio/g12t-ens12-riaziamar-ch2-d2-comp-p2.ogg",
+             "duration": 252
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-riaziamar3-ch3d1",
+         "number": 6,
+         "title": "فصل ۳ الگوهای غیرخطی — درس ۱: دنباله هندسی",
+         "description": "نسبت مشترک، واسطه و مجموع هندسی",
+         "sections": [
+          {
+           "id": "ens12-riaziamar3-ch3d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "نسبت مشترک، واسطه و مجموع هندسی",
+           "audios": [
+            {
+             "id": "g12t-ens12-riaziamar-ch3-d1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع ریاضی و آمار ۳ — فصل ۳ درس ۱: دنباله هندسی",
+             "file": "audio/g12t-ens12-riaziamar-ch3-d1-summary.ogg",
+             "duration": 245
+            },
+            {
+             "id": "g12t-ens12-riaziamar-ch3-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۳ — فصل ۳ درس ۱: دنباله هندسی — قسمت 1",
+             "file": "audio/g12t-ens12-riaziamar-ch3-d1-comp-p1.ogg",
+             "duration": 230
+            },
+            {
+             "id": "g12t-ens12-riaziamar-ch3-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۳ — فصل ۳ درس ۱: دنباله هندسی — قسمت 2",
+             "file": "audio/g12t-ens12-riaziamar-ch3-d1-comp-p2.ogg",
+             "duration": 266
             }
            ]
           }
