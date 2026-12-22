@@ -4339,6 +4339,52 @@
          ]
         }
        ]
+      },
+      {
+       "id": "riazi3taj",
+       "title": "ریاضی ۳",
+       "icon": "📐",
+       "color": "#3b82f6",
+       "description": "تابع، مثلثات، حد و مشتق — دوازدهم تجربی",
+       "chapters": [
+        {
+         "id": "riazi3taj-ch1",
+         "number": 1,
+         "title": "تابع",
+         "description": "چندجمله‌ای‌ها، یکنوایی، ترکیب و وارون تابع",
+         "sections": [
+          {
+           "id": "riazi3taj-ch1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "چندجمله‌ای‌ها، یکنوایی، ترکیب و وارون تابع",
+           "audios": [
+            {
+             "id": "g12t-riazi3-ch1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۱ ریاضی ۳ — تابع",
+             "file": "audio/g12t-riazi3-ch1-summary.ogg",
+             "duration": 433
+            },
+            {
+             "id": "g12t-riazi3-ch1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ ریاضی ۳ — تابع — قسمت 1",
+             "file": "audio/g12t-riazi3-ch1-comp-p1.ogg",
+             "duration": 449
+            },
+            {
+             "id": "g12t-riazi3-ch1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ ریاضی ۳ — تابع — قسمت 2",
+             "file": "audio/g12t-riazi3-ch1-comp-p2.ogg",
+             "duration": 459
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     }
