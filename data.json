@@ -4286,6 +4286,36 @@
            ]
           }
          ]
+        },
+        {
+         "id": "zist3-ch3",
+         "number": 3,
+         "title": "انتقال اطلاعات در نسل‌ها",
+         "description": "مفاهیم پایه ژنتیک و انواع صفات",
+         "sections": [
+          {
+           "id": "zist3-ch3-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "مفاهیم پایه ژنتیک و انواع صفات",
+           "audios": [
+            {
+             "id": "g12t-zist3-ch3-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۳ زیست‌شناسی ۳ — انتقال اطلاعات در نسل‌ها",
+             "file": "audio/g12t-zist3-ch3-summary.ogg",
+             "duration": 435
+            },
+            {
+             "id": "g12t-zist3-ch3-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۳ زیست‌شناسی ۳ — انتقال اطلاعات در نسل‌ها — قسمت 1",
+             "file": "audio/g12t-zist3-ch3-comp-p1.ogg",
+             "duration": 474
+            }
+           ]
+          }
+         ]
         }
        ]
       }
