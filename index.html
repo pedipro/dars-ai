@@ -2096,7 +2096,7 @@ input.seek-range{height:44px!important}
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261222-pedilearn-avatar-v1";
+    const APP_VERSION = "20261222-pedilearn-usage-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3906,6 +3906,44 @@ window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
   window.addEventListener("focus",function(){revalidate(false)});
   setInterval(function(){revalidate(false)},45000);
   window.__pedilearnGuard.recheck=function(){revalidate(true)};
+})();
+</script>
+<!-- pedilearn-usage-v1: per-user listening minutes -> Worker KV (owner /member table) -->
+<script>
+(function(){
+  "use strict";
+  var API="https://pedilearn-guard.yosef-pro2025.workers.dev";
+  function initData(){
+    var t=window.Telegram&&window.Telegram.WebApp,init=(t&&t.initData)||"";
+    if(!init){try{init=new URLSearchParams(location.hash.slice(1)).get("tgWebAppData")||""}catch(e){}}
+    if(!init){try{init=new URLSearchParams(location.search).get("tgWebAppData")||""}catch(e){}}
+    return init;
+  }
+  function send(seconds,mode){
+    var init=initData(); seconds=Math.floor(seconds);
+    if(!init||seconds<=0)return;
+    try{fetch(API+"/usage",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({init_data:init,seconds:seconds,mode:mode||"tick"}),
+      keepalive:true,cache:"no-store"}).catch(function(){});}catch(e){}
+  }
+  /* one-time backfill: local lifetime listen total already on this device */
+  try{
+    if(!localStorage.getItem("pedilearn-usage-seeded-v1")){
+      var total=parseFloat(localStorage.getItem("dars-listen-seconds")||"0")||0;
+      if(total>0)send(total,"seed");
+      localStorage.setItem("pedilearn-usage-seeded-v1","1");
+    }
+  }catch(e){}
+  var audio=document.getElementById("globalAudio"),acc=0,last=Date.now();
+  setInterval(function(){
+    var now=Date.now(),dt=(now-last)/1000;last=now;
+    if(audio&&!audio.paused&&!audio.ended&&dt>0&&dt<5)acc+=dt;
+    if(acc>=15){send(acc);acc=0;}
+  },1000);
+  function flush(){if(acc>=1){send(acc);acc=0;}}
+  if(audio)audio.addEventListener("pause",flush);
+  document.addEventListener("visibilitychange",function(){if(document.hidden)flush();});
+  window.addEventListener("pagehide",flush);
 })();
 </script>
 </body>
