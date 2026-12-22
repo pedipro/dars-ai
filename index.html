@@ -2132,7 +2132,7 @@ input.seek-range{height:44px!important}
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_IDS = new Set([8968960760]); // Yousef, NUMERIC Telegram ID only, never username
-    const APP_VERSION = "20261222-pedilearn-tajrobi-shared-v1";
+    const APP_VERSION = "20261222-pedilearn-syncfix-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -2628,6 +2628,10 @@ function lightWords(el,frac,line,now){
     }
     function renderListenTime(){const el=$('statListenTime');if(el)el.textContent=fmtListen(listenSeconds);}
     function saveListenTime(){try{localStorage.setItem(LISTEN_KEY,String(listenSeconds));}catch(e){} renderListenTime();}
+    /* pedilearn-syncfix-v1: server total (same number /member shows) wins
+       upward, so miniapp stat and owner stats cannot drift apart. */
+    window.__plSyncListen=function(serverTotal){serverTotal=parseFloat(serverTotal)||0;
+      if(serverTotal>listenSeconds){listenSeconds=serverTotal;saveListenTime();}};
     // Playback Clock — audio.currentTime is source of truth
     let lastSave=0;
     function tick(now) {
@@ -3807,7 +3811,7 @@ body.pl-tajrobi .course-card[data-id="fizik"]{display:none!important}
     if(beating)return state; beating=true;
     try{
       var d=await call("/limit/heartbeat",{playing:!!playing,session:session});
-      state=d;
+      state=d; if(window.__plSyncListen)window.__plSyncListen(d.total_seconds);
       if(d.allowed){leaseUntil=Date.now()+(d.lease_seconds||25)*1000;hide();}
       else{leaseUntil=0;if(audio&&!audio.paused)audio.pause();show();}
       return d;
@@ -3816,6 +3820,7 @@ body.pl-tajrobi .course-card[data-id="fizik"]{display:none!important}
   }
   async function status(){
     try{var d=await call("/limit/status",{});state=d;
+      if(window.__plSyncListen)window.__plSyncListen(d.total_seconds);
       if(d.allowed)hide(); return d;}catch(e){return null;}
   }
   document.getElementById("plRefClose").addEventListener("click",hide);
@@ -4015,8 +4020,11 @@ body.pl-tajrobi .course-card[data-id="fizik"]{display:none!important}
   window.__pedilearnGuard.recheck=function(){revalidate(true)};
 })();
 </script>
-<!-- pedilearn-usage-v2: one-time lifetime-total seed; listening minutes
-     are counted server-side by /limit/heartbeat (owner /member table) -->
+<!-- pedilearn-usage-v3: lifetime-total reconcile seed (server total =
+     max(server, local); free-limit seconds untouched). New v3 flag: the
+     old seeded-v1 flag was set in the KV era and blocked this seed, so
+     miniapp showed 19min while /member showed 2min. Flag is set ONLY
+     after a successful response, so a failed/offline open retries. -->
 <script>
 (function(){
   "use strict";
@@ -4028,16 +4036,34 @@ body.pl-tajrobi .course-card[data-id="fizik"]{display:none!important}
     return init;
   }
   try{
-    if(!localStorage.getItem("pedilearn-usage-seeded-v1")){
+    if(!localStorage.getItem("pedilearn-usage-seeded-v3")){
       var total=parseFloat(localStorage.getItem("dars-listen-seconds")||"0")||0,init=initData();
-      if(total>0&&init)fetch(API+"/usage",{method:"POST",headers:{"Content-Type":"application/json"},
+      if(init)fetch(API+"/usage",{method:"POST",headers:{"Content-Type":"application/json"},
         body:JSON.stringify({init_data:init,seconds:Math.floor(total),mode:"seed"}),
-        keepalive:true,cache:"no-store"}).catch(function(){});
-      localStorage.setItem("pedilearn-usage-seeded-v1","1");
+        keepalive:true,cache:"no-store"})
+        .then(function(r){if(!r.ok)throw 0;return r.json()})
+        .then(function(d){localStorage.setItem("pedilearn-usage-seeded-v3","1");
+          if(window.__plSyncListen)window.__plSyncListen(d.total_seconds);})
+        .catch(function(){});
     }
   }catch(e){}
 })();
 </script>
+<!-- pedilearn-grade-cards-v3: unmistakable spacing, premium; placed last
+     so no earlier switcher style can squash the cards together again -->
+<style id="pedilearn-grade-cards-v3">
+.pl-grades{margin:22px 0 6px!important;padding:0 2px!important}
+.pl-grades .sec-head{margin:0 2px 14px!important}
+.pl-grade-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;padding:2px!important}
+.pl-grade{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-height:98px!important;padding:16px 6px 14px!important;border-radius:24px!important;background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 62%)!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 12px 28px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08)!important;color:#f8fafc!important}
+.pl-grade b{font-size:17px!important;font-weight:950!important;line-height:1.4!important}
+.pl-grade small{font-size:11px!important;line-height:1.65!important;color:rgba(248,250,252,.62)!important;white-space:normal!important;margin:0!important;text-align:center!important}
+.pl-grade span{margin-top:7px!important;padding:3px 11px!important;border-radius:99px!important;font-size:10.5px!important;font-weight:900!important;background:rgba(255,255,255,.09)!important;color:#cbd5e1!important}
+.pl-grade span.pl-ready{background:linear-gradient(135deg,#ffd968,#e8b949)!important;color:#171106!important;box-shadow:0 6px 16px rgba(232,185,73,.35)}
+.pl-grade.on{background:linear-gradient(165deg,rgba(232,185,73,.24),rgba(232,185,73,.05) 62%)!important;border-color:rgba(232,185,73,.8)!important;box-shadow:0 0 0 2px rgba(232,185,73,.38),0 18px 38px rgba(232,185,73,.22),inset 0 1px 0 rgba(255,255,255,.12)!important}
+.pl-grade:active{transform:scale(.97)}
+@media(max-width:380px){.pl-grade-grid{gap:11px!important}.pl-grade{min-height:92px!important;border-radius:21px!important;padding:13px 4px 11px!important}.pl-grade b{font-size:15.5px!important}}
+</style>
 </body>
 </html>
 
