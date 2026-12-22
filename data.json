@@ -4471,6 +4471,43 @@
            ]
           }
          ]
+        },
+        {
+         "id": "riazi3taj-ch3",
+         "number": 3,
+         "title": "حد بی‌نهایت و حد در بی‌نهایت",
+         "description": "حدهای نامتناهی و حد در بی‌نهایت",
+         "sections": [
+          {
+           "id": "riazi3taj-ch3-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "حدهای نامتناهی و حد در بی‌نهایت",
+           "audios": [
+            {
+             "id": "g12t-riazi3-ch3-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۳ ریاضی ۳ — حد بی‌نهایت و حد در بی‌نهایت",
+             "file": "audio/g12t-riazi3-ch3-summary.ogg",
+             "duration": 442
+            },
+            {
+             "id": "g12t-riazi3-ch3-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۳ ریاضی ۳ — حد بی‌نهایت و حد در بی‌نهایت — قسمت 1",
+             "file": "audio/g12t-riazi3-ch3-comp-p1.ogg",
+             "duration": 469
+            },
+            {
+             "id": "g12t-riazi3-ch3-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۳ ریاضی ۳ — حد بی‌نهایت و حد در بی‌نهایت — قسمت 2",
+             "file": "audio/g12t-riazi3-ch3-comp-p2.ogg",
+             "duration": 449
+            }
+           ]
+          }
+         ]
         }
        ]
       }
