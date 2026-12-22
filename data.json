@@ -4235,6 +4235,43 @@
            ]
           }
          ]
+        },
+        {
+         "id": "zist3-ch2",
+         "number": 2,
+         "title": "جریان اطلاعات در یاخته",
+         "description": "رونویسی، ترجمه و تنظیم بیان ژن",
+         "sections": [
+          {
+           "id": "zist3-ch2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "رونویسی، ترجمه و تنظیم بیان ژن",
+           "audios": [
+            {
+             "id": "g12t-zist3-ch2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۲ زیست‌شناسی ۳ — جریان اطلاعات در یاخته",
+             "file": "audio/g12t-zist3-ch2-summary.ogg",
+             "duration": 514
+            },
+            {
+             "id": "g12t-zist3-ch2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ زیست‌شناسی ۳ — جریان اطلاعات در یاخته — قسمت 1",
+             "file": "audio/g12t-zist3-ch2-comp-p1.ogg",
+             "duration": 517
+            },
+            {
+             "id": "g12t-zist3-ch2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ زیست‌شناسی ۳ — جریان اطلاعات در یاخته — قسمت 2",
+             "file": "audio/g12t-zist3-ch2-comp-p2.ogg",
+             "duration": 544
+            }
+           ]
+          }
+         ]
         }
        ]
       }
