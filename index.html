@@ -3895,7 +3895,7 @@ body:not(.pl-ensani) .course-card[data-id^="ens12-"]{display:none!important}
   <div class="pl-ref-card">
     <div class="pl-ref-icon">🎧</div>
     <h2 id="plRefTitle">بخش رایگان تموم شد</h2>
-    <p>امیدواریم تا اینجا به کارت اومده باشه ✨<br>دوستات رو با لینک شخصی خودت به بات بیار و پاداش بگیر 🎁<br>👥 ۱ دوست = <b>۳۰ دقیقه رایگان</b><br>👥👥 ۲ دوست = <b>۶۰ دقیقه رایگان</b><br>👥👥👥 ۳ دوست = <b>نامحدود</b> 🔥</p>
+    <p id="plRefProg"></p><p>امیدواریم تا اینجا به کارت اومده باشه ✨<br>دوستات رو با لینک شخصی خودت به بات بیار و پاداش بگیر 🎁<br>👥 ۱ دوست = <b>۳۰ دقیقه رایگان</b><br>👥👥 ۲ دوست = <b>۶۰ دقیقه رایگان</b><br>👥👥👥 ۳ دوست = <b>نامحدود</b> 🔥</p>
     <div class="pl-ref-link" id="plRefLink"></div>
     <button type="button" class="pl-ref-btn pl-ref-main" id="plRefShare">📤 فرستادن برای دوستام</button>
     <button type="button" class="pl-ref-btn pl-ref-ghost" id="plRefCopy">📋 کپی لینک شخصی</button>
@@ -3932,6 +3932,9 @@ body:not(.pl-ensani) .course-card[data-id^="ens12-"]{display:none!important}
   var gate=document.getElementById("plRefGate"), audio=document.getElementById("globalAudio");
   function link(){var u=user();return u&&u.id?("https://t.me/pedi12xbot?start=ref_"+u.id):"https://t.me/pedi12xbot";}
   function show(){document.getElementById("plRefLink").textContent=link();
+    var n=(state&&state.referrals)||0;
+    var fa=String(n).replace(/[0-9]/g,function(c){return "۰۱۲۳۴۵۶۷۸۹"[c]});
+    document.getElementById("plRefProg").innerHTML=n?("تا الان <b>"+fa+" از ۳ دوست</b> آوردی 👥<br>یه دوست دیگه بیار تا دوباره رایگان گوش بدی 🎧"):"";
     gate.classList.add("open");try{tg&&tg.HapticFeedback.notificationOccurred("warning")}catch(e){}}
   function hide(){gate.classList.remove("open")}
   async function call(path,extra){
