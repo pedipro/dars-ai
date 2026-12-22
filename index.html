@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-player-mode="hidden">
+<html lang="fa" dir="rtl" data-player-mode="hidden" class="pl-booting">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
@@ -7,19 +7,51 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>pedilearn — کتابخانه صوتی دهم، یازدهم و دوازدهم</title>
+<style id="pedilearn-bootfix-v1">
+/* pedilearn-bootfix-v1: kill load flash. Theme vars defined in <head> (were
+   only at end of body, so first paint had undefined --pla/--pl-bg: white/
+   transparent bg, missing colors, then snap). Boot veil covers parse +
+   late body styles + font swap; transitions/animations frozen while
+   booting so nothing morphs into place. */
+:root{color-scheme:dark;--pla:#e8b949;--pla2:#c98f2d;--pla-rgb:232,185,73;--pla2-rgb:201,143,45;--pl-on:#171106;--pl-bg:#07090e;--pl-surface:color-mix(in srgb,var(--pla) 7%,#10121c);--pl-surface2:color-mix(in srgb,var(--pla) 11%,#161a26)}
+html[data-pl-theme="violet"]{--pla:#a78bfa;--pla2:#7c5cff;--pla-rgb:167,139,250;--pla2-rgb:124,92,255;--pl-on:#160f2e;--pl-bg:#080713}
+html[data-pl-theme="ocean"]{--pla:#5eb1ef;--pla2:#2f7fc4;--pla-rgb:94,177,239;--pla2-rgb:47,127,196;--pl-on:#07182a;--pl-bg:#060b12}
+html[data-pl-theme="emerald"]{--pla:#3ecf9b;--pla2:#1d9e75;--pla-rgb:62,207,155;--pla2-rgb:29,158,117;--pl-on:#06231a;--pl-bg:#060d0b}
+html[data-pl-theme="rose"]{--pla:#e8a0b4;--pla2:#c96f8a;--pla-rgb:232,160,180;--pla2-rgb:201,111,138;--pl-on:#2a0f18;--pl-bg:#0e080b}
+html[data-pl-theme="ruby"]{--pla:#e0655f;--pla2:#b23a3a;--pla-rgb:224,101,95;--pla2-rgb:178,58,58;--pl-on:#2a0d0b;--pl-bg:#0e0707}
+html[data-pl-theme="copper"]{--pla:#d99a6c;--pla2:#b06a3b;--pla-rgb:217,154,108;--pla2-rgb:176,106,59;--pl-on:#241207;--pl-bg:#0d0906}
+html[data-pl-theme="silver"]{--pla:#c9d1d9;--pla2:#8b98a5;--pla-rgb:201,209,217;--pla2-rgb:139,152,165;--pl-on:#11161c;--pl-bg:#080a0d}
+html{background:var(--pl-bg)}
+body{background:var(--pl-bg);color:#fff;margin:0;font-family:"Vazirmatn",system-ui,-apple-system,sans-serif}
+html.pl-booting{overflow:hidden}
+html.pl-booting *,html.pl-booting *::before,html.pl-booting *::after{transition:none!important}
+html.pl-booting body *:not(.pl-boot-spin){animation:none!important}
+#plBoot{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(130% 80% at 50% -10%,rgba(var(--pla-rgb),.19) 0%,transparent 55%),radial-gradient(120% 90% at 50% 0%,var(--pl-surface2) 0%,var(--pl-bg) 64%);opacity:1;transition:opacity .38s ease}
+html.pl-booting #plBoot{transition:opacity .38s ease!important}
+#plBoot.done{opacity:0;pointer-events:none}
+#plBoot .pl-boot-brand{font-size:26px;font-weight:950;letter-spacing:-.5px;color:#f8fafc;direction:ltr}
+#plBoot .pl-boot-brand span{color:var(--pla)}
+#plBoot .pl-boot-spin{width:38px;height:38px;border-radius:50%;border:3px solid rgba(var(--pla-rgb),.22);border-top-color:var(--pla);animation:plBootSpin .8s linear infinite}
+@keyframes plBootSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#plBoot .pl-boot-spin{animation:none}}
+</style>
   <!-- pedilearn-guardfix-v2: warm up Worker connection before guard check -->
   <link rel="preconnect" href="https://pedilearn-guard.yosef-pro2025.workers.dev" crossorigin>
   <link rel="dns-prefetch" href="https://pedilearn-guard.yosef-pro2025.workers.dev">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>/* pedilearn-theme-early-v1: apply saved theme before paint (no flash) */
-(function(){try{var v=JSON.parse(localStorage.getItem("pedilearn-theme-v1")||"null");if(!v||!v.id)return;
-if(v.id==="custom"&&/^#[0-9a-f]{6}$/i.test(v.hex||"")){var n=parseInt(v.hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+<script>/* pedilearn-theme-early-v2: apply saved theme before paint (no flash) */
+(function(){var BG={gold:"#07090e",violet:"#080713",ocean:"#060b12",emerald:"#060d0b",rose:"#0e080b",ruby:"#0e0707",copper:"#0d0906",silver:"#080a0d"},bg=BG.gold;
+try{var v=JSON.parse(localStorage.getItem("pedilearn-theme-v1")||"null");
+if(v&&v.id==="custom"&&/^#[0-9a-f]{6}$/i.test(v.hex||"")){var n=parseInt(v.hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
 var d=[r,g,b].map(function(x){return Math.round(x*.78)}),root=document.documentElement;root.dataset.plTheme="custom";
+var dk=[r,g,b].map(function(x){return Math.round(x*.10+7)});bg="#"+dk.map(function(x){return x.toString(16).padStart(2,"0")}).join("");
 root.style.setProperty("--pla",v.hex);root.style.setProperty("--pla-rgb",r+","+g+","+b);
 root.style.setProperty("--pla2","#"+d.map(function(x){return x.toString(16).padStart(2,"0")}).join(""));
 root.style.setProperty("--pla2-rgb",d.join(","));
-root.style.setProperty("--pl-on",(.2126*r+.7152*g+.0722*b)/255>.55?"var(--pl-on)":"#ffffff");}
-else document.documentElement.dataset.plTheme=v.id;}catch(e){}})();
+root.style.setProperty("--pl-bg",bg);
+root.style.setProperty("--pl-on",(.2126*r+.7152*g+.0722*b)/255>.55?"#171106":"#ffffff");}
+else if(v&&v.id&&BG[v.id]){document.documentElement.dataset.plTheme=v.id;bg=BG[v.id];}}catch(e){}
+try{var t=window.Telegram&&window.Telegram.WebApp;if(t){t.setHeaderColor&&t.setHeaderColor(bg);t.setBackgroundColor&&t.setBackgroundColor(bg);}}catch(e){}})();
 </script>
   <script>/* pedilearn-profile-fix-v3: resolve Telegram user via SDK, initData, hash, or cache (cache flagged, never trusted as fresh) */
 (function(){function parseUser(d){try{var u=new URLSearchParams(d).get("user");return u?JSON.parse(u):null}catch(e){return null}}
@@ -1854,6 +1886,20 @@ input.seek-range{height:44px!important}
 @media(max-width:380px){.pl-grade-grid{gap:9px!important}.pl-grade{min-height:90px!important;border-radius:19px!important;padding:12px 4px 10px!important}.pl-grade b{font-size:15.5px!important}}
 </style></head>
 <body>
+<div id="plBoot" aria-hidden="true"><div class="pl-boot-brand">pedi<span>learn</span></div><div class="pl-boot-spin"></div></div>
+<script>/* pedilearn-bootfix-v1: lift veil only after full parse + font swap */
+(function(){var done=false;
+function reveal(){if(done)return;done=true;document.documentElement.classList.remove("pl-booting");
+var b=document.getElementById("plBoot");if(!b)return;
+requestAnimationFrame(function(){b.classList.add("done");setTimeout(function(){b.remove()},450)});}
+function ready(){var jobs=[];
+try{if(document.fonts&&document.fonts.load)jobs.push(document.fonts.load('800 16px Vazirmatn').catch(function(){}));}catch(e){}
+var cap=new Promise(function(r){setTimeout(r,900)});
+Promise.race([Promise.all(jobs),cap]).then(function(){
+requestAnimationFrame(function(){requestAnimationFrame(reveal)});});}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ready);else ready();
+setTimeout(reveal,2800);})();
+</script>
 <!-- pedilearn-worker-guard-v1: content locked until live Worker membership check verifies -->
 <div id="plGuard" role="alertdialog" aria-modal="true" aria-labelledby="plGuardTitle">
   <div class="pl-guard-card">
@@ -2145,7 +2191,7 @@ input.seek-range{height:44px!important}
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_IDS = new Set([8968960760]); // Yousef, NUMERIC Telegram ID only, never username
-    const APP_VERSION = "20261222-pedilearn-guardfix-v3";
+    const APP_VERSION = "20261222-pedilearn-bootfix-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
