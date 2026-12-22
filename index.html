@@ -2132,7 +2132,7 @@ input.seek-range{height:44px!important}
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_IDS = new Set([8968960760]); // Yousef, NUMERIC Telegram ID only, never username
-    const APP_VERSION = "20261222-pedilearn-syncfix-v1";
+    const APP_VERSION = "20261222-pedilearn-dragorder-v1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -4064,6 +4064,305 @@ body.pl-tajrobi .course-card[data-id="fizik"]{display:none!important}
 .pl-grade:active{transform:scale(.97)}
 @media(max-width:380px){.pl-grade-grid{gap:11px!important}.pl-grade{min-height:92px!important;border-radius:21px!important;padding:13px 4px 11px!important}.pl-grade b{font-size:15.5px!important}}
 </style>
+<!-- pedilearn-dragorder-v1: long-press jiggle drag reorder (Samsung/iOS style),
+     wiggle + soft blur on siblings, lifted sharp card, dashed blurred slot,
+     haptics, edge auto-scroll, order saved per group in localStorage.
+     Groups: home boxes, grade cards, course cards. Pointer Events only
+     (HTML5 DnD has no touch); long-press gateway so normal scroll/tap
+     stay untouched: move >12px before 380ms cancels into scroll. -->
+<style id="pedilearn-dragorder-v1">
+[data-pl-drag]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.pl-drag-hintline{font-size:10.5px;font-weight:800;color:rgba(245,196,81,.72);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.pl-drag-reset{border:1px solid rgba(232,185,73,.35);background:rgba(232,185,73,.10);color:#f5c451;border-radius:99px;width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px;line-height:1;cursor:pointer;padding:0;font-family:inherit}
+@keyframes plWiggle{0%{transform:rotate(-1.15deg) translateY(0)}100%{transform:rotate(1.15deg) translateY(-1.5px)}}
+@keyframes plSlotPulse{0%,100%{border-color:rgba(232,185,73,.45);background:rgba(232,185,73,.05)}50%{border-color:rgba(232,185,73,.85);background:rgba(232,185,73,.11)}}
+.pl-jiggle>[data-pl-drag]{animation:plWiggle .23s ease-in-out infinite alternate;filter:blur(.55px) brightness(.93) saturate(1.07);transition:filter .25s ease}
+.pl-jiggle>[data-pl-drag]:nth-child(odd){animation-delay:-.115s;animation-direction:alternate-reverse}
+.pl-jiggle>[data-pl-drag]:nth-child(3n){animation-duration:.27s}
+.pl-drag-float{position:fixed!important;z-index:9999!important;pointer-events:none!important;margin:0!important;animation:none!important;filter:none!important;opacity:.98;transform:scale(1.045) rotate(-.6deg);box-shadow:0 30px 70px rgba(0,0,0,.62),0 0 0 1.5px rgba(232,185,73,.75),0 0 44px rgba(232,185,73,.35)!important;transition:none!important;will-change:left,top}
+.pl-drop-slot{box-sizing:border-box;border:1.5px dashed rgba(232,185,73,.65);border-radius:22px;background:rgba(232,185,73,.07);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);animation:plSlotPulse 1s ease-in-out infinite}
+body.pl-drag-active{overscroll-behavior:none;-webkit-user-select:none;user-select:none;touch-action:none;cursor:grabbing}
+#plDragHint{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);z-index:10000;background:linear-gradient(135deg,rgba(38,30,10,.92),rgba(16,14,22,.94));border:1px solid rgba(232,185,73,.55);color:#ffe9a8;font-size:13px;font-weight:900;padding:11px 18px;border-radius:99px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;white-space:nowrap;font-family:inherit}
+#plDragHint.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.pl-jiggle>[data-pl-drag]{animation:none;filter:none}.pl-drop-slot{animation:none}}
+</style>
+<script>
+(function(){
+  "use strict";
+  var LS_KEY="pedilearn-box-order-v1", LONG_MS=380, MOVE_CANCEL=12;
+  function load(){try{return JSON.parse(localStorage.getItem(LS_KEY)||"{}")||{}}catch(e){return{}}}
+  function saveAll(o){try{localStorage.setItem(LS_KEY,JSON.stringify(o))}catch(e){}}
+  function haptic(kind){
+    try{var h=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.HapticFeedback;
+      if(h){if(kind==="selection")h.selectionChanged();else h.impactOccurred(kind);}return;}catch(e){}
+    try{if(navigator.vibrate)navigator.vibrate(kind==="medium"?35:12);}catch(e){}
+  }
+  var hint=document.createElement("div");hint.id="plDragHint";hint.setAttribute("role","status");
+  document.body.appendChild(hint);
+  var hintTimer=null;
+  function showHint(text,sticky){
+    hint.textContent=text;hint.classList.add("show");
+    if(hintTimer)clearTimeout(hintTimer);
+    if(!sticky)hintTimer=setTimeout(function(){hint.classList.remove("show")},1800);
+  }
+  function hideHint(){if(hintTimer)clearTimeout(hintTimer);hint.classList.remove("show");}
+
+  /* ---- group setup ---- */
+  var home=document.getElementById("viewHome");
+  var grid=document.getElementById("courseGrid");
+  if(!home||!grid)return;
+  /* wrap courses header+grid into one movable home box */
+  var coursesBox=document.getElementById("plCoursesBox");
+  if(!coursesBox){
+    coursesBox=document.createElement("div");coursesBox.id="plCoursesBox";
+    var head=grid.previousElementSibling;
+    grid.parentNode.insertBefore(coursesBox,head||grid);
+    if(head)coursesBox.appendChild(head);
+    coursesBox.appendChild(grid);
+  }
+  var HOME_DEFS=[
+    [".stats-glass","stats"],["#dstreakCard","streak"],["#continueCard","continue"],
+    [".pl-grades","grades"],["#featuredTerm1","featured"],["#plCoursesBox","courses"]
+  ];
+  HOME_DEFS.forEach(function(d){
+    var el=home.querySelector(d[0]);
+    if(el){el.dataset.plDrag="home";el.dataset.plKey=d[1];}
+  });
+  document.querySelectorAll(".pl-grade-grid .pl-grade").forEach(function(el){
+    el.dataset.plDrag="grades";el.dataset.plKey=el.dataset.plGrade||"";
+  });
+  function tagCourses(){
+    grid.querySelectorAll(".course-card").forEach(function(el){
+      el.dataset.plDrag="courses";el.dataset.plKey=el.dataset.id||"";
+    });
+  }
+  var containers={
+    home:home,
+    grades:document.querySelector(".pl-grade-grid"),
+    courses:grid
+  };
+  function itemsOf(group){
+    return Array.prototype.slice.call(containers[group].querySelectorAll(':scope > [data-pl-drag="'+group+'"]'));
+  }
+  var defaults={home:[],grades:[],courses:[]};
+  defaults.home=itemsOf("home").map(function(el){return el.dataset.plKey});
+  if(containers.grades)defaults.grades=itemsOf("grades").map(function(el){return el.dataset.plKey});
+
+  function sortByOrder(group,order){
+    if(!order||!order.length||!containers[group])return;
+    var items=itemsOf(group);
+    items.sort(function(a,b){
+      var ia=order.indexOf(a.dataset.plKey),ib=order.indexOf(b.dataset.plKey);
+      if(ia<0)ia=999;if(ib<0)ib=999;return ia-ib;
+    });
+    var anchor=group==="home"?document.getElementById("appVersion"):null;
+    items.forEach(function(el){
+      if(anchor&&anchor.parentNode===containers[group])containers[group].insertBefore(el,anchor);
+      else containers[group].appendChild(el);
+    });
+  }
+  function applySaved(){
+    var o=load();
+    sortByOrder("home",o.home);
+    sortByOrder("grades",o.grades);
+    tagCourses();sortByOrder("courses",o.courses);
+  }
+  function saveGroup(group){
+    var o=load(),visible=itemsOf(group).map(function(el){return el.dataset.plKey});
+    if(group==="courses"&&o.courses&&o.courses.length){
+      /* merge visible (possibly filtered) order into the full saved order */
+      var queue=visible.slice(),merged=o.courses.map(function(k){
+        return visible.indexOf(k)>=0?queue.shift():k;
+      });
+      visible.forEach(function(k){if(merged.indexOf(k)<0)merged.push(k)});
+      o.courses=merged;
+    }else o[group]=visible;
+    saveAll(o);
+  }
+
+  /* discoverability hints + reset */
+  function addHint(headEl,withReset){
+    if(!headEl||headEl.querySelector(".pl-drag-hintline"))return;
+    var s=document.createElement("span");s.className="pl-drag-hintline";
+    s.textContent="✋ نگه دار، جابه‌جا کن";
+    if(withReset){
+      var b=document.createElement("button");b.type="button";b.className="pl-drag-reset";
+      b.textContent="⟲";b.title="بازنشانی ترتیب";b.setAttribute("aria-label","بازنشانی ترتیب باکس‌ها");
+      b.addEventListener("click",function(ev){
+        ev.stopPropagation();saveAll({});
+        sortByOrder("home",defaults.home);sortByOrder("grades",defaults.grades);
+        if(defaults.courses.length)sortByOrder("courses",defaults.courses);
+        haptic("light");showHint("ترتیب پیش‌فرض برگشت ⟲");
+      });
+      s.appendChild(b);
+    }
+    headEl.appendChild(s);
+  }
+  addHint(document.querySelector(".pl-grades .sec-head"),true);
+  addHint(coursesBox.querySelector(".sec-head"),false);
+
+  applySaved();
+  /* course cards re-render on data load / filter change: re-apply order */
+  var applying=false;
+  new MutationObserver(function(){
+    if(applying||drag)return;
+    tagCourses();
+    if(!defaults.courses.length&&grid.children.length>3)
+      defaults.courses=itemsOf("courses").map(function(el){return el.dataset.plKey});
+    var o=load();
+    if(o.courses&&o.courses.length){
+      applying=true;sortByOrder("courses",o.courses);
+      setTimeout(function(){applying=false},0);
+    }
+  }).observe(grid,{childList:true});
+
+  /* ---- drag engine ---- */
+  var pending=null,drag=null,suppressClickUntil=0;
+  function pickItem(t){
+    if(!t||!t.closest)return null;
+    var el=t.closest("#courseGrid .course-card");
+    if(el)return{group:"courses",item:el};
+    el=t.closest(".pl-grade-grid .pl-grade");
+    if(el)return{group:"grades",item:el};
+    el=t.closest('[data-pl-drag="home"]');
+    if(el)return{group:"home",item:el};
+    return null;
+  }
+  document.addEventListener("pointerdown",function(e){
+    if(drag||pending||(e.button!==undefined&&e.button>0))return;
+    var pick=pickItem(e.target);
+    if(!pick)return;
+    var inner=e.target.closest("button,a,input,select,textarea");
+    if(inner&&inner!==pick.item)return;
+    pending={group:pick.group,item:pick.item,id:e.pointerId,
+      x:e.clientX,y:e.clientY,
+      timer:setTimeout(function(){activate()},LONG_MS)};
+  },{passive:true});
+  document.addEventListener("pointermove",function(e){
+    if(pending&&e.pointerId===pending.id){
+      if(Math.hypot(e.clientX-pending.x,e.clientY-pending.y)>MOVE_CANCEL){
+        clearTimeout(pending.timer);pending=null; /* normal scroll */
+      }
+      return;
+    }
+    if(drag&&e.pointerId===drag.id){
+      e.preventDefault();
+      drag.x=e.clientX;drag.y=e.clientY;
+      moveFloat();updateSlot();
+    }
+  },{passive:false});
+  document.addEventListener("touchmove",function(e){
+    if(drag)e.preventDefault();
+  },{passive:false});
+  function endPointer(e){
+    if(pending&&e.pointerId===pending.id){clearTimeout(pending.timer);pending=null;}
+    if(drag&&e.pointerId===drag.id)drop();
+  }
+  document.addEventListener("pointerup",endPointer);
+  document.addEventListener("pointercancel",endPointer);
+  document.addEventListener("contextmenu",function(e){
+    if(pickItem(e.target))e.preventDefault();
+  });
+  document.addEventListener("dragstart",function(e){
+    if(pickItem(e.target))e.preventDefault();
+  });
+  document.addEventListener("click",function(e){
+    if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();}
+  },true);
+
+  function activate(){
+    if(!pending)return;
+    var group=pending.group,item=pending.item;
+    var rect=item.getBoundingClientRect();
+    if(rect.width<10||rect.height<10){pending=null;return;}
+    var slot=document.createElement("div");
+    slot.className="pl-drop-slot";
+    slot.style.width=rect.width+"px";slot.style.height=rect.height+"px";
+    try{slot.style.borderRadius=getComputedStyle(item).borderRadius;}catch(e){}
+    item.parentNode.insertBefore(slot,item.nextSibling);
+    drag={group:group,item:item,slot:slot,id:pending.id,
+      offX:pending.x-rect.left,offY:pending.y-rect.top,
+      x:pending.x,y:pending.y,slotIndex:-1,scrollTimer:null};
+    pending=null;
+    item.style.width=rect.width+"px";item.style.height=rect.height+"px";
+    item.style.left=rect.left+"px";item.style.top=rect.top+"px";
+    item.classList.add("pl-drag-float");
+    containers[group].classList.add("pl-jiggle");
+    document.body.classList.add("pl-drag-active");
+    haptic("medium");
+    showHint("✋ بکش و جابه‌جا کن — ول کنی ذخیره می‌شه",true);
+    drag.scrollTimer=setInterval(autoScroll,16);
+  }
+  function moveFloat(){
+    var w=drag.item.offsetWidth,h=drag.item.offsetHeight;
+    var x=Math.max(-w*0.55,Math.min(window.innerWidth-w*0.45,drag.x-drag.offX));
+    var y=Math.max(-h*0.55,Math.min(window.innerHeight-h*0.45,drag.y-drag.offY));
+    drag.item.style.left=x+"px";drag.item.style.top=y+"px";
+  }
+  function visibleSiblings(){
+    return itemsOf(drag.group).filter(function(el){
+      if(el===drag.item)return false;
+      var r=el.getBoundingClientRect();
+      return r.width>0&&r.height>0&&getComputedStyle(el).display!=="none";
+    });
+  }
+  function updateSlot(){
+    var sibs=visibleSiblings(),ref=null;
+    for(var i=0;i<sibs.length;i++){
+      var r=sibs[i].getBoundingClientRect(),before;
+      if(drag.group==="home"){
+        before=drag.y<r.top+r.height/2;
+      }else if(drag.y<r.top){before=true;}
+      else if(drag.y>r.bottom){before=false;}
+      else{before=drag.x>r.left+r.width/2;} /* RTL: right side = earlier */
+      if(before){ref=sibs[i];break;}
+    }
+    var parent=containers[drag.group];
+    var anchor=drag.group==="home"?document.getElementById("appVersion"):null;
+    var target=ref||(anchor&&anchor.parentNode===parent?anchor:null);
+    if(drag.slot.nextSibling===target||drag.slot===target)return;
+    /* FLIP: siblings slide to their new places */
+    var first={};
+    sibs.forEach(function(el){var r=el.getBoundingClientRect();first[el.dataset.plKey]=[r.left,r.top];});
+    parent.insertBefore(drag.slot,target);
+    sibs.forEach(function(el){
+      var f=first[el.dataset.plKey];if(!f)return;
+      var r=el.getBoundingClientRect(),dx=f[0]-r.left,dy=f[1]-r.top;
+      if(!dx&&!dy)return;
+      el.style.animation="none";el.style.transition="none";
+      el.style.transform="translate("+dx+"px,"+dy+"px)";
+      requestAnimationFrame(function(){
+        el.style.transition="transform .2s cubic-bezier(.22,1,.36,1)";
+        el.style.transform="";
+        setTimeout(function(){el.style.animation="";el.style.transition="";},220);
+      });
+    });
+    var idx=Array.prototype.indexOf.call(parent.children,drag.slot);
+    if(idx!==drag.slotIndex){drag.slotIndex=idx;haptic("selection");}
+  }
+  function autoScroll(){
+    if(!drag)return;
+    var dy=0;
+    if(drag.y<72)dy=-11;
+    else if(drag.y>window.innerHeight-92)dy=11;
+    if(dy){window.scrollBy(0,dy);updateSlot();}
+  }
+  function drop(){
+    var group=drag.group,item=drag.item;
+    clearInterval(drag.scrollTimer);
+    drag.slot.replaceWith(item);
+    item.classList.remove("pl-drag-float");
+    item.style.width="";item.style.height="";item.style.left="";item.style.top="";
+    containers[group].classList.remove("pl-jiggle");
+    document.body.classList.remove("pl-drag-active");
+    drag=null;
+    suppressClickUntil=Date.now()+400;
+    saveGroup(group);
+    haptic("light");
+    showHint("ترتیب ذخیره شد ✓");
+  }
+})();
+</script>
 </body>
 </html>
 
