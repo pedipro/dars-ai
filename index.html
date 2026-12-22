@@ -7,6 +7,9 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>pedilearn — کتابخانه صوتی دهم، یازدهم و دوازدهم</title>
+  <!-- pedilearn-guardfix-v2: warm up Worker connection before guard check -->
+  <link rel="preconnect" href="https://pedilearn-guard.yosef-pro2025.workers.dev" crossorigin>
+  <link rel="dns-prefetch" href="https://pedilearn-guard.yosef-pro2025.workers.dev">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>/* pedilearn-theme-early-v1: apply saved theme before paint (no flash) */
 (function(){try{var v=JSON.parse(localStorage.getItem("pedilearn-theme-v1")||"null");if(!v||!v.id)return;
@@ -2142,7 +2145,7 @@ input.seek-range{height:44px!important}
     // =========================================================================
     /* pedilearn-nopassword-v1: no entry password; channel join gate in bot */
     const OWNER_IDS = new Set([8968960760]); // Yousef, NUMERIC Telegram ID only, never username
-    const APP_VERSION = "20261222-pedilearn-dragwiggle-v2";
+    const APP_VERSION = "20261222-pedilearn-guardfix-v2";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -3879,7 +3882,7 @@ body.pl-tajrobi .course-card[data-id="fizik"]{display:none!important}
 })();
 </script>
 <!-- /pedilearn-serverlimit-v1 -->
-<!-- pedilearn-worker-guard-v1 script -->
+<!-- pedilearn-worker-guard-v1 script + pedilearn-guardfix-v2 -->
 <script>
 (function(){
   "use strict";
@@ -3973,25 +3976,26 @@ body.pl-tajrobi .course-card[data-id="fizik"]{display:none!important}
       lock("عضو شدی؟ حالا بررسی کن","اگه عضو کانال <b>@pedilearn</b> شدی، روی «عضو شدم، بررسی کن» بزن تا زنده بررسی بشه و درس‌ها باز بشن.",2);},600);
   });
   document.getElementById("plGuardVerify").addEventListener("click",function(){
-    /* live re-check in place; no bot round-trip, no new token needed */
-    check(0);
+    /* pedilearn-guardfix-v2: force=1 -> Worker bypasses cache and retries
+       getChatMember to ride out Telegram join-propagation lag */
+    check(0,true);
   });
   document.addEventListener("play",function(e){
     if(!window.__pedilearnGuard.verified&&e.target&&e.target.tagName==="AUDIO"){e.target.pause();}
   },true);
-  async function liveVerify(){
+  async function liveVerify(force){
     try{
       var init=initData();
       if(!init)return null;
-      var ctl=new AbortController(); setTimeout(function(){ctl.abort()},8000);
-      var r=await fetch(PL_GUARD_API+"/verify-member",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({init_data:init}),signal:ctl.signal});
-      if(!r.ok)return null;
+      var ctl=new AbortController(); setTimeout(function(){ctl.abort()},9000);
+      var r=await fetch(PL_GUARD_API+"/verify-member",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({init_data:init,force:!!force}),signal:ctl.signal});
+      if(!r.ok)return null; /* 502 = Telegram unreachable, NOT non-member */
       var d=await r.json();
       return d.ok===true?true:(d.ok===false?false:null);
     }catch(e){return null;}
   }
   var checking=false;
-  async function check(retries){
+  async function check(retries,force){
     if(checking)return;
     checking=true;
     try{
@@ -3999,11 +4003,18 @@ body.pl-tajrobi .course-card[data-id="fizik"]{display:none!important}
       showHello(user);
       loadAvatar(user);
       if(!user||!user.id||!initData()){
-        if(retries>0){checking=false;setTimeout(function(){check(retries-1)},450);return;}
+        if(retries>0){checking=false;setTimeout(function(){check(retries-1,force)},450);return;}
         lock("از داخل بات باز کن","PediLearn از داخل تلگرام و بات <b>@pedi12xbot</b> باز می‌شه؛ اونجا عضویتت تو کانال <b>@pedilearn</b> زنده بررسی می‌شه و درس‌ها باز می‌شن.",1);
         return;
       }
-      var live=await liveVerify();
+      var live=await liveVerify(force);
+      /* pedilearn-guardfix-v2: a fresh (re)join can take a few seconds to
+         show in getChatMember — auto-retry twice before locking, guard
+         stays up (fail-closed) meanwhile */
+      for(var i=0;live===false&&i<2;i++){
+        await new Promise(function(res){setTimeout(res,i===0?1200:2500)});
+        live=await liveVerify(true);
+      }
       if(live===true){unlock();return;}
       if(live===false){lockLeft();return;}
       /* unreachable / invalid: fail closed, retry in place */
