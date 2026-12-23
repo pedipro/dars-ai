@@ -4776,6 +4776,849 @@
            ]
           }
          ]
+        },
+        {
+         "id": "ens12-riaziamar3-ch3d2",
+         "number": 7,
+         "title": "فصل ۳ الگوهای غیرخطی — درس ۲: ریشه nام و توان گویا",
+         "description": "ریشهٔ nام، توان‌های گویا و قوانین آن‌ها",
+         "sections": [
+          {
+           "id": "ens12-riaziamar3-ch3d2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "ریشهٔ nام، توان‌های گویا و قوانین آن‌ها",
+           "audios": [
+            {
+             "id": "g12t-ens12-riaziamar-ch3-d2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع ریاضی و آمار ۳ — فصل ۳ درس ۲: ریشه nام و توان گویا",
+             "file": "audio/g12t-ens12-riaziamar-ch3-d2-summary.ogg",
+             "duration": 419
+            },
+            {
+             "id": "g12t-ens12-riaziamar-ch3-d2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۳ — فصل ۳ درس ۲: ریشه nام و توان گویا — قسمت 1",
+             "file": "audio/g12t-ens12-riaziamar-ch3-d2-comp-p1.ogg",
+             "duration": 480
+            },
+            {
+             "id": "g12t-ens12-riaziamar-ch3-d2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۳ — فصل ۳ درس ۲: ریشه nام و توان گویا — قسمت 2",
+             "file": "audio/g12t-ens12-riaziamar-ch3-d2-comp-p2.ogg",
+             "duration": 460
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-riaziamar3-ch3d3",
+         "number": 8,
+         "title": "فصل ۳ الگوهای غیرخطی — درس ۳: تابع نمایی",
+         "description": "تابع نمایی، نمودار و کاربردهای رشد و زوال",
+         "sections": [
+          {
+           "id": "ens12-riaziamar3-ch3d3-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "تابع نمایی، نمودار و کاربردهای رشد و زوال",
+           "audios": [
+            {
+             "id": "g12t-ens12-riaziamar-ch3-d3-summary",
+             "type": "summary",
+             "title": "خلاصه سریع ریاضی و آمار ۳ — فصل ۳ درس ۳: تابع نمایی",
+             "file": "audio/g12t-ens12-riaziamar-ch3-d3-summary.ogg",
+             "duration": 465
+            },
+            {
+             "id": "g12t-ens12-riaziamar-ch3-d3-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۳ — فصل ۳ درس ۳: تابع نمایی — قسمت 1",
+             "file": "audio/g12t-ens12-riaziamar-ch3-d3-comp-p1.ogg",
+             "duration": 489
+            },
+            {
+             "id": "g12t-ens12-riaziamar-ch3-d3-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۳ — فصل ۳ درس ۳: تابع نمایی — قسمت 2",
+             "file": "audio/g12t-ens12-riaziamar-ch3-d3-comp-p2.ogg",
+             "duration": 481
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ens12-falsafe2",
+       "title": "فلسفه ۲",
+       "icon": "🏛️",
+       "color": "#8b5cf6",
+       "description": "پیرامون واقعیت و هستی، خدا و عقل — دوازدهم انسانی",
+       "chapters": [
+        {
+         "id": "ens12-falsafe2-d1",
+         "number": 1,
+         "title": "بخش ۱ پیرامون واقعیت و هستی — درس ۱: هستی و چیستی",
+         "description": "مغایرت هستی و چیستی و حمل",
+         "sections": [
+          {
+           "id": "ens12-falsafe2-d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "مغایرت هستی و چیستی و حمل",
+           "audios": [
+            {
+             "id": "g12t-ens12-falsafe2-d1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فلسفه ۲ — درس ۱: هستی و چیستی",
+             "file": "audio/g12t-ens12-falsafe2-d1-summary.ogg",
+             "duration": 432
+            },
+            {
+             "id": "g12t-ens12-falsafe2-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فلسفه ۲ — درس ۱: هستی و چیستی — قسمت 1",
+             "file": "audio/g12t-ens12-falsafe2-d1-comp-p1.ogg",
+             "duration": 468
+            },
+            {
+             "id": "g12t-ens12-falsafe2-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فلسفه ۲ — درس ۱: هستی و چیستی — قسمت 2",
+             "file": "audio/g12t-ens12-falsafe2-d1-comp-p2.ogg",
+             "duration": 469
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-falsafe2-d2",
+         "number": 2,
+         "title": "بخش ۱ پیرامون واقعیت و هستی — درس ۲: جهان ممکنات",
+         "description": "ممکن، واجب و ممتنع‌الوجود",
+         "sections": [
+          {
+           "id": "ens12-falsafe2-d2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "ممکن، واجب و ممتنع‌الوجود",
+           "audios": [
+            {
+             "id": "g12t-ens12-falsafe2-d2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فلسفه ۲ — درس ۲: جهان ممکنات",
+             "file": "audio/g12t-ens12-falsafe2-d2-summary.ogg",
+             "duration": 479
+            },
+            {
+             "id": "g12t-ens12-falsafe2-d2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فلسفه ۲ — درس ۲: جهان ممکنات — قسمت 1",
+             "file": "audio/g12t-ens12-falsafe2-d2-comp-p1.ogg",
+             "duration": 503
+            },
+            {
+             "id": "g12t-ens12-falsafe2-d2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فلسفه ۲ — درس ۲: جهان ممکنات — قسمت 2",
+             "file": "audio/g12t-ens12-falsafe2-d2-comp-p2.ogg",
+             "duration": 483
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-falsafe2-d3",
+         "number": 3,
+         "title": "بخش ۱ پیرامون واقعیت و هستی — درس ۳: جهان علّی و معلولی",
+         "description": "اصل علیت، سنخیت و وجوب علّی",
+         "sections": [
+          {
+           "id": "ens12-falsafe2-d3-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "اصل علیت، سنخیت و وجوب علّی",
+           "audios": [
+            {
+             "id": "g12t-ens12-falsafe2-d3-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فلسفه ۲ — درس ۳: جهان علّی و معلولی",
+             "file": "audio/g12t-ens12-falsafe2-d3-summary.ogg",
+             "duration": 460
+            },
+            {
+             "id": "g12t-ens12-falsafe2-d3-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فلسفه ۲ — درس ۳: جهان علّی و معلولی — قسمت 1",
+             "file": "audio/g12t-ens12-falsafe2-d3-comp-p1.ogg",
+             "duration": 448
+            },
+            {
+             "id": "g12t-ens12-falsafe2-d3-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فلسفه ۲ — درس ۳: جهان علّی و معلولی — قسمت 2",
+             "file": "audio/g12t-ens12-falsafe2-d3-comp-p2.ogg",
+             "duration": 478
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-falsafe2-d4",
+         "number": 4,
+         "title": "بخش ۱ پیرامون واقعیت و هستی — درس ۴: کدام تصویر از جهان؟",
+         "description": "اتفاق، علیت و تصویرهای جهان",
+         "sections": [
+          {
+           "id": "ens12-falsafe2-d4-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "اتفاق، علیت و تصویرهای جهان",
+           "audios": [
+            {
+             "id": "g12t-ens12-falsafe2-d4-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فلسفه ۲ — درس ۴: کدام تصویر از جهان؟",
+             "file": "audio/g12t-ens12-falsafe2-d4-summary.ogg",
+             "duration": 454
+            },
+            {
+             "id": "g12t-ens12-falsafe2-d4-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فلسفه ۲ — درس ۴: کدام تصویر از جهان؟ — قسمت 1",
+             "file": "audio/g12t-ens12-falsafe2-d4-comp-p1.ogg",
+             "duration": 474
+            },
+            {
+             "id": "g12t-ens12-falsafe2-d4-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فلسفه ۲ — درس ۴: کدام تصویر از جهان؟ — قسمت 2",
+             "file": "audio/g12t-ens12-falsafe2-d4-comp-p2.ogg",
+             "duration": 520
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ens12-jamee3",
+       "title": "جامعه‌شناسی ۳",
+       "icon": "🌐",
+       "color": "#06b6d4",
+       "description": "ذخیره دانشی، علوم اجتماعی و نظم اجتماعی — دوازدهم انسانی",
+       "chapters": [
+        {
+         "id": "ens12-jamee3-d1",
+         "number": 1,
+         "title": "درس ۱: ذخیرهٔ دانشی",
+         "description": "دانش عمومی، دانش علمی و ذخیرهٔ دانشی",
+         "sections": [
+          {
+           "id": "ens12-jamee3-d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "دانش عمومی، دانش علمی و ذخیرهٔ دانشی",
+           "audios": [
+            {
+             "id": "g12t-ens12-jamee3-d1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع جامعه‌شناسی ۳ — درس ۱: ذخیرهٔ دانشی",
+             "file": "audio/g12t-ens12-jamee3-d1-summary.ogg",
+             "duration": 493
+            },
+            {
+             "id": "g12t-ens12-jamee3-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع جامعه‌شناسی ۳ — درس ۱: ذخیرهٔ دانشی — قسمت 1",
+             "file": "audio/g12t-ens12-jamee3-d1-comp-p1.ogg",
+             "duration": 481
+            },
+            {
+             "id": "g12t-ens12-jamee3-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع جامعه‌شناسی ۳ — درس ۱: ذخیرهٔ دانشی — قسمت 2",
+             "file": "audio/g12t-ens12-jamee3-d1-comp-p2.ogg",
+             "duration": 471
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-jamee3-d2",
+         "number": 2,
+         "title": "درس ۲: علوم اجتماعی",
+         "description": "علوم انسانی، اجتماعی و طبیعی",
+         "sections": [
+          {
+           "id": "ens12-jamee3-d2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "علوم انسانی، اجتماعی و طبیعی",
+           "audios": [
+            {
+             "id": "g12t-ens12-jamee3-d2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع جامعه‌شناسی ۳ — درس ۲: علوم اجتماعی",
+             "file": "audio/g12t-ens12-jamee3-d2-summary.ogg",
+             "duration": 485
+            },
+            {
+             "id": "g12t-ens12-jamee3-d2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع جامعه‌شناسی ۳ — درس ۲: علوم اجتماعی — قسمت 1",
+             "file": "audio/g12t-ens12-jamee3-d2-comp-p1.ogg",
+             "duration": 494
+            },
+            {
+             "id": "g12t-ens12-jamee3-d2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع جامعه‌شناسی ۳ — درس ۲: علوم اجتماعی — قسمت 2",
+             "file": "audio/g12t-ens12-jamee3-d2-comp-p2.ogg",
+             "duration": 525
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-jamee3-d3",
+         "number": 3,
+         "title": "درس ۳: نظم اجتماعی",
+         "description": "نظم اجتماعی و قواعد آن",
+         "sections": [
+          {
+           "id": "ens12-jamee3-d3-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "نظم اجتماعی و قواعد آن",
+           "audios": [
+            {
+             "id": "g12t-ens12-jamee3-d3-summary",
+             "type": "summary",
+             "title": "خلاصه سریع جامعه‌شناسی ۳ — درس ۳: نظم اجتماعی",
+             "file": "audio/g12t-ens12-jamee3-d3-summary.ogg",
+             "duration": 493
+            },
+            {
+             "id": "g12t-ens12-jamee3-d3-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع جامعه‌شناسی ۳ — درس ۳: نظم اجتماعی — قسمت 1",
+             "file": "audio/g12t-ens12-jamee3-d3-comp-p1.ogg",
+             "duration": 498
+            },
+            {
+             "id": "g12t-ens12-jamee3-d3-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع جامعه‌شناسی ۳ — درس ۳: نظم اجتماعی — قسمت 2",
+             "file": "audio/g12t-ens12-jamee3-d3-comp-p2.ogg",
+             "duration": 483
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-jamee3-d4",
+         "number": 4,
+         "title": "درس ۴: کنش اجتماعی",
+         "description": "کنش اجتماعی و پیامدهای آن",
+         "sections": [
+          {
+           "id": "ens12-jamee3-d4-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "کنش اجتماعی و پیامدهای آن",
+           "audios": [
+            {
+             "id": "g12t-ens12-jamee3-d4-summary",
+             "type": "summary",
+             "title": "خلاصه سریع جامعه‌شناسی ۳ — درس ۴: کنش اجتماعی",
+             "file": "audio/g12t-ens12-jamee3-d4-summary.ogg",
+             "duration": 480
+            },
+            {
+             "id": "g12t-ens12-jamee3-d4-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع جامعه‌شناسی ۳ — درس ۴: کنش اجتماعی — قسمت 1",
+             "file": "audio/g12t-ens12-jamee3-d4-comp-p1.ogg",
+             "duration": 467
+            },
+            {
+             "id": "g12t-ens12-jamee3-d4-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع جامعه‌شناسی ۳ — درس ۴: کنش اجتماعی — قسمت 2",
+             "file": "audio/g12t-ens12-jamee3-d4-comp-p2.ogg",
+             "duration": 512
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-jamee3-d5",
+         "number": 5,
+         "title": "درس ۵: معنای زندگی",
+         "description": "معنای کنش و رویکرد تفسیری",
+         "sections": [
+          {
+           "id": "ens12-jamee3-d5-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "معنای کنش و رویکرد تفسیری",
+           "audios": [
+            {
+             "id": "g12t-ens12-jamee3-d5-summary",
+             "type": "summary",
+             "title": "خلاصه سریع جامعه‌شناسی ۳ — درس ۵: معنای زندگی",
+             "file": "audio/g12t-ens12-jamee3-d5-summary.ogg",
+             "duration": 497
+            },
+            {
+             "id": "g12t-ens12-jamee3-d5-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع جامعه‌شناسی ۳ — درس ۵: معنای زندگی — قسمت 1",
+             "file": "audio/g12t-ens12-jamee3-d5-comp-p1.ogg",
+             "duration": 520
+            },
+            {
+             "id": "g12t-ens12-jamee3-d5-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع جامعه‌شناسی ۳ — درس ۵: معنای زندگی — قسمت 2",
+             "file": "audio/g12t-ens12-jamee3-d5-comp-p2.ogg",
+             "duration": 499
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-jamee3-d6",
+         "number": 6,
+         "title": "درس ۶: قدرت اجتماعی",
+         "description": "قدرت، سیاست و منابع آن",
+         "sections": [
+          {
+           "id": "ens12-jamee3-d6-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "قدرت، سیاست و منابع آن",
+           "audios": [
+            {
+             "id": "g12t-ens12-jamee3-d6-summary",
+             "type": "summary",
+             "title": "خلاصه سریع جامعه‌شناسی ۳ — درس ۶: قدرت اجتماعی",
+             "file": "audio/g12t-ens12-jamee3-d6-summary.ogg",
+             "duration": 487
+            },
+            {
+             "id": "g12t-ens12-jamee3-d6-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع جامعه‌شناسی ۳ — درس ۶: قدرت اجتماعی — قسمت 1",
+             "file": "audio/g12t-ens12-jamee3-d6-comp-p1.ogg",
+             "duration": 488
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ens12-tarikh3",
+       "title": "تاریخ ۳",
+       "icon": "🏺",
+       "color": "#d97706",
+       "description": "ایران و جهان معاصر — دوازدهم انسانی",
+       "chapters": [
+        {
+         "id": "ens12-tarikh3-d1",
+         "number": 1,
+         "title": "درس ۱: تاریخ‌نگاری و منابع دورهٔ معاصر",
+         "description": "منابع و روش تاریخ‌نگاری معاصر",
+         "sections": [
+          {
+           "id": "ens12-tarikh3-d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "منابع و روش تاریخ‌نگاری معاصر",
+           "audios": [
+            {
+             "id": "g12t-ens12-tarikh3-d1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع تاریخ ۳ — درس ۱: تاریخ‌نگاری دورهٔ معاصر",
+             "file": "audio/g12t-ens12-tarikh3-d1-summary.ogg",
+             "duration": 553
+            },
+            {
+             "id": "g12t-ens12-tarikh3-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع تاریخ ۳ — درس ۱: تاریخ‌نگاری دورهٔ معاصر — قسمت 1",
+             "file": "audio/g12t-ens12-tarikh3-d1-comp-p1.ogg",
+             "duration": 516
+            },
+            {
+             "id": "g12t-ens12-tarikh3-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع تاریخ ۳ — درس ۱: تاریخ‌نگاری دورهٔ معاصر — قسمت 2",
+             "file": "audio/g12t-ens12-tarikh3-d1-comp-p2.ogg",
+             "duration": 571
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-tarikh3-d2",
+         "number": 2,
+         "title": "درس ۲: ایران و جهان در آستانهٔ دورهٔ معاصر",
+         "description": "ایران و جهان در آستانهٔ عصر جدید",
+         "sections": [
+          {
+           "id": "ens12-tarikh3-d2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "ایران و جهان در آستانهٔ عصر جدید",
+           "audios": [
+            {
+             "id": "g12t-ens12-tarikh3-d2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع تاریخ ۳ — درس ۲: ایران و جهان در آستانهٔ دورهٔ معاصر",
+             "file": "audio/g12t-ens12-tarikh3-d2-summary.ogg",
+             "duration": 461
+            },
+            {
+             "id": "g12t-ens12-tarikh3-d2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع تاریخ ۳ — درس ۲: ایران و جهان در آستانهٔ دورهٔ معاصر — قسمت 1",
+             "file": "audio/g12t-ens12-tarikh3-d2-comp-p1.ogg",
+             "duration": 521
+            },
+            {
+             "id": "g12t-ens12-tarikh3-d2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع تاریخ ۳ — درس ۲: ایران و جهان در آستانهٔ دورهٔ معاصر — قسمت 2",
+             "file": "audio/g12t-ens12-tarikh3-d2-comp-p2.ogg",
+             "duration": 502
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-tarikh3-d3",
+         "number": 3,
+         "title": "درس ۳: سیاست و حکومت در عصر قاجار",
+         "description": "از آغاز تا پایان سلطنت ناصرالدین‌شاه",
+         "sections": [
+          {
+           "id": "ens12-tarikh3-d3-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "از آغاز تا پایان سلطنت ناصرالدین‌شاه",
+           "audios": [
+            {
+             "id": "g12t-ens12-tarikh3-d3-summary",
+             "type": "summary",
+             "title": "خلاصه سریع تاریخ ۳ — درس ۳: سیاست و حکومت در عصر قاجار",
+             "file": "audio/g12t-ens12-tarikh3-d3-summary.ogg",
+             "duration": 468
+            },
+            {
+             "id": "g12t-ens12-tarikh3-d3-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع تاریخ ۳ — درس ۳: سیاست و حکومت در عصر قاجار — قسمت 1",
+             "file": "audio/g12t-ens12-tarikh3-d3-comp-p1.ogg",
+             "duration": 513
+            },
+            {
+             "id": "g12t-ens12-tarikh3-d3-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع تاریخ ۳ — درس ۳: سیاست و حکومت در عصر قاجار — قسمت 2",
+             "file": "audio/g12t-ens12-tarikh3-d3-comp-p2.ogg",
+             "duration": 500
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-tarikh3-d4",
+         "number": 4,
+         "title": "درس ۴: اوضاع اجتماعی، اقتصادی و فرهنگی عصر قاجار",
+         "description": "جامعه، اقتصاد و فرهنگ قاجار",
+         "sections": [
+          {
+           "id": "ens12-tarikh3-d4-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "جامعه، اقتصاد و فرهنگ قاجار",
+           "audios": [
+            {
+             "id": "g12t-ens12-tarikh3-d4-summary",
+             "type": "summary",
+             "title": "خلاصه سریع تاریخ ۳ — درس ۴: اوضاع اجتماعی، اقتصادی و فرهنگی عصر قاجار",
+             "file": "audio/g12t-ens12-tarikh3-d4-summary.ogg",
+             "duration": 518
+            },
+            {
+             "id": "g12t-ens12-tarikh3-d4-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع تاریخ ۳ — درس ۴: اوضاع اجتماعی، اقتصادی و فرهنگی عصر قاجار — قسمت 1",
+             "file": "audio/g12t-ens12-tarikh3-d4-comp-p1.ogg",
+             "duration": 500
+            },
+            {
+             "id": "g12t-ens12-tarikh3-d4-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع تاریخ ۳ — درس ۴: اوضاع اجتماعی، اقتصادی و فرهنگی عصر قاجار — قسمت 2",
+             "file": "audio/g12t-ens12-tarikh3-d4-comp-p2.ogg",
+             "duration": 522
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-tarikh3-d5",
+         "number": 5,
+         "title": "درس ۵: نهضت مشروطهٔ ایران",
+         "description": "زمینه‌ها، فرمان مشروطه و استبداد صغیر",
+         "sections": [
+          {
+           "id": "ens12-tarikh3-d5-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "زمینه‌ها، فرمان مشروطه و استبداد صغیر",
+           "audios": [
+            {
+             "id": "g12t-ens12-tarikh3-d5-summary",
+             "type": "summary",
+             "title": "خلاصه سریع تاریخ ۳ — درس ۵: نهضت مشروطهٔ ایران",
+             "file": "audio/g12t-ens12-tarikh3-d5-summary.ogg",
+             "duration": 469
+            },
+            {
+             "id": "g12t-ens12-tarikh3-d5-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع تاریخ ۳ — درس ۵: نهضت مشروطهٔ ایران — قسمت 1",
+             "file": "audio/g12t-ens12-tarikh3-d5-comp-p1.ogg",
+             "duration": 536
+            },
+            {
+             "id": "g12t-ens12-tarikh3-d5-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع تاریخ ۳ — درس ۵: نهضت مشروطهٔ ایران — قسمت 2",
+             "file": "audio/g12t-ens12-tarikh3-d5-comp-p2.ogg",
+             "duration": 481
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-tarikh3-d6",
+         "number": 6,
+         "title": "درس ۶: جنگ جهانی اول و ایران",
+         "description": "بی‌طرفی ایران و پیامدهای جنگ",
+         "sections": [
+          {
+           "id": "ens12-tarikh3-d6-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "بی‌طرفی ایران و پیامدهای جنگ",
+           "audios": [
+            {
+             "id": "g12t-ens12-tarikh3-d6-summary",
+             "type": "summary",
+             "title": "خلاصه سریع تاریخ ۳ — درس ۶: جنگ جهانی اول و ایران",
+             "file": "audio/g12t-ens12-tarikh3-d6-summary.ogg",
+             "duration": 452
+            },
+            {
+             "id": "g12t-ens12-tarikh3-d6-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع تاریخ ۳ — درس ۶: جنگ جهانی اول و ایران — قسمت 1",
+             "file": "audio/g12t-ens12-tarikh3-d6-comp-p1.ogg",
+             "duration": 497
+            },
+            {
+             "id": "g12t-ens12-tarikh3-d6-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع تاریخ ۳ — درس ۶: جنگ جهانی اول و ایران — قسمت 2",
+             "file": "audio/g12t-ens12-tarikh3-d6-comp-p2.ogg",
+             "duration": 468
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ens12-joghrafia3",
+       "title": "جغرافیا ۳",
+       "icon": "🗺️",
+       "color": "#0ea5e9",
+       "description": "جغرافیای کاربردی: سکونتگاه‌ها، حمل‌ونقل و مخاطرات — دوازدهم انسانی",
+       "chapters": [
+        {
+         "id": "ens12-joghrafia3-d1",
+         "number": 1,
+         "title": "فصل ۱ جغرافیای سکونتگاه‌ها — درس ۱: شهرها و روستاها",
+         "description": "مقر، موقعیت و شهرنشینی",
+         "sections": [
+          {
+           "id": "ens12-joghrafia3-d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "مقر، موقعیت و شهرنشینی",
+           "audios": [
+            {
+             "id": "g12t-ens12-joghrafia3-d1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع جغرافیا ۳ — فصل ۱ جغرافیای سکونتگاه‌ها — درس ۱: شهرها و روستاها",
+             "file": "audio/g12t-ens12-joghrafia3-d1-summary.ogg",
+             "duration": 473
+            },
+            {
+             "id": "g12t-ens12-joghrafia3-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع جغرافیا ۳ — فصل ۱ جغرافیای سکونتگاه‌ها — درس ۱: شهرها و روستاها — قسمت 1",
+             "file": "audio/g12t-ens12-joghrafia3-d1-comp-p1.ogg",
+             "duration": 499
+            },
+            {
+             "id": "g12t-ens12-joghrafia3-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع جغرافیا ۳ — فصل ۱ جغرافیای سکونتگاه‌ها — درس ۱: شهرها و روستاها — قسمت 2",
+             "file": "audio/g12t-ens12-joghrafia3-d1-comp-p2.ogg",
+             "duration": 483
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-joghrafia3-d2",
+         "number": 2,
+         "title": "فصل ۱ جغرافیای سکونتگاه‌ها — درس ۲: مدیریت شهر و روستا",
+         "description": "شهر پایدار، توسعه روستایی و GIS",
+         "sections": [
+          {
+           "id": "ens12-joghrafia3-d2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "شهر پایدار، توسعه روستایی و GIS",
+           "audios": [
+            {
+             "id": "g12t-ens12-joghrafia3-d2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع جغرافیا ۳ — فصل ۱ جغرافیای سکونتگاه‌ها — درس ۲: مدیریت شهر و روستا",
+             "file": "audio/g12t-ens12-joghrafia3-d2-summary.ogg",
+             "duration": 521
+            },
+            {
+             "id": "g12t-ens12-joghrafia3-d2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع جغرافیا ۳ — فصل ۱ جغرافیای سکونتگاه‌ها — درس ۲: مدیریت شهر و روستا — قسمت 1",
+             "file": "audio/g12t-ens12-joghrafia3-d2-comp-p1.ogg",
+             "duration": 572
+            },
+            {
+             "id": "g12t-ens12-joghrafia3-d2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع جغرافیا ۳ — فصل ۱ جغرافیای سکونتگاه‌ها — درس ۲: مدیریت شهر و روستا — قسمت 2",
+             "file": "audio/g12t-ens12-joghrafia3-d2-comp-p2.ogg",
+             "duration": 521
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-joghrafia3-d3",
+         "number": 3,
+         "title": "فصل ۲ جغرافیای حمل‌ونقل — درس ۳: ویژگی‌ها و انواع شیوه‌های حمل‌ونقل",
+         "description": "پنج شیوه حمل‌ونقل و ویژگی‌هایشان",
+         "sections": [
+          {
+           "id": "ens12-joghrafia3-d3-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "پنج شیوه حمل‌ونقل و ویژگی‌هایشان",
+           "audios": [
+            {
+             "id": "g12t-ens12-joghrafia3-d3-summary",
+             "type": "summary",
+             "title": "خلاصه سریع جغرافیا ۳ — فصل ۲ جغرافیای حمل‌ونقل — درس ۳: ویژگی‌ها و انواع شیوه‌های حمل‌ونقل",
+             "file": "audio/g12t-ens12-joghrafia3-d3-summary.ogg",
+             "duration": 469
+            },
+            {
+             "id": "g12t-ens12-joghrafia3-d3-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع جغرافیا ۳ — فصل ۲ جغرافیای حمل‌ونقل — درس ۳: ویژگی‌ها و انواع شیوه‌های حمل‌ونقل — قسمت 1",
+             "file": "audio/g12t-ens12-joghrafia3-d3-comp-p1.ogg",
+             "duration": 493
+            },
+            {
+             "id": "g12t-ens12-joghrafia3-d3-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع جغرافیا ۳ — فصل ۲ جغرافیای حمل‌ونقل — درس ۳: ویژگی‌ها و انواع شیوه‌های حمل‌ونقل — قسمت 2",
+             "file": "audio/g12t-ens12-joghrafia3-d3-comp-p2.ogg",
+             "duration": 492
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "ens12-joghrafia3-d4",
+         "number": 4,
+         "title": "فصل ۲ جغرافیای حمل‌ونقل — درس ۴: مدیریت حمل‌ونقل",
+         "description": "عوامل انتخاب شیوه و حمل‌ونقل شهری",
+         "sections": [
+          {
+           "id": "ens12-joghrafia3-d4-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "عوامل انتخاب شیوه و حمل‌ونقل شهری",
+           "audios": [
+            {
+             "id": "g12t-ens12-joghrafia3-d4-summary",
+             "type": "summary",
+             "title": "خلاصه سریع جغرافیا ۳ — فصل ۲ جغرافیای حمل‌ونقل — درس ۴: مدیریت حمل‌ونقل",
+             "file": "audio/g12t-ens12-joghrafia3-d4-summary.ogg",
+             "duration": 504
+            },
+            {
+             "id": "g12t-ens12-joghrafia3-d4-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع جغرافیا ۳ — فصل ۲ جغرافیای حمل‌ونقل — درس ۴: مدیریت حمل‌ونقل — قسمت 1",
+             "file": "audio/g12t-ens12-joghrafia3-d4-comp-p1.ogg",
+             "duration": 492
+            },
+            {
+             "id": "g12t-ens12-joghrafia3-d4-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع جغرافیا ۳ — فصل ۲ جغرافیای حمل‌ونقل — درس ۴: مدیریت حمل‌ونقل — قسمت 2",
+             "file": "audio/g12t-ens12-joghrafia3-d4-comp-p2.ogg",
+             "duration": 514
+            }
+           ]
+          }
+         ]
         }
        ]
       }
