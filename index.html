@@ -3808,6 +3808,13 @@ body.pl-ensani .course-card[data-id="hoviyat"],
 body.pl-ensani .course-card[data-id="zist3"],
 body.pl-ensani .course-card[data-id="riazi3taj"]{display:none!important}
 body:not(.pl-ensani) .course-card[data-id^="ens12-"]{display:none!important}
+/* pedilearn-grade11-v1: یازدهم = g11-* (+ امریکن فایل/آهنگ). پسوند: g11r ریاضی، g11t تجربی، g11e انسانی، g11s مشترک ریاضی+تجربی، g11- همه رشته‌ها */
+body.pl-g11 .course-card:not([data-id^="g11-"]):not([data-id^="american-file"]):not([data-id="music"]){display:none!important}
+body:not(.pl-g11) .course-card[data-id^="g11-"]{display:none!important}
+body.pl-g11:not(.pl-track-riazi) .course-card[data-id^="g11r-"]{display:none!important}
+body.pl-g11:not(.pl-track-tajrobi) .course-card[data-id^="g11t-"]{display:none!important}
+body.pl-g11:not(.pl-track-ensani) .course-card[data-id^="g11e-"]{display:none!important}
+body.pl-g11.pl-track-ensani .course-card[data-id^="g11s-"]{display:none!important}
 .pl-shared-note{border:1px solid rgba(var(--pla-rgb),.45);background:linear-gradient(160deg,rgba(var(--pla-rgb),.13),rgba(255,255,255,.03) 60%);border-radius:22px;padding:20px 18px;text-align:center;margin:16px 0}
 .pl-shared-note[hidden]{display:none!important}
 .pl-shared-note h3{margin:0;font-size:19px;font-weight:950}
@@ -3839,16 +3846,20 @@ body:not(.pl-ensani) .course-card[data-id^="ens12-"]{display:none!important}
      (که فصل‌های ریاضی داره) تو تجربی نشون داده نمی‌شن. */
   var taj=(grade==="12"&&track==="tajrobi");
   var ens=(grade==="12"&&track==="ensani");
-  var real=(grade==="12"&&(track==="riazi"||taj||ens));
+  var g11=(grade==="11");
+  var real=(grade==="12"||g11);
   document.body.classList.toggle("pl-tajrobi",taj);
   document.body.classList.toggle("pl-ensani",ens);
+  document.body.classList.toggle("pl-g11",g11);
+  ["riazi","tajrobi","ensani"].forEach(function(x){document.body.classList.toggle("pl-track-"+x,track===x)});
   var head=document.getElementById("filterTabs");head=head?head.closest(".sec-head"):null;
-  if(feat)feat.style.display=(real&&!taj&&!ens)?"":"none";
+  if(feat)feat.style.display=(grade==="12"&&track==="riazi")?"":"none";
   [head,document.getElementById("courseGrid"),document.getElementById("continueCard")].forEach(function(el){if(el)el.style.display=real?"":"none"});
-  empty.hidden=real&&!taj&&!ens;
-  empty.className=(taj||ens)?"pl-shared-note":"pl-empty";
+  empty.hidden=(grade==="12"&&track==="riazi");
+  empty.className=(taj||ens||g11)?"pl-shared-note":"pl-empty";
   if(taj)empty.innerHTML="<h3>🧬 دوازدهم تجربی</h3><p>درس‌های مشترک با ریاضی همین حالا آماده‌ست: شیمی، فیزیک، فارسی، عربی، دین و زندگی، زبان، سلامت و هویت اجتماعی — همون ویس‌ها. زیست‌شناسی و ریاضی تجربی هم دارن فصل‌به‌فصل اضافه می‌شن.</p><span class='pl-chip2'>درس‌های مشترک ✅ آماده</span>";
   else if(ens)empty.innerHTML="<h3>📚 دوازدهم انسانی</h3><p>درس‌های مشترک آماده‌ست: فارسی، زبان و سلامت — همون ویس‌ها. درس‌های تخصصی انسانی هم دارن فصل‌به‌فصل اضافه می‌شن؛ اول ریاضی و آمار.</p><span class='pl-chip2'>درس‌های مشترک ✅ آماده</span>";
+  else if(g11)empty.innerHTML="<h3>📚 یازدهم · "+tName()[2]+"</h3><p>درس‌های ترم اول یازدهم دارن فصل‌به‌فصل اضافه می‌شن؛ خلاصه سریع و درس جامع هر فصل.</p><span class='pl-chip2'>در حال آماده‌سازی</span>";
   else if(!real)empty.innerHTML="<h3>پایه "+gName()+" · "+tName()[2]+"</h3><p>این بخش فعلاً خالیه؛ درس‌ها، فلش‌کارت‌ها و ویس‌های شب امتحانی این پایه و رشته به‌زودی اینجا میان.</p><span class='pl-chip2'>خالی · به‌زودی</span>";
  }
  function openMenu(kind){
