@@ -6891,6 +6891,96 @@
            ]
           }
          ]
+        },
+        {
+         "id": "g11s-dini2-d3",
+         "number": 3,
+         "title": "درس ۳: معجزه جاویدان",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11s-dini2-d3-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-dini2-d3-summary",
+             "type": "summary",
+             "title": "خلاصه سریع دین و زندگی ۲ — درس ۳: معجزه جاویدان",
+             "file": "audio/g11t-dini2-d3-summary.ogg",
+             "duration": 462
+            },
+            {
+             "id": "g11t-dini2-d3-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع دین و زندگی ۲ — درس ۳: معجزه جاویدان — قسمت 1",
+             "file": "audio/g11t-dini2-d3-comp-p1.ogg",
+             "duration": 480
+            },
+            {
+             "id": "g11t-dini2-d3-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع دین و زندگی ۲ — درس ۳: معجزه جاویدان — قسمت 2",
+             "file": "audio/g11t-dini2-d3-comp-p2.ogg",
+             "duration": 485
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "g11s-dini2-d4",
+         "number": 4,
+         "title": "درس ۴: مسئولیت‌های پیامبر",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11s-dini2-d4-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-dini2-d4-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع دین و زندگی ۲ — درس ۴: مسئولیت‌های پیامبر — قسمت 1",
+             "file": "audio/g11t-dini2-d4-comp-p1.ogg",
+             "duration": 473
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "g11s-dini2-d5",
+         "number": 5,
+         "title": "درس ۵: امامت، تداوم رسالت",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11s-dini2-d5-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-dini2-d5-summary",
+             "type": "summary",
+             "title": "خلاصه سریع دین و زندگی ۲ — درس ۵: امامت، تداوم رسالت",
+             "file": "audio/g11t-dini2-d5-summary.ogg",
+             "duration": 435
+            },
+            {
+             "id": "g11t-dini2-d5-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع دین و زندگی ۲ — درس ۵: امامت، تداوم رسالت — قسمت 1",
+             "file": "audio/g11t-dini2-d5-comp-p1.ogg",
+             "duration": 450
+            }
+           ]
+          }
+         ]
         }
        ]
       },
@@ -6950,6 +7040,20 @@
            "title": "خلاصه و جامع",
            "description": "",
            "audios": [
+            {
+             "id": "g11t-arabi2-d2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع عربی، زبان قرآن ۲ — درس ۲: فی محضر المعلّم",
+             "file": "audio/g11t-arabi2-d2-summary.ogg",
+             "duration": 565
+            },
+            {
+             "id": "g11t-arabi2-d2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع عربی، زبان قرآن ۲ — درس ۲: فی محضر المعلّم — قسمت 1",
+             "file": "audio/g11t-arabi2-d2-comp-p1.ogg",
+             "duration": 570
+            },
             {
              "id": "g11t-arabi2-d2-comp-p2",
              "type": "comprehensive",
@@ -7076,6 +7180,29 @@
              "title": "درس جامع فارسی ۲ — درس ۲: قاضی بُست — قسمت 2",
              "file": "audio/g11t-farsi2-d2-comp-p2.ogg",
              "duration": 511
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "g11-farsi2-d3",
+         "number": 3,
+         "title": "درس ۳: در امواج سند",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11-farsi2-d3-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-farsi2-d3-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فارسی ۲ — درس ۳: در امواج سند",
+             "file": "audio/g11t-farsi2-d3-summary.ogg",
+             "duration": 472
             }
            ]
           }
@@ -7237,6 +7364,80 @@
            ]
           }
          ]
+        },
+        {
+         "id": "g11s-zamin-ch2",
+         "number": 2,
+         "title": "فصل ۲: منابع معدنی و ذخایر انرژی، زیربنای تمدن و توسعه",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11s-zamin-ch2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-zamin-ch2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع زمین‌شناسی — فصل ۲: منابع معدنی و ذخایر انرژی، زیربنای تمدن و توسعه",
+             "file": "audio/g11t-zamin-ch2-summary.ogg",
+             "duration": 500
+            },
+            {
+             "id": "g11t-zamin-ch2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع زمین‌شناسی — فصل ۲: منابع معدنی و ذخایر انرژی، زیربنای تمدن و توسعه — قسمت 1",
+             "file": "audio/g11t-zamin-ch2-comp-p1.ogg",
+             "duration": 522
+            },
+            {
+             "id": "g11t-zamin-ch2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع زمین‌شناسی — فصل ۲: منابع معدنی و ذخایر انرژی، زیربنای تمدن و توسعه — قسمت 2",
+             "file": "audio/g11t-zamin-ch2-comp-p2.ogg",
+             "duration": 511
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "g11s-zamin-ch3",
+         "number": 3,
+         "title": "فصل ۳: منابع آب و خاک",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11s-zamin-ch3-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-zamin-ch3-summary",
+             "type": "summary",
+             "title": "خلاصه سریع زمین‌شناسی — فصل ۳: منابع آب و خاک",
+             "file": "audio/g11t-zamin-ch3-summary.ogg",
+             "duration": 435
+            },
+            {
+             "id": "g11t-zamin-ch3-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع زمین‌شناسی — فصل ۳: منابع آب و خاک — قسمت 1",
+             "file": "audio/g11t-zamin-ch3-comp-p1.ogg",
+             "duration": 500
+            },
+            {
+             "id": "g11t-zamin-ch3-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع زمین‌شناسی — فصل ۳: منابع آب و خاک — قسمت 2",
+             "file": "audio/g11t-zamin-ch3-comp-p2.ogg",
+             "duration": 490
+            }
+           ]
+          }
+         ]
         }
        ]
       },
@@ -7247,6 +7448,80 @@
        "color": "#22c55e",
        "description": "انسان و محیط زیست — یازدهم",
        "chapters": [
+        {
+         "id": "g11-mohit-d1",
+         "number": 1,
+         "title": "درس ۱: آب، سرچشمهٔ زندگی",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11-mohit-d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-mohit-d1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع انسان و محیط زیست — درس ۱: آب، سرچشمهٔ زندگی",
+             "file": "audio/g11t-mohit-d1-summary.ogg",
+             "duration": 465
+            },
+            {
+             "id": "g11t-mohit-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع انسان و محیط زیست — درس ۱: آب، سرچشمهٔ زندگی — قسمت 1",
+             "file": "audio/g11t-mohit-d1-comp-p1.ogg",
+             "duration": 494
+            },
+            {
+             "id": "g11t-mohit-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع انسان و محیط زیست — درس ۱: آب، سرچشمهٔ زندگی — قسمت 2",
+             "file": "audio/g11t-mohit-d1-comp-p2.ogg",
+             "duration": 539
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "g11-mohit-d2",
+         "number": 2,
+         "title": "درس ۲: خاک، بستر زندگی",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11-mohit-d2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-mohit-d2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع انسان و محیط زیست — درس ۲: خاک، بستر زندگی",
+             "file": "audio/g11t-mohit-d2-summary.ogg",
+             "duration": 454
+            },
+            {
+             "id": "g11t-mohit-d2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع انسان و محیط زیست — درس ۲: خاک، بستر زندگی — قسمت 1",
+             "file": "audio/g11t-mohit-d2-comp-p1.ogg",
+             "duration": 501
+            },
+            {
+             "id": "g11t-mohit-d2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع انسان و محیط زیست — درس ۲: خاک، بستر زندگی — قسمت 2",
+             "file": "audio/g11t-mohit-d2-comp-p2.ogg",
+             "duration": 494
+            }
+           ]
+          }
+         ]
+        },
         {
          "id": "g11-mohit-d3",
          "number": 3,
@@ -7528,6 +7803,132 @@
              "title": "درس جامع علوم و فنون ادبی ۲ — درس ۳: تشبیه — قسمت 2",
              "file": "audio/g11t-ens11-oloom2-d3-comp-p2.ogg",
              "duration": 566
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "g11e-falsafe1",
+       "title": "فلسفه ۱",
+       "icon": "🏛️",
+       "color": "#8b5cf6",
+       "description": "فلسفه — یازدهم انسانی",
+       "chapters": [
+        {
+         "id": "g11e-falsafe1-d1",
+         "number": 1,
+         "title": "درس ۱: چیستی فلسفه",
+         "description": "سؤال‌های بنیادی، دو مرتبه تفکر، واژه فلسفه و ویژگی‌های آن",
+         "sections": [
+          {
+           "id": "g11e-falsafe1-d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "سؤال‌های بنیادی، دو مرتبه تفکر، واژه فلسفه و ویژگی‌های آن",
+           "audios": [
+            {
+             "id": "g11t-ens11-falsafe1-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فلسفه ۱ — درس ۱: چیستی فلسفه — قسمت 2",
+             "file": "audio/g11t-ens11-falsafe1-d1-comp-p2.ogg",
+             "duration": 482
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "g11e-falsafe1-d2",
+         "number": 2,
+         "title": "درس ۲: ریشه و شاخه‌های فلسفه",
+         "description": "هستی‌شناسی و معرفت‌شناسی، فلسفه‌های مضاف و اصالت فرد و جامعه",
+         "sections": [
+          {
+           "id": "g11e-falsafe1-d2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "هستی‌شناسی و معرفت‌شناسی، فلسفه‌های مضاف و اصالت فرد و جامعه",
+           "audios": [
+            {
+             "id": "g11t-ens11-falsafe1-d2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فلسفه ۱ — درس ۲: ریشه و شاخه‌های فلسفه — قسمت 1",
+             "file": "audio/g11t-ens11-falsafe1-d2-comp-p1.ogg",
+             "duration": 506
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "g11e-joghrafia2",
+       "title": "جغرافیا ۲",
+       "icon": "🗺️",
+       "color": "#0ea5e9",
+       "description": "جغرافیای ناحیه‌ای — یازدهم انسانی",
+       "chapters": [
+        {
+         "id": "g11e-joghrafia2-d1",
+         "number": 1,
+         "title": "فصل ۱ ناحیه چیست؟ — درس ۱: معنا و مفهوم ناحیه",
+         "description": "تعریف ناحیه، ناحیه‌بندی و معیارهای طبیعی و انسانی",
+         "sections": [
+          {
+           "id": "g11e-joghrafia2-d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "تعریف ناحیه، ناحیه‌بندی و معیارهای طبیعی و انسانی",
+           "audios": [
+            {
+             "id": "g11t-ens11-joghrafia2-d1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع جغرافیا ۲ — درس ۱: معنا و مفهوم ناحیه",
+             "file": "audio/g11t-ens11-joghrafia2-d1-summary.ogg",
+             "duration": 490
+            },
+            {
+             "id": "g11t-ens11-joghrafia2-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع جغرافیا ۲ — درس ۱: معنا و مفهوم ناحیه — قسمت 1",
+             "file": "audio/g11t-ens11-joghrafia2-d1-comp-p1.ogg",
+             "duration": 473
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "g11e-tarikh2",
+       "title": "تاریخ ۲",
+       "icon": "🏺",
+       "color": "#d97706",
+       "description": "از بعثت تا صفویه — یازدهم انسانی",
+       "chapters": [
+        {
+         "id": "g11e-tarikh2-d2",
+         "number": 2,
+         "title": "درس ۲: روش پژوهش در تاریخ؛ بررسی و سنجش اعتبار شواهد و مدارک",
+         "description": "نقد راوی و گزارش، معیارهای اعتبارسنجی، روش‌های تاریخ‌نگاری",
+         "sections": [
+          {
+           "id": "g11e-tarikh2-d2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "نقد راوی و گزارش، معیارهای اعتبارسنجی، روش‌های تاریخ‌نگاری",
+           "audios": [
+            {
+             "id": "g11t-ens11-tarikh2-d2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع تاریخ ۲ — درس ۲: روش پژوهش در تاریخ؛ بررسی و سنجش اعتبار شواهد و مدارک — قسمت 2",
+             "file": "audio/g11t-ens11-tarikh2-d2-comp-p2.ogg",
+             "duration": 504
             }
            ]
           }
