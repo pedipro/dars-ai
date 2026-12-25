@@ -6568,6 +6568,43 @@
            ]
           }
          ]
+        },
+        {
+         "id": "g11s-shimi2-ch2",
+         "number": 2,
+         "title": "فصل ۲: در پی غذای سالم",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11s-shimi2-ch2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-shimi2-ch2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع شیمی ۲ — فصل ۲: در پی غذای سالم",
+             "file": "audio/g11t-shimi2-ch2-summary.ogg",
+             "duration": 462
+            },
+            {
+             "id": "g11t-shimi2-ch2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع شیمی ۲ — فصل ۲: در پی غذای سالم — قسمت 1",
+             "file": "audio/g11t-shimi2-ch2-comp-p1.ogg",
+             "duration": 488
+            },
+            {
+             "id": "g11t-shimi2-ch2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع شیمی ۲ — فصل ۲: در پی غذای سالم — قسمت 2",
+             "file": "audio/g11t-shimi2-ch2-comp-p2.ogg",
+             "duration": 490
+            }
+           ]
+          }
+         ]
         }
        ]
       },
@@ -6651,6 +6688,43 @@
            ]
           }
          ]
+        },
+        {
+         "description": "",
+         "id": "g11t-riazi2t-ch3",
+         "number": 3,
+         "title": "فصل ۳: تابع",
+         "sections": [
+          {
+           "id": "g11t-riazi2t-ch3-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-riazi2t-ch3-summary",
+             "type": "summary",
+             "title": "خلاصه سریع ریاضی ۲ تجربی — فصل ۳: تابع",
+             "file": "audio/g11t-riazi2t-ch3-summary.ogg",
+             "duration": 437
+            },
+            {
+             "id": "g11t-riazi2t-ch3-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی ۲ تجربی — فصل ۳: تابع — قسمت 1",
+             "file": "audio/g11t-riazi2t-ch3-comp-p1.ogg",
+             "duration": 496
+            },
+            {
+             "id": "g11t-riazi2t-ch3-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی ۲ تجربی — فصل ۳: تابع — قسمت 2",
+             "file": "audio/g11t-riazi2t-ch3-comp-p2.ogg",
+             "duration": 471
+            }
+           ]
+          }
+         ]
         }
        ]
       },
@@ -6697,6 +6771,43 @@
            ]
           }
          ]
+        },
+        {
+         "id": "g11t-fizik2t-ch2",
+         "number": 2,
+         "title": "فصل ۲: جریان الکتریکی و مدارهای جریان مستقیم",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11t-fizik2t-ch2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-fizik2t-ch2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فیزیک ۲ تجربی — فصل ۲: جریان الکتریکی و مدارهای جریان مستقیم",
+             "file": "audio/g11t-fizik2t-ch2-summary.ogg",
+             "duration": 469
+            },
+            {
+             "id": "g11t-fizik2t-ch2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فیزیک ۲ تجربی — فصل ۲: جریان الکتریکی و مدارهای جریان مستقیم — قسمت 1",
+             "file": "audio/g11t-fizik2t-ch2-comp-p1.ogg",
+             "duration": 529
+            },
+            {
+             "id": "g11t-fizik2t-ch2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فیزیک ۲ تجربی — فصل ۲: جریان الکتریکی و مدارهای جریان مستقیم — قسمت 2",
+             "file": "audio/g11t-fizik2t-ch2-comp-p2.ogg",
+             "duration": 502
+            }
+           ]
+          }
+         ]
         }
        ]
       },
@@ -6707,6 +6818,43 @@
        "color": "#14b8a6",
        "description": "هدایت الهی — یازدهم",
        "chapters": [
+        {
+         "id": "g11s-dini2-d1",
+         "number": 1,
+         "title": "درس ۱: هدایت الهی",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11s-dini2-d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-dini2-d1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع دین و زندگی ۲ — درس ۱: هدایت الهی",
+             "file": "audio/g11t-dini2-d1-summary.ogg",
+             "duration": 441
+            },
+            {
+             "id": "g11t-dini2-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع دین و زندگی ۲ — درس ۱: هدایت الهی — قسمت 1",
+             "file": "audio/g11t-dini2-d1-comp-p1.ogg",
+             "duration": 481
+            },
+            {
+             "id": "g11t-dini2-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع دین و زندگی ۲ — درس ۱: هدایت الهی — قسمت 2",
+             "file": "audio/g11t-dini2-d1-comp-p2.ogg",
+             "duration": 504
+            }
+           ]
+          }
+         ]
+        },
         {
          "id": "g11s-dini2-d2",
          "number": 2,
@@ -6719,6 +6867,20 @@
            "title": "خلاصه و جامع",
            "description": "",
            "audios": [
+            {
+             "id": "g11t-dini2-d2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع دین و زندگی ۲ — درس ۲: تداوم هدایت",
+             "file": "audio/g11t-dini2-d2-summary.ogg",
+             "duration": 484
+            },
+            {
+             "id": "g11t-dini2-d2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع دین و زندگی ۲ — درس ۲: تداوم هدایت — قسمت 1",
+             "file": "audio/g11t-dini2-d2-comp-p1.ogg",
+             "duration": 494
+            },
             {
              "id": "g11t-dini2-d2-comp-p2",
              "type": "comprehensive",
@@ -6757,6 +6919,80 @@
              "title": "خلاصه سریع عربی، زبان قرآن ۲ — درس ۱: مِن آیاتِ الْأَخْلاقِ",
              "file": "audio/g11t-arabi2-d1-summary.ogg",
              "duration": 546
+            },
+            {
+             "id": "g11t-arabi2-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع عربی، زبان قرآن ۲ — درس ۱: مِن آیاتِ الْأَخْلاقِ — قسمت 1",
+             "file": "audio/g11t-arabi2-d1-comp-p1.ogg",
+             "duration": 548
+            },
+            {
+             "id": "g11t-arabi2-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع عربی، زبان قرآن ۲ — درس ۱: مِن آیاتِ الْأَخْلاقِ — قسمت 2",
+             "file": "audio/g11t-arabi2-d1-comp-p2.ogg",
+             "duration": 562
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "g11s-arabi2-d2",
+         "number": 2,
+         "title": "درس ۲: فی محضر المعلّم",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11s-arabi2-d2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-arabi2-d2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع عربی، زبان قرآن ۲ — درس ۲: فی محضر المعلّم — قسمت 2",
+             "file": "audio/g11t-arabi2-d2-comp-p2.ogg",
+             "duration": 566
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "description": "",
+         "id": "g11s-arabi2-d3",
+         "number": 3,
+         "title": "درس ۳: عجائب الأشجار",
+         "sections": [
+          {
+           "id": "g11s-arabi2-d3-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-arabi2-d3-summary",
+             "type": "summary",
+             "title": "خلاصه سریع عربی، زبان قرآن ۲ — درس ۳: عجائب الأشجار",
+             "file": "audio/g11t-arabi2-d3-summary.ogg",
+             "duration": 542
+            },
+            {
+             "id": "g11t-arabi2-d3-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع عربی، زبان قرآن ۲ — درس ۳: عجائب الأشجار — قسمت 1",
+             "file": "audio/g11t-arabi2-d3-comp-p1.ogg",
+             "duration": 570
+            },
+            {
+             "id": "g11t-arabi2-d3-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع عربی، زبان قرآن ۲ — درس ۳: عجائب الأشجار — قسمت 2",
+             "file": "audio/g11t-arabi2-d3-comp-p2.ogg",
+             "duration": 556
             }
            ]
           }
@@ -6784,11 +7020,514 @@
            "description": "",
            "audios": [
             {
+             "id": "g11t-farsi2-d1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فارسی ۲ — درس ۱: نیکی",
+             "file": "audio/g11t-farsi2-d1-summary.ogg",
+             "duration": 466
+            },
+            {
+             "id": "g11t-farsi2-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فارسی ۲ — درس ۱: نیکی — قسمت 1",
+             "file": "audio/g11t-farsi2-d1-comp-p1.ogg",
+             "duration": 493
+            },
+            {
              "id": "g11t-farsi2-d1-comp-p2",
              "type": "comprehensive",
              "title": "درس جامع فارسی ۲ — درس ۱: نیکی — قسمت 2",
              "file": "audio/g11t-farsi2-d1-comp-p2.ogg",
              "duration": 493
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "g11-farsi2-d2",
+         "number": 2,
+         "title": "درس ۲: قاضی بُست",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11-farsi2-d2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-farsi2-d2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فارسی ۲ — درس ۲: قاضی بُست",
+             "file": "audio/g11t-farsi2-d2-summary.ogg",
+             "duration": 469
+            },
+            {
+             "id": "g11t-farsi2-d2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فارسی ۲ — درس ۲: قاضی بُست — قسمت 1",
+             "file": "audio/g11t-farsi2-d2-comp-p1.ogg",
+             "duration": 494
+            },
+            {
+             "id": "g11t-farsi2-d2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فارسی ۲ — درس ۲: قاضی بُست — قسمت 2",
+             "file": "audio/g11t-farsi2-d2-comp-p2.ogg",
+             "duration": 511
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "g11-farsi2-d4",
+         "number": 4,
+         "title": "درس ۴: درس آزاد (ادبیات بومی ۱)",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11-farsi2-d4-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-farsi2-d4-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فارسی ۲ — درس ۴: درس آزاد (ادبیات بومی ۱)",
+             "file": "audio/g11t-farsi2-d4-summary.ogg",
+             "duration": 458
+            },
+            {
+             "id": "g11t-farsi2-d4-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فارسی ۲ — درس ۴: درس آزاد (ادبیات بومی ۱) — قسمت 1",
+             "file": "audio/g11t-farsi2-d4-comp-p1.ogg",
+             "duration": 463
+            },
+            {
+             "id": "g11t-farsi2-d4-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فارسی ۲ — درس ۴: درس آزاد (ادبیات بومی ۱) — قسمت 2",
+             "file": "audio/g11t-farsi2-d4-comp-p2.ogg",
+             "duration": 503
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "g11-farsi2-d5",
+         "number": 5,
+         "title": "درس ۵: آغازگری تنها",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11-farsi2-d5-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-farsi2-d5-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فارسی ۲ — درس ۵: آغازگری تنها",
+             "file": "audio/g11t-farsi2-d5-summary.ogg",
+             "duration": 472
+            },
+            {
+             "id": "g11t-farsi2-d5-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فارسی ۲ — درس ۵: آغازگری تنها — قسمت 1",
+             "file": "audio/g11t-farsi2-d5-comp-p1.ogg",
+             "duration": 485
+            },
+            {
+             "id": "g11t-farsi2-d5-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فارسی ۲ — درس ۵: آغازگری تنها — قسمت 2",
+             "file": "audio/g11t-farsi2-d5-comp-p2.ogg",
+             "duration": 530
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "g11-farsi2-d6",
+         "number": 6,
+         "title": "درس ۶: پروردهٔ عشق",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11-farsi2-d6-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-farsi2-d6-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فارسی ۲ — درس ۶: پروردهٔ عشق",
+             "file": "audio/g11t-farsi2-d6-summary.ogg",
+             "duration": 453
+            },
+            {
+             "id": "g11t-farsi2-d6-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فارسی ۲ — درس ۶: پروردهٔ عشق — قسمت 1",
+             "file": "audio/g11t-farsi2-d6-comp-p1.ogg",
+             "duration": 569
+            },
+            {
+             "id": "g11t-farsi2-d6-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فارسی ۲ — درس ۶: پروردهٔ عشق — قسمت 2",
+             "file": "audio/g11t-farsi2-d6-comp-p2.ogg",
+             "duration": 503
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "g11s-zamin",
+       "title": "زمین‌شناسی",
+       "icon": "🪨",
+       "color": "#a16207",
+       "description": "زمین‌شناسی — یازدهم",
+       "chapters": [
+        {
+         "id": "g11s-zamin-ch1",
+         "number": 1,
+         "title": "فصل ۱: آفرینش کیهان و تکوین زمین",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11s-zamin-ch1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-zamin-ch1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع زمین‌شناسی — فصل ۱: آفرینش کیهان و تکوین زمین",
+             "file": "audio/g11t-zamin-ch1-summary.ogg",
+             "duration": 514
+            },
+            {
+             "id": "g11t-zamin-ch1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع زمین‌شناسی — فصل ۱: آفرینش کیهان و تکوین زمین — قسمت 1",
+             "file": "audio/g11t-zamin-ch1-comp-p1.ogg",
+             "duration": 520
+            },
+            {
+             "id": "g11t-zamin-ch1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع زمین‌شناسی — فصل ۱: آفرینش کیهان و تکوین زمین — قسمت 2",
+             "file": "audio/g11t-zamin-ch1-comp-p2.ogg",
+             "duration": 500
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "g11-mohit",
+       "title": "انسان و محیط زیست",
+       "icon": "🌍",
+       "color": "#22c55e",
+       "description": "انسان و محیط زیست — یازدهم",
+       "chapters": [
+        {
+         "id": "g11-mohit-d3",
+         "number": 3,
+         "title": "درس ۳: هوا نفس زندگی",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11-mohit-d3-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-mohit-d3-summary",
+             "type": "summary",
+             "title": "خلاصه سریع انسان و محیط زیست — درس ۳: هوا نفس زندگی",
+             "file": "audio/g11t-mohit-d3-summary.ogg",
+             "duration": 483
+            },
+            {
+             "id": "g11t-mohit-d3-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع انسان و محیط زیست — درس ۳: هوا نفس زندگی — قسمت 1",
+             "file": "audio/g11t-mohit-d3-comp-p1.ogg",
+             "duration": 500
+            },
+            {
+             "id": "g11t-mohit-d3-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع انسان و محیط زیست — درس ۳: هوا نفس زندگی — قسمت 2",
+             "file": "audio/g11t-mohit-d3-comp-p2.ogg",
+             "duration": 524
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "color": "#3b82f6",
+       "description": "Vision 2 — یازدهم",
+       "icon": "🔤",
+       "id": "g11-zaban2",
+       "title": "زبان انگلیسی ۲",
+       "chapters": [
+        {
+         "description": "",
+         "id": "g11-zaban2-l1",
+         "number": 1,
+         "title": "Lesson 1: Understanding People",
+         "sections": [
+          {
+           "id": "g11-zaban2-l1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-zaban2-l1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع زبان انگلیسی ۲ — Lesson 1: Understanding People",
+             "file": "audio/g11t-zaban2-l1-summary.ogg",
+             "duration": 423
+            },
+            {
+             "id": "g11t-zaban2-l1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع زبان انگلیسی ۲ — Lesson 1: Understanding People — قسمت 1",
+             "file": "audio/g11t-zaban2-l1-comp-p1.ogg",
+             "duration": 475
+            },
+            {
+             "id": "g11t-zaban2-l1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع زبان انگلیسی ۲ — Lesson 1: Understanding People — قسمت 2",
+             "file": "audio/g11t-zaban2-l1-comp-p2.ogg",
+             "duration": 478
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "g11e-riaziamar2",
+       "title": "ریاضی و آمار ۲",
+       "icon": "📊",
+       "color": "#f59e0b",
+       "description": "منطق و تابع و آمار — یازدهم انسانی",
+       "chapters": [
+        {
+         "id": "g11e-riaziamar2-ch1-d1",
+         "number": 1,
+         "title": "فصل ۱ درس ۱: گزاره‌ها و ترکیب گزاره‌ها",
+         "description": "",
+         "sections": [
+          {
+           "id": "g11e-riaziamar2-ch1-d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "g11t-ens11-riaziamar2-ch1-d1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع ریاضی و آمار ۲ — فصل ۱ درس ۱: گزاره‌ها و ترکیب گزاره‌ها",
+             "file": "audio/g11t-ens11-riaziamar2-ch1-d1-summary.ogg",
+             "duration": 416
+            },
+            {
+             "id": "g11t-ens11-riaziamar2-ch1-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۲ — فصل ۱ درس ۱: گزاره‌ها و ترکیب گزاره‌ها — قسمت 1",
+             "file": "audio/g11t-ens11-riaziamar2-ch1-d1-comp-p1.ogg",
+             "duration": 447
+            },
+            {
+             "id": "g11t-ens11-riaziamar2-ch1-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۲ — فصل ۱ درس ۱: گزاره‌ها و ترکیب گزاره‌ها — قسمت 2",
+             "file": "audio/g11t-ens11-riaziamar2-ch1-d1-comp-p2.ogg",
+             "duration": 471
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "g11e-riaziamar2-ch1-d2",
+         "number": 2,
+         "title": "فصل ۱ درس ۲: استدلال ریاضی",
+         "description": "بازنویسی به زبان ریاضی، قیاس استثنایی و مغالطه، عکس نقیض، یافتن خطا",
+         "sections": [
+          {
+           "id": "g11e-riaziamar2-ch1-d2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "بازنویسی به زبان ریاضی، قیاس استثنایی و مغالطه، عکس نقیض، یافتن خطا",
+           "audios": [
+            {
+             "id": "g11t-ens11-riaziamar2-ch1-d2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع ریاضی و آمار ۲ — فصل ۱ درس ۲: استدلال ریاضی",
+             "file": "audio/g11t-ens11-riaziamar2-ch1-d2-summary.ogg",
+             "duration": 458
+            },
+            {
+             "id": "g11t-ens11-riaziamar2-ch1-d2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۲ — فصل ۱ درس ۲: استدلال ریاضی — قسمت 1",
+             "file": "audio/g11t-ens11-riaziamar2-ch1-d2-comp-p1.ogg",
+             "duration": 477
+            },
+            {
+             "id": "g11t-ens11-riaziamar2-ch1-d2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع ریاضی و آمار ۲ — فصل ۱ درس ۲: استدلال ریاضی — قسمت 2",
+             "file": "audio/g11t-ens11-riaziamar2-ch1-d2-comp-p2.ogg",
+             "duration": 459
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "g11e-oloom2",
+       "title": "علوم و فنون ادبی ۲",
+       "icon": "🪶",
+       "color": "#a855f7",
+       "description": "تاریخ ادبیات و بلاغت — یازدهم انسانی",
+       "chapters": [
+        {
+         "id": "g11e-oloom2-d1",
+         "number": 1,
+         "title": "درس ۱: تاریخ ادبیات فارسی در قرن‌های هفتم، هشتم و نهم",
+         "description": "سبک عراقی، حمله مغول و تیمور، شاعران و نویسندگان هر قرن",
+         "sections": [
+          {
+           "id": "g11e-oloom2-d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "سبک عراقی، حمله مغول و تیمور، شاعران و نویسندگان هر قرن",
+           "audios": [
+            {
+             "id": "g11t-ens11-oloom2-d1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع علوم و فنون ادبی ۲ — درس ۱: تاریخ ادبیات فارسی در قرن‌های هفتم، هشتم و نهم",
+             "file": "audio/g11t-ens11-oloom2-d1-summary.ogg",
+             "duration": 458
+            },
+            {
+             "id": "g11t-ens11-oloom2-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع علوم و فنون ادبی ۲ — درس ۱: تاریخ ادبیات فارسی در قرن‌های هفتم، هشتم و نهم — قسمت 1",
+             "file": "audio/g11t-ens11-oloom2-d1-comp-p1.ogg",
+             "duration": 497
+            },
+            {
+             "id": "g11t-ens11-oloom2-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع علوم و فنون ادبی ۲ — درس ۱: تاریخ ادبیات فارسی در قرن‌های هفتم، هشتم و نهم — قسمت 2",
+             "file": "audio/g11t-ens11-oloom2-d1-comp-p2.ogg",
+             "duration": 498
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "g11e-oloom2-d2",
+         "number": 2,
+         "title": "درس ۲: پایه‌های آوایی",
+         "description": "نظم و موسیقی شعر، درنگ و ارکان عروضی، خوانش درست",
+         "sections": [
+          {
+           "id": "g11e-oloom2-d2-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "نظم و موسیقی شعر، درنگ و ارکان عروضی، خوانش درست",
+           "audios": [
+            {
+             "id": "g11t-ens11-oloom2-d2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع علوم و فنون ادبی ۲ — درس ۲: پایه‌های آوایی",
+             "file": "audio/g11t-ens11-oloom2-d2-summary.ogg",
+             "duration": 458
+            },
+            {
+             "id": "g11t-ens11-oloom2-d2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع علوم و فنون ادبی ۲ — درس ۲: پایه‌های آوایی — قسمت 1",
+             "file": "audio/g11t-ens11-oloom2-d2-comp-p1.ogg",
+             "duration": 519
+            },
+            {
+             "id": "g11t-ens11-oloom2-d2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع علوم و فنون ادبی ۲ — درس ۲: پایه‌های آوایی — قسمت 2",
+             "file": "audio/g11t-ens11-oloom2-d2-comp-p2.ogg",
+             "duration": 516
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "g11e-oloom2-d3",
+         "number": 3,
+         "title": "درس ۳: تشبیه",
+         "description": "چهار رکن تشبیه، گسترده و فشرده بلیغ، اضافی و غیراضافی",
+         "sections": [
+          {
+           "id": "g11e-oloom2-d3-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "چهار رکن تشبیه، گسترده و فشرده بلیغ، اضافی و غیراضافی",
+           "audios": [
+            {
+             "id": "g11t-ens11-oloom2-d3-summary",
+             "type": "summary",
+             "title": "خلاصه سریع علوم و فنون ادبی ۲ — درس ۳: تشبیه",
+             "file": "audio/g11t-ens11-oloom2-d3-summary.ogg",
+             "duration": 473
+            },
+            {
+             "id": "g11t-ens11-oloom2-d3-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع علوم و فنون ادبی ۲ — درس ۳: تشبیه — قسمت 1",
+             "file": "audio/g11t-ens11-oloom2-d3-comp-p1.ogg",
+             "duration": 468
+            },
+            {
+             "id": "g11t-ens11-oloom2-d3-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع علوم و فنون ادبی ۲ — درس ۳: تشبیه — قسمت 2",
+             "file": "audio/g11t-ens11-oloom2-d3-comp-p2.ogg",
+             "duration": 566
             }
            ]
           }
