@@ -662,6 +662,13 @@
              "title": "درس جامع درس دوم — مکه مکرمه و مدینه منوره — قسمت 2",
              "file": "audio/ch2-arabi-comp-p2.ogg",
              "duration": 649
+            },
+            {
+             "id": "shab-arabi-1-frequent-questions",
+             "type": "shab",
+             "title": "شب امتحانی عربی ۱ — سؤال‌های پرتکرار",
+             "file": "audio/shab-arabi-1-frequent-questions.ogg",
+             "duration": 3715
             }
            ]
           }
@@ -6942,11 +6949,25 @@
            "description": "",
            "audios": [
             {
+             "id": "g11t-dini2-d4-summary",
+             "type": "summary",
+             "title": "خلاصه سریع دین و زندگی ۲ — درس ۴: مسئولیت‌های پیامبر",
+             "file": "audio/g11t-dini2-d4-summary.ogg",
+             "duration": 575
+            },
+            {
              "id": "g11t-dini2-d4-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع دین و زندگی ۲ — درس ۴: مسئولیت‌های پیامبر — قسمت 1",
              "file": "audio/g11t-dini2-d4-comp-p1.ogg",
-             "duration": 473
+             "duration": 520
+            },
+            {
+             "id": "g11t-dini2-d4-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع دین و زندگی ۲ — درس ۴: مسئولیت‌های پیامبر — قسمت 2",
+             "file": "audio/g11t-dini2-d4-comp-p2.ogg",
+             "duration": 545
             }
            ]
           }
@@ -6976,7 +6997,14 @@
              "type": "comprehensive",
              "title": "درس جامع دین و زندگی ۲ — درس ۵: امامت، تداوم رسالت — قسمت 1",
              "file": "audio/g11t-dini2-d5-comp-p1.ogg",
-             "duration": 450
+             "duration": 516
+            },
+            {
+             "id": "g11t-dini2-d5-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع دین و زندگی ۲ — درس ۵: امامت، تداوم رسالت — قسمت 2",
+             "file": "audio/g11t-dini2-d5-comp-p2.ogg",
+             "duration": 509
             }
            ]
           }
@@ -7203,6 +7231,20 @@
              "title": "خلاصه سریع فارسی ۲ — درس ۳: در امواج سند",
              "file": "audio/g11t-farsi2-d3-summary.ogg",
              "duration": 472
+            },
+            {
+             "id": "g11t-farsi2-d3-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فارسی ۲ — درس ۳: در امواج سند — قسمت 1",
+             "file": "audio/g11t-farsi2-d3-comp-p1.ogg",
+             "duration": 547
+            },
+            {
+             "id": "g11t-farsi2-d3-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فارسی ۲ — درس ۳: در امواج سند — قسمت 2",
+             "file": "audio/g11t-farsi2-d3-comp-p2.ogg",
+             "duration": 549
             }
            ]
           }
@@ -7830,11 +7872,25 @@
            "description": "سؤال‌های بنیادی، دو مرتبه تفکر، واژه فلسفه و ویژگی‌های آن",
            "audios": [
             {
+             "id": "g11t-ens11-falsafe1-d1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فلسفه ۱ — درس ۱: چیستی فلسفه",
+             "file": "audio/g11t-ens11-falsafe1-d1-summary.ogg",
+             "duration": 589
+            },
+            {
+             "id": "g11t-ens11-falsafe1-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فلسفه ۱ — درس ۱: چیستی فلسفه — قسمت 1",
+             "file": "audio/g11t-ens11-falsafe1-d1-comp-p1.ogg",
+             "duration": 539
+            },
+            {
              "id": "g11t-ens11-falsafe1-d1-comp-p2",
              "type": "comprehensive",
              "title": "درس جامع فلسفه ۱ — درس ۱: چیستی فلسفه — قسمت 2",
              "file": "audio/g11t-ens11-falsafe1-d1-comp-p2.ogg",
-             "duration": 482
+             "duration": 585
             }
            ]
           }
@@ -7853,11 +7909,25 @@
            "description": "هستی‌شناسی و معرفت‌شناسی، فلسفه‌های مضاف و اصالت فرد و جامعه",
            "audios": [
             {
+             "id": "g11t-ens11-falsafe1-d2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فلسفه ۱ — درس ۲: ریشه و شاخه‌های فلسفه",
+             "file": "audio/g11t-ens11-falsafe1-d2-summary.ogg",
+             "duration": 583
+            },
+            {
              "id": "g11t-ens11-falsafe1-d2-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع فلسفه ۱ — درس ۲: ریشه و شاخه‌های فلسفه — قسمت 1",
              "file": "audio/g11t-ens11-falsafe1-d2-comp-p1.ogg",
-             "duration": 506
+             "duration": 561
+            },
+            {
+             "id": "g11t-ens11-falsafe1-d2-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فلسفه ۱ — درس ۲: ریشه و شاخه‌های فلسفه — قسمت 2",
+             "file": "audio/g11t-ens11-falsafe1-d2-comp-p2.ogg",
+             "duration": 584
             }
            ]
           }
@@ -7896,7 +7966,14 @@
              "type": "comprehensive",
              "title": "درس جامع جغرافیا ۲ — درس ۱: معنا و مفهوم ناحیه — قسمت 1",
              "file": "audio/g11t-ens11-joghrafia2-d1-comp-p1.ogg",
-             "duration": 473
+             "duration": 575
+            },
+            {
+             "id": "g11t-ens11-joghrafia2-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع جغرافیا ۲ — درس ۱: معنا و مفهوم ناحیه — قسمت 2",
+             "file": "audio/g11t-ens11-joghrafia2-d1-comp-p2.ogg",
+             "duration": 568
             }
            ]
           }
@@ -7912,6 +7989,36 @@
        "description": "از بعثت تا صفویه — یازدهم انسانی",
        "chapters": [
         {
+         "id": "g11e-tarikh2-d1",
+         "number": 1,
+         "title": "درس ۱: منابع پژوهش در تاریخ اسلام و ایران دوران اسلامی",
+         "description": "منابع غیرنوشتاری و نوشتاری، گونه‌های کتاب‌های تاریخی",
+         "sections": [
+          {
+           "id": "g11e-tarikh2-d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "منابع غیرنوشتاری و نوشتاری، گونه‌های کتاب‌های تاریخی",
+           "audios": [
+            {
+             "id": "g11t-ens11-tarikh2-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع تاریخ ۲ — درس ۱: منابع پژوهش در تاریخ اسلام و ایران دوران اسلامی — قسمت 1",
+             "file": "audio/g11t-ens11-tarikh2-d1-comp-p1.ogg",
+             "duration": 597
+            },
+            {
+             "id": "g11t-ens11-tarikh2-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع تاریخ ۲ — درس ۱: منابع پژوهش در تاریخ اسلام و ایران دوران اسلامی — قسمت 2",
+             "file": "audio/g11t-ens11-tarikh2-d1-comp-p2.ogg",
+             "duration": 599
+            }
+           ]
+          }
+         ]
+        },
+        {
          "id": "g11e-tarikh2-d2",
          "number": 2,
          "title": "درس ۲: روش پژوهش در تاریخ؛ بررسی و سنجش اعتبار شواهد و مدارک",
@@ -7924,11 +8031,149 @@
            "description": "نقد راوی و گزارش، معیارهای اعتبارسنجی، روش‌های تاریخ‌نگاری",
            "audios": [
             {
+             "id": "g11t-ens11-tarikh2-d2-summary",
+             "type": "summary",
+             "title": "خلاصه سریع تاریخ ۲ — درس ۲: روش پژوهش در تاریخ؛ بررسی و سنجش اعتبار شواهد و مدارک",
+             "file": "audio/g11t-ens11-tarikh2-d2-summary.ogg",
+             "duration": 582
+            },
+            {
+             "id": "g11t-ens11-tarikh2-d2-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع تاریخ ۲ — درس ۲: روش پژوهش در تاریخ؛ بررسی و سنجش اعتبار شواهد و مدارک — قسمت 1",
+             "file": "audio/g11t-ens11-tarikh2-d2-comp-p1.ogg",
+             "duration": 560
+            },
+            {
              "id": "g11t-ens11-tarikh2-d2-comp-p2",
              "type": "comprehensive",
              "title": "درس جامع تاریخ ۲ — درس ۲: روش پژوهش در تاریخ؛ بررسی و سنجش اعتبار شواهد و مدارک — قسمت 2",
              "file": "audio/g11t-ens11-tarikh2-d2-comp-p2.ogg",
-             "duration": 504
+             "duration": 582
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "g11e-jamee2",
+       "title": "جامعه‌شناسی ۲",
+       "icon": "🌐",
+       "color": "#06b6d4",
+       "description": "فرهنگ جهانی — یازدهم انسانی",
+       "chapters": [
+        {
+         "id": "g11e-jamee2-d1",
+         "number": 1,
+         "title": "درس ۱: جهان فرهنگی",
+         "description": "پرسش‌های بنیادی، جهان ذهنی و فرهنگی و تکوینی، سه دیدگاه تعامل",
+         "sections": [
+          {
+           "id": "g11e-jamee2-d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "پرسش‌های بنیادی، جهان ذهنی و فرهنگی و تکوینی، سه دیدگاه تعامل",
+           "audios": [
+            {
+             "id": "g11t-ens11-jamee2-d1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع جامعه‌شناسی ۲ — درس ۱: جهان فرهنگی",
+             "file": "audio/g11t-ens11-jamee2-d1-summary.ogg",
+             "duration": 574
+            },
+            {
+             "id": "g11t-ens11-jamee2-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع جامعه‌شناسی ۲ — درس ۱: جهان فرهنگی — قسمت 1",
+             "file": "audio/g11t-ens11-jamee2-d1-comp-p1.ogg",
+             "duration": 552
+            },
+            {
+             "id": "g11t-ens11-jamee2-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع جامعه‌شناسی ۲ — درس ۱: جهان فرهنگی — قسمت 2",
+             "file": "audio/g11t-ens11-jamee2-d1-comp-p2.ogg",
+             "duration": 587
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "g11e-ravan",
+       "title": "روان‌شناسی",
+       "icon": "🧠",
+       "color": "#ec4899",
+       "description": "روان‌شناسی — یازدهم انسانی",
+       "chapters": [
+        {
+         "id": "g11e-ravan-d1",
+         "number": 1,
+         "title": "درس ۱: روان‌شناسی: تعریف و روش مورد مطالعه",
+         "description": "منابع معرفت، روش علمی، رفتار و شناخت و روش‌های جمع‌آوری اطلاعات",
+         "sections": [
+          {
+           "id": "g11e-ravan-d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "منابع معرفت، روش علمی، رفتار و شناخت و روش‌های جمع‌آوری اطلاعات",
+           "audios": [
+            {
+             "id": "g11t-ens11-ravan-d1-summary",
+             "type": "summary",
+             "title": "خلاصه سریع روان‌شناسی — درس ۱: روان‌شناسی: تعریف و روش مورد مطالعه",
+             "file": "audio/g11t-ens11-ravan-d1-summary.ogg",
+             "duration": 597
+            },
+            {
+             "id": "g11t-ens11-ravan-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع روان‌شناسی — درس ۱: روان‌شناسی: تعریف و روش مورد مطالعه — قسمت 1",
+             "file": "audio/g11t-ens11-ravan-d1-comp-p1.ogg",
+             "duration": 573
+            },
+            {
+             "id": "g11t-ens11-ravan-d1-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع روان‌شناسی — درس ۱: روان‌شناسی: تعریف و روش مورد مطالعه — قسمت 2",
+             "file": "audio/g11t-ens11-ravan-d1-comp-p2.ogg",
+             "duration": 591
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "g11e-arabi2",
+       "title": "عربی، زبان قرآن ۲ انسانی",
+       "icon": "📖",
+       "color": "#f59e0b",
+       "description": "عربی انسانی — یازدهم",
+       "chapters": [
+        {
+         "id": "g11e-arabi2-d1",
+         "number": 1,
+         "title": "درس ۱: مَواعِظُ قَيِّمَةٌ",
+         "description": "پندهای لقمان، اسم تفضیل و اسم مکان",
+         "sections": [
+          {
+           "id": "g11e-arabi2-d1-s1",
+           "number": 1,
+           "title": "خلاصه و جامع",
+           "description": "پندهای لقمان، اسم تفضیل و اسم مکان",
+           "audios": [
+            {
+             "id": "g11t-ens11-arabi2-d1-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع عربی، زبان قرآن ۲ انسانی — درس ۱: مَواعِظُ قَيِّمَةٌ — قسمت 1",
+             "file": "audio/g11t-ens11-arabi2-d1-comp-p1.ogg",
+             "duration": 584
             }
            ]
           }

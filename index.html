@@ -3398,12 +3398,26 @@ window.__darsStreak={state:function(){return JSON.parse(JSON.stringify(st))},qua
    </div>
    </div>
    <div id="shabFlashPanel" hidden>
-   <div class="shab-sec">📝 فلش‌کارت‌های دینی</div>
+   <div class="shab-sec" id="shabFlashTitle">📝 فلش‌کارت‌های دینی</div>
    <div class="shab-tabs" id="shabTabs"></div>
    <div class="shab-phase"><span id="shabPh1">۱ · یادگیری</span><span id="shabPh2">۲ · سنجش خودم</span></div>
    <div class="shab-prog"><i id="shabProgFill"></i></div>
    <div class="shab-meta"><span id="shabCount"></span><span id="shabWrong"></span></div>
    <div id="shabStage"></div>
+   </div>
+  </div>
+  <div id="shabArabi">
+   <div class="shab-sec">عربی، زبان قرآن ۳ · شب امتحانی</div>
+   <div class="shab-menu">
+    <button class="shab-menu-card" id="shabMenuFlashArabi" type="button"><span class="sm-ic">📝</span><span><b>فلش‌کارت‌ها</b><small>واژه‌ها، قواعد و سؤال‌های پرتکرار · فازبه‌فاز</small></span><span class="sm-go">‹</span></button>
+    <button class="shab-menu-card" id="shabMenuVoicesArabi" type="button"><span class="sm-ic">🎧</span><span><b>ویس‌های شب امتحانی</b><small>سؤال‌های پرتکرار و نکته‌های ترم اول</small></span><span class="sm-go">‹</span></button>
+   </div>
+   <div id="shabVoicesPanelArabi" hidden>
+   <div class="shab-sec">🎧 ویس‌های شب امتحانی عربی</div>
+   <div class="shab-voices">
+    <button class="shab-voice" type="button" data-shab-voice="shab-arabi-1-frequent-questions" style="width:100%;text-align:right;font:inherit;color:inherit;cursor:pointer"><span class="sv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg></span><span><b>سؤال‌های پرتکرار</b><small id="shabArabiDur1">۶۱ دقیقه و ۵۵ ثانیه · از نمونه‌سؤال‌های ترم اول، از صفر با توضیح «چرا این‌طوری»</small></span></button>
+    <button class="shab-voice" type="button" id="shabArabiVoice2" disabled data-shab-voice="shab-arabi-2-frequent-notes" style="width:100%;text-align:right;font:inherit;color:inherit;cursor:default;opacity:.55"><span class="sv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg></span><span><b>نکته‌های پرتکرار ترم اول</b><small id="shabArabiDur2">به‌زودی · کامل و جامع، هر اصطلاح همون‌جا توضیح داده می‌شه</small></span></button>
+   </div>
    </div>
   </div>
  </div>
@@ -3428,7 +3442,7 @@ var SAMPLE=[
 var SUBJECTS=[
  {id:"dini",title:"دین و زندگی ۳",sub:"امتحان ۵ دی · فلش‌کارت و ویس شب امتحانی",chip:"۵ دی",on:true},
  {id:"farsi",title:"فارسی ۳",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"},
- {id:"arabi",title:"عربی ۳",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"},
+ {id:"arabi",title:"عربی ۳",sub:"فلش‌کارت و ویس شب امتحانی",chip:"آماده",on:true},
  {id:"zaban",title:"زبان انگلیسی ۳",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"},
  {id:"hesaban",title:"حسابان ۲",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"},
  {id:"hendese",title:"هندسه ۳",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"},
@@ -3438,12 +3452,16 @@ var SUBJECTS=[
  {id:"salamat",title:"سلامت و بهداشت",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"},
  {id:"hoviyat",title:"هویت اجتماعی",sub:"شب امتحانی به‌زودی",chip:"به‌زودی"}
 ];
-var CATS=["همه","آیه‌ها","نکته‌ها","پرتکرار"];
+var CATS_BY={dini:["همه","آیه‌ها","نکته‌ها","پرتکرار"],arabi:["همه","واژه‌ها","قواعد","پرتکرار"]};
+var CATS=CATS_BY.dini;
+var cardsBy={dini:null,arabi:null};
+var curSubject="dini";
 var cards=(window.__SHAB_CARDS&&window.__SHAB_CARDS.length)?window.__SHAB_CARDS:SAMPLE;
 var KEY="dars-shabemtehan-v1";
 var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 var state={cat:"همه",phase:1,queue:[],idx:0,flipped:false,wrong:{},done:0,total:0,finished:false};
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({wrong:Object.keys(state.wrong),cat:state.cat}))}catch(e){}}
+function persist(){try{localStorage.setItem(KEY+"-"+curSubject,JSON.stringify({wrong:Object.keys(state.wrong),cat:state.cat}))}catch(e){}}
+function setSubject(id){curSubject=id;CATS=CATS_BY[id]||CATS_BY.dini;cards=(cardsBy[id]&&cardsBy[id].length)?cardsBy[id]:SAMPLE;try{saved=JSON.parse(localStorage.getItem(KEY+"-"+id)||(id==="dini"?localStorage.getItem(KEY):null)||"{}")}catch(e){saved={}}state.cat="همه";var ft=document.getElementById("shabFlashTitle");if(ft)ft.textContent=id==="arabi"?"📝 فلش‌کارت‌های عربی":"📝 فلش‌کارت‌های دینی";reset(1)}
 function pool(){return cards.filter(function(c){return state.cat==="همه"||c.cat===state.cat})}
 function reset(phase){
  state.phase=phase||1;state.queue=pool().slice();state.idx=0;state.flipped=false;state.done=0;state.total=state.queue.length;state.finished=false;
@@ -3457,7 +3475,8 @@ function renderSubjects(){
   return '<button class="shab-subj'+(s.on?" active":"")+'" data-sid="'+s.id+'"'+(s.on?"":" disabled")+'>'+
    '<span><b>'+esc(s.title)+'</b><small>'+esc(s.sub)+'</small></span><span class="sj-chip">'+esc(s.chip)+'</span></button>';
  }).join("");
- box.querySelectorAll("[data-sid='dini']").forEach(function(b){b.addEventListener("click",function(){haptic();document.getElementById("shabDini").scrollIntoView({behavior:"smooth",block:"start"})})});
+ box.querySelectorAll("[data-sid='dini']").forEach(function(b){b.addEventListener("click",function(){haptic();setSubject("dini");document.getElementById("shabDini").scrollIntoView({behavior:"smooth",block:"start"})})});
+ box.querySelectorAll("[data-sid='arabi']").forEach(function(b){b.addEventListener("click",function(){haptic();setSubject("arabi");document.getElementById("shabArabi").scrollIntoView({behavior:"smooth",block:"start"})})});
 }
 function renderTabs(){
  var box=document.getElementById("shabTabs");
@@ -3565,10 +3584,10 @@ function init(){
  if(list&&window.MutationObserver){new MutationObserver(function(){injectEntry()}).observe(list,{childList:true})}
  injectEntry();
  /* داده واقعی کارت‌ها اگر فایلش باشد، بدون تغییر کد جایگزین نمونه می‌شود */
- try{fetch("shab-dini.json?v="+(typeof APP_VERSION!=="undefined"?APP_VERSION:"1")).then(function(r){return r.ok?r.json():null}).then(function(d){
-   var arr=d&&(d.cards||d);if(arr&&arr.length){cards=arr;reset(1)}
- }).catch(function(){})}catch(e){}
- window.__shab={open:openShab,close:closeShab,setCards:function(a){if(a&&a.length){cards=a;reset(1)}},state:function(){return{phase:state.phase,cat:state.cat,total:state.total,done:state.done,wrong:Object.keys(state.wrong)}}};
+ ["dini","arabi"].forEach(function(sid){try{fetch("shab-"+sid+".json?v="+(typeof APP_VERSION!=="undefined"?APP_VERSION:"1")).then(function(r){return r.ok?r.json():null}).then(function(d){
+   var arr=d&&(d.cards||d);if(arr&&arr.length){cardsBy[sid]=arr;if(curSubject===sid){cards=arr;reset(1)}}
+ }).catch(function(){})}catch(e){}});
+ window.__shab={open:openShab,close:closeShab,setSubject:setSubject,setCards:function(a){if(a&&a.length){cards=a;reset(1)}},state:function(){return{phase:state.phase,cat:state.cat,total:state.total,done:state.done,wrong:Object.keys(state.wrong)}}};
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
@@ -3693,6 +3712,8 @@ function closePanel(silent){
 document.addEventListener("click",function(e){
  var f=e.target.closest&&e.target.closest("#shabMenuFlash");
  var v=e.target.closest&&e.target.closest("#shabMenuVoices");
+ var fa2=e.target.closest&&e.target.closest("#shabMenuFlashArabi");
+ var va2=e.target.closest&&e.target.closest("#shabMenuVoicesArabi");
  var b=e.target.closest&&e.target.closest("#shabFullBack");
  var sv=e.target.closest&&e.target.closest("[data-shab-voice]");
  if(sv){
@@ -3708,8 +3729,10 @@ document.addEventListener("click",function(e){
    },900);
   }
  }
- else if(f){e.preventDefault();openPanel("shabFlashPanel","📝 فلش‌کارت‌های دینی")}
- else if(v){e.preventDefault();openPanel("shabVoicesPanel","🎧 ویس‌های شب امتحانی")}
+ else if(f){e.preventDefault();if(window.__shab&&window.__shab.setSubject)window.__shab.setSubject("dini");openPanel("shabFlashPanel","📝 فلش‌کارت‌های دینی")}
+ else if(v){e.preventDefault();openPanel("shabVoicesPanel","🎧 ویس‌های شب امتحانی دینی")}
+ else if(fa2){e.preventDefault();if(window.__shab&&window.__shab.setSubject)window.__shab.setSubject("arabi");openPanel("shabFlashPanel","📝 فلش‌کارت‌های عربی")}
+ else if(va2){e.preventDefault();openPanel("shabVoicesPanelArabi","🎧 ویس‌های شب امتحانی عربی")}
  else if(b){e.preventDefault();closePanel(false)}
 });
 window.__shabFull={open:openPanel,close:function(){closePanel(false)}};
