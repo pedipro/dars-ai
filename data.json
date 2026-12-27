@@ -669,6 +669,13 @@
              "title": "شب امتحانی عربی ۱ — سؤال‌های پرتکرار",
              "file": "audio/shab-arabi-1-frequent-questions.ogg",
              "duration": 3715
+            },
+            {
+             "id": "shab-arabi-2-frequent-notes",
+             "type": "shab",
+             "title": "شب امتحانی عربی ۲ — نکته‌های پرتکرار ترم اول",
+             "file": "audio/shab-arabi-2-frequent-notes.ogg",
+             "duration": 3499
             }
            ]
           }
