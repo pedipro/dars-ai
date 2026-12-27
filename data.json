@@ -506,6 +506,20 @@
              "title": "درس جامع فصل ۲ — الکتروشیمی — قسمت 2",
              "file": "audio/ch2-shimi-comp-p2.ogg",
              "duration": 556
+            },
+            {
+             "id": "shab-shimi-1-frequent-questions",
+             "type": "shab",
+             "title": "شب امتحانی شیمی ۳ ۱ — سؤال‌های پرتکرار",
+             "file": "audio/shab-shimi-1-frequent-questions.ogg",
+             "duration": 2394
+            },
+            {
+             "id": "shab-shimi-2-frequent-notes",
+             "type": "shab",
+             "title": "شب امتحانی شیمی ۳ ۲ — نکته‌های پرتکرار ترم اول",
+             "file": "audio/shab-shimi-2-frequent-notes.ogg",
+             "duration": 2192
             }
            ]
           }
