@@ -1149,6 +1149,20 @@
              "title": "درس جامع درس پنجم — هویت — قسمت 2",
              "file": "audio/ch5-hoviyat-comp-p2.ogg",
              "duration": 560
+            },
+            {
+             "id": "shab-hoviyat-1-frequent-questions",
+             "type": "shab",
+             "title": "شب امتحانی هویت اجتماعی ۱ — سؤال‌های پرتکرار",
+             "file": "audio/shab-hoviyat-1-frequent-questions.ogg",
+             "duration": 2639
+            },
+            {
+             "id": "shab-hoviyat-2-frequent-notes",
+             "type": "shab",
+             "title": "شب امتحانی هویت اجتماعی ۲ — نکته‌های پرتکرار ترم اول",
+             "file": "audio/shab-hoviyat-2-frequent-notes.ogg",
+             "duration": 2615
             }
            ]
           }
