@@ -1178,7 +1178,22 @@
            "number": 1,
            "title": "شب امتحانی ترم اول",
            "description": "هویت و سبک زندگی، شیوه‌های ارتباط با جنس مکمل",
-           "audios": []
+           "audios": [
+            {
+             "id": "shab-modiriyat-1-frequent-questions",
+             "type": "shab",
+             "title": "شب امتحانی مدیریت خانواده ۱ — سؤال‌های پرتکرار",
+             "file": "audio/shab-modiriyat-1-frequent-questions.ogg",
+             "duration": 2622
+            },
+            {
+             "id": "shab-modiriyat-2-frequent-notes",
+             "type": "shab",
+             "title": "شب امتحانی مدیریت خانواده ۲ — نکته‌های پرتکرار ترم اول",
+             "file": "audio/shab-modiriyat-2-frequent-notes.ogg",
+             "duration": 2512
+            }
+           ]
           }
          ]
         },
