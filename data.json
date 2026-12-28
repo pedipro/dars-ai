@@ -230,6 +230,20 @@
              "title": "درس جامع فصل ۲ هندسه — مقاطع مخروطی و دایره — قسمت 2",
              "file": "audio/ch2-hendese-comp-p2.ogg",
              "duration": 610
+            },
+            {
+             "id": "shab-hendese-1-frequent-questions",
+             "type": "shab",
+             "title": "شب امتحانی هندسه ۳ ۱ — سؤال‌های پرتکرار",
+             "file": "audio/shab-hendese-1-frequent-questions.ogg",
+             "duration": 2461
+            },
+            {
+             "id": "shab-hendese-2-frequent-notes",
+             "type": "shab",
+             "title": "شب امتحانی هندسه ۳ ۲ — نکته‌های پرتکرار ترم اول",
+             "file": "audio/shab-hendese-2-frequent-notes.ogg",
+             "duration": 2546
             }
            ]
           }
