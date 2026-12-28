@@ -1911,11 +1911,11 @@ setTimeout(reveal,2800);})();
     <p id="plGuardText">یه لحظه صبر کن، عضویتت تو کانال <b>@pedilearn</b> بررسی می‌شه.</p>
     <div id="plGuardActions" hidden>
       <div class="pl-guard-steps" aria-hidden="true">
-        <div class="pl-guard-step" id="plGuardStep1"><b>۱</b>عضو کانال شو</div>
+        <div class="pl-guard-step" id="plGuardStep1"><b>۱</b>درخواست عضویت بفرست</div>
         <div class="pl-guard-step" id="plGuardStep2"><b>۲</b>بررسی کن</div>
         <div class="pl-guard-step"><b>۳</b>درس‌ها بازن</div>
       </div>
-      <button type="button" class="pl-guard-btn pl-guard-main" id="plGuardJoin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>عضویت در کانال PediLearn</button>
+      <button type="button" class="pl-guard-btn pl-guard-main" id="plGuardJoin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>درخواست عضویت PediLearn</button>
       <button type="button" class="pl-guard-btn pl-guard-ghost" id="plGuardVerify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>عضو شدم، بررسی کن</button>
       <div class="pl-guard-note">بعد از بررسی، بات دکمه‌ی باز کردن درس‌ها رو برات می‌فرسته؛ از همون دکمه وارد شو.</div>
       <div class="pl-guard-chips"><span>شب امتحانی</span><span>فلش‌کارت</span><span>درس صوتی</span></div>
@@ -4331,9 +4331,9 @@ body.pl-g11.pl-track-ensani .course-card[data-id^="g11s-"]{display:none!importan
   }
   function openTg(url){var t=tg();if(t&&t.openTelegramLink)t.openTelegramLink(url);else window.open(url,"_blank");}
   document.getElementById("plGuardJoin").addEventListener("click",function(){
-    openTg("https://t.me/pedilearn");
+    openTg("https://t.me/+lAww4-f_sHdjNmZk");
     setTimeout(function(){if(!window.__pedilearnGuard.verified)
-      lock("عضو شدی؟ حالا بررسی کن","اگه عضو کانال <b>@pedilearn</b> شدی، روی «عضو شدم، بررسی کن» بزن تا زنده بررسی بشه و درس‌ها باز بشن.",2);},600);
+      lock("عضو شدی؟ حالا بررسی کن","اگه درخواستت تأیید شده، روی «بررسی کن» بزن تا درس‌ها باز بشن.",2);},600);
   });
   document.getElementById("plGuardVerify").addEventListener("click",function(){
     /* pedilearn-guardfix-v2: force=1 -> Worker bypasses cache and retries
