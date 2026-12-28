@@ -329,6 +329,20 @@
              "title": "درس جامع فصل 2 — معرفی گراف — قسمت 2",
              "file": "audio/ch2-gosaste-comp-p2.ogg",
              "duration": 520
+            },
+            {
+             "id": "shab-gosaste-1-frequent-questions",
+             "type": "shab",
+             "title": "شب امتحانی ریاضیات گسسته ۱ — سؤال‌های پرتکرار",
+             "file": "audio/shab-gosaste-1-frequent-questions.ogg",
+             "duration": 2441
+            },
+            {
+             "id": "shab-gosaste-2-frequent-notes",
+             "type": "shab",
+             "title": "شب امتحانی ریاضیات گسسته ۲ — نکته‌های پرتکرار ترم اول",
+             "file": "audio/shab-gosaste-2-frequent-notes.ogg",
+             "duration": 2590
             }
            ]
           }
