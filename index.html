@@ -3546,6 +3546,34 @@ window.__darsStreak={state:function(){return JSON.parse(JSON.stringify(st))},qua
    </div>
    </div>
   </div>
+  <div id="shabNegaresh">
+   <div class="shab-sec">نگارش ۳ · شب امتحانی</div>
+   <div class="shab-menu">
+    <button class="shab-menu-card" id="shabMenuFlashNegaresh" type="button"><span class="sm-ic">📝</span><span><b>فلش‌کارت‌ها</b><small>۲۵۲ کارت · فازبه‌فاز</small></span><span class="sm-go">‹</span></button>
+    <button class="shab-menu-card" id="shabMenuVoicesNegaresh" type="button"><span class="sm-ic">🎧</span><span><b>ویس‌های شب امتحانی</b><small>سؤال‌های پرتکرار و نکته‌های ترم اول</small></span><span class="sm-go">‹</span></button>
+   </div>
+   <div id="shabVoicesPanelNegaresh" hidden>
+   <div class="shab-sec">🎧 ویس‌های شب امتحانی نگارش ۳</div>
+   <div class="shab-voices">
+    <button class="shab-voice" type="button" id="shabNegareshVoice1" disabled data-shab-voice="shab-negaresh-1-frequent-questions" style="width:100%;text-align:right;font:inherit;color:inherit;cursor:default;opacity:.55"><span class="sv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg></span><span><b>سؤال‌های پرتکرار</b><small id="shabNegareshDur1">به‌زودی · از نمونه‌سؤال‌های ترم اول، از صفر با توضیح «چرا این‌طوری»</small></span></button>
+    <button class="shab-voice" type="button" id="shabNegareshVoice2" disabled data-shab-voice="shab-negaresh-2-frequent-notes" style="width:100%;text-align:right;font:inherit;color:inherit;cursor:default;opacity:.55"><span class="sv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg></span><span><b>نکته‌های پرتکرار ترم اول</b><small id="shabNegareshDur2">به‌زودی · کامل و جامع، هر اصطلاح همون‌جا توضیح داده می‌شه</small></span></button>
+   </div>
+   </div>
+  </div>
+  <div id="shabModiriyat">
+   <div class="shab-sec">مدیریت خانواده · شب امتحانی</div>
+   <div class="shab-menu">
+    <button class="shab-menu-card" id="shabMenuFlashModiriyat" type="button"><span class="sm-ic">📝</span><span><b>فلش‌کارت‌ها</b><small>۲۵۲ کارت · فازبه‌فاز</small></span><span class="sm-go">‹</span></button>
+    <button class="shab-menu-card" id="shabMenuVoicesModiriyat" type="button"><span class="sm-ic">🎧</span><span><b>ویس‌های شب امتحانی</b><small>سؤال‌های پرتکرار و نکته‌های ترم اول</small></span><span class="sm-go">‹</span></button>
+   </div>
+   <div id="shabVoicesPanelModiriyat" hidden>
+   <div class="shab-sec">🎧 ویس‌های شب امتحانی مدیریت خانواده</div>
+   <div class="shab-voices">
+    <button class="shab-voice" type="button" id="shabModiriyatVoice1" disabled data-shab-voice="shab-modiriyat-1-frequent-questions" style="width:100%;text-align:right;font:inherit;color:inherit;cursor:default;opacity:.55"><span class="sv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg></span><span><b>سؤال‌های پرتکرار</b><small id="shabModiriyatDur1">به‌زودی · از نمونه‌سؤال‌های ترم اول، از صفر با توضیح «چرا این‌طوری»</small></span></button>
+    <button class="shab-voice" type="button" id="shabModiriyatVoice2" disabled data-shab-voice="shab-modiriyat-2-frequent-notes" style="width:100%;text-align:right;font:inherit;color:inherit;cursor:default;opacity:.55"><span class="sv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg></span><span><b>نکته‌های پرتکرار ترم اول</b><small id="shabModiriyatDur2">به‌زودی · کامل و جامع، هر اصطلاح همون‌جا توضیح داده می‌شه</small></span></button>
+   </div>
+   </div>
+  </div>
  </div>
 </div>
 <script id="dars-shabemtehan-v1-js">
@@ -3570,24 +3598,26 @@ var SUBJECTS=[
  {id:"arabi",title:"عربی ۳",sub:"امتحان ۷ دی · فلش‌کارت و ویس شب امتحانی",chip:"۷ دی",on:true},
  {id:"shimi",title:"شیمی ۳",sub:"امتحان ۹ دی · فلش‌کارت و ویس شب امتحانی",chip:"۹ دی",on:true},
  {id:"hesaban",title:"حسابان ۲",sub:"امتحان ۱۲ دی · فلش‌کارت و ویس شب امتحانی",chip:"۱۲ دی",on:true},
+ {id:"modiriyat",title:"مدیریت خانواده",sub:"امتحان ۱۳ دی · فلش‌کارت شب امتحانی، ویس به‌زودی",chip:"۱۳ دی",on:true},
  {id:"hoviyat",title:"هویت اجتماعی",sub:"امتحان ۱۵ دی · فلش‌کارت و ویس شب امتحانی",chip:"۱۵ دی",on:true},
  {id:"fizik",title:"فیزیک ۳",sub:"امتحان ۱۹ دی · فلش‌کارت شب امتحانی، ویس به‌زودی",chip:"۱۹ دی",on:true},
+ {id:"negaresh",title:"نگارش ۳",sub:"امتحان ۲۰ دی · فلش‌کارت شب امتحانی، ویس به‌زودی",chip:"۲۰ دی",on:true},
  {id:"hendese",title:"هندسه ۳",sub:"امتحان ۲۱ دی · فلش‌کارت شب امتحانی، ویس به‌زودی",chip:"۲۱ دی",on:true},
  {id:"gosaste",title:"ریاضیات گسسته",sub:"امتحان ۲۳ دی · فلش‌کارت شب امتحانی، ویس به‌زودی",chip:"۲۳ دی",on:true},
  {id:"zaban",title:"زبان انگلیسی ۳",sub:"امتحان ۲۶ دی · فلش‌کارت شب امتحانی، ویس به‌زودی",chip:"۲۶ دی",on:true},
  {id:"farsi",title:"فارسی ۳",sub:"امتحان ۲۸ دی · فلش‌کارت شب امتحانی، ویس به‌زودی",chip:"۲۸ دی",on:true},
  {id:"salamat",title:"سلامت و بهداشت",sub:"امتحان ۳۰ دی · فلش‌کارت شب امتحانی، ویس به‌زودی",chip:"۳۰ دی",on:true}
 ];
-var CATS_BY={dini:["همه","آیه‌ها","نکته‌ها","پرتکرار"],arabi:["همه","واژه‌ها","قواعد","پرتکرار"],shimi:["همه","فصل ۱ ـ پاک‌کننده‌ها","فصل ۱ ـ اسید و باز و pH","فصل ۲ ـ اکسایش‌کاهش و سلول گالوانی","فصل ۲ ـ برقکافت، خوردگی و حفاظت"],hesaban:["همه","فصل ۱ ـ تابع","فصل ۲ ـ مثلثات","فصل ۳ ـ حد و مجانب"],hoviyat:["همه", "درس ۱ ـ کنش و ویژگی‌های آن", "درس ۱ ـ پیامدهای کنش و تأمل در عاقبت عمل", "درس ۲ ـ کنش اجتماعی", "درس ۲ ـ پدیدهٔ اجتماعی، هنجار و ارزش", "درس ۲ ـ از من تا ما و جمعیت", "درس ۳ ـ جامعه، فرهنگ و جهان اجتماعی", "درس ۳ ـ لایه‌های فرهنگ، فرهنگ عمومی و خرده‌فرهنگ", "درس ۳ ـ الزام‌ها، فرصت و محدودیت، فرهنگ دنیوی و معنوی", "درس ۴ ـ فرهنگ آرمانی و فرهنگ واقعی", "درس ۴ ـ فرهنگ حق و باطل و ابزار شناخت", "درس ۵ ـ تعریف و ابعاد هویت", "درس ۵ ـ تناسب ابعاد هویت و خودآگاهی"],fizik:["همه", "فصل ۱ ـ شناخت حرکت", "فصل ۱ ـ نمودارهای حرکت", "فصل ۱ ـ حرکت با شتاب ثابت و سقوط آزاد", "فصل ۲ ـ قوانین نیوتن و نیروهای خاص", "فصل ۲ ـ اصطکاک، هوک، مقاومت شاره و تکانه", "فصل ۲ ـ حرکت دایره‌ای و گرانش", "فصل ۳ ـ نوسان و موج"],hendese:["همه", "فصل ۱ ـ ماتریس و اعمال روی ماتریس‌ها", "فصل ۱ ـ دترمینان، وارون و دستگاه", "فصل ۲ ـ مقاطع مخروطی و مکان هندسی", "فصل ۲ ـ دایره و وضعیت‌ها"],gosaste:["همه", "فصل ۱ ـ استدلال ریاضی", "فصل ۱ ـ بخش‌پذیری و قضیه تقسیم", "فصل ۱ ـ هم‌نهشتی و باقی‌مانده", "فصل ۱ ـ معادله هم‌نهشتی و سیاله", "فصل ۲ ـ مفاهیم و درجه گراف", "فصل ۲ ـ گراف‌های خاص و مکمل", "فصل ۲ ـ مسیر، دور، همبندی و قضیه مجموع درجه‌ها"],zaban:["همه", "درس ۱ ـ واژگان و مکالمه", "درس ۱ ـ خوانداری و هم‌نشینی‌ها", "درس ۱ ـ دستور و نگارش", "درس ۲ ـ واژگان و مکالمه", "درس ۲ ـ خوانداری و خانوادهٔ واژگان", "درس ۲ ـ دستور و نگارش"],farsi:["همه", "فصل ۱ ـ درس ۱ شکر نعمت ـ قلمرو فکری", "فصل ۱ ـ درس ۱ شکر نعمت ـ قلمرو ادبی و آرایه‌ها", "فصل ۱ ـ درس ۱ شکر نعمت ـ قلمرو زبانی و دستور", "فصل ۱ ـ گنج حکمت گمان ـ قلمرو فکری و زبانی", "فصل ۱ ـ درس ۲ مست و هشیار ـ قلمرو فکری", "فصل ۱ ـ درس ۲ مست و هشیار ـ قلمرو زبانی و ادبی", "فصل ۱ ـ شعرخوانی در مکتب حقایق ـ قلمرو فکری و ادبی", "فصل ۲ ـ درس ۳ آزادی ـ قلمرو فکری", "فصل ۲ ـ درس ۳ آزادی و دفتر زمانه ـ قلمرو زبانی", "فصل ۲ ـ درس ۳ دفتر زمانه ـ قلمرو فکری و ادبی", "فصل ۲ ـ گنج حکمت خاکریز ـ قلمرو فکری", "فصل ۲ ـ فارسی واژه‌ها ـ قلمرو زبانی", "فصل ۲ ـ درس ۵ دماوندیه ـ قلمرو فکری", "فصل ۲ ـ درس ۵ دماوندیه ـ قلمرو زبانی و ادبی", "فصل ۲ ـ روان‌خوانی جاسوسی که الاغ بود ـ قلمرو فکری", "فصل ۳ ـ درس ۶ نی‌نامه ـ قلمرو فکری", "فصل ۳ ـ درس ۶ نی‌نامه ـ قلمرو ادبی و زبانی", "فصل ۳ ـ گنج حکمت آفتاب جمال حق ـ قلمرو فکری", "فصل ۳ ـ درس ۷ در حقیقت عشق ـ قلمرو فکری", "فصل ۳ ـ درس ۷ در حقیقت عشق ـ دستور و آرایه‌ها", "فصل ۳ ـ شعرخوانی صبح ستاره‌باران ـ قلمرو فکری و ادبی", "فصل ۴ ـ درس ۸ از پاریز تا پاریس ـ قلمرو فکری", "فصل ۴ ـ درس ۸ از پاریز تا پاریس ـ قلمرو ادبی و زبانی", "فصل ۴ ـ گنج حکمت سه مرکب زندگی ـ قلمرو فکری", "فصل ۴ ـ درس ۹ کویر ـ قلمرو فکری", "فصل ۴ ـ دستور وابسته‌های وابسته ـ قلمرو زبانی", "فصل ۴ ـ روان‌خوانی بوی جوی مولیان ـ قلمرو فکری"],salamat:["همه", "درس ۱ ـ تعریف سلامت", "درس ۱ ـ بهداشت و پیشگیری", "درس ۱ ـ ابعاد سلامت", "درس ۱ ـ عوامل مؤثر", "درس ۲ ـ سبک زندگی", "درس ۲ ـ خودمراقبتی", "درس ۲ ـ گام‌های برنامه‌ریزی", "درس ۳ ـ مواد مغذی", "درس ۳ ـ هرم غذایی", "درس ۳ ـ تعادل تنوع تناسب", "درس ۳ ـ عادت غذایی", "درس ۳ ـ ریزمغذی‌ها"]};
+var CATS_BY={dini:["همه","آیه‌ها","نکته‌ها","پرتکرار"],arabi:["همه","واژه‌ها","قواعد","پرتکرار"],shimi:["همه","فصل ۱ ـ پاک‌کننده‌ها","فصل ۱ ـ اسید و باز و pH","فصل ۲ ـ اکسایش‌کاهش و سلول گالوانی","فصل ۲ ـ برقکافت، خوردگی و حفاظت"],hesaban:["همه","فصل ۱ ـ تابع","فصل ۲ ـ مثلثات","فصل ۳ ـ حد و مجانب"],hoviyat:["همه", "درس ۱ ـ کنش و ویژگی‌های آن", "درس ۱ ـ پیامدهای کنش و تأمل در عاقبت عمل", "درس ۲ ـ کنش اجتماعی", "درس ۲ ـ پدیدهٔ اجتماعی، هنجار و ارزش", "درس ۲ ـ از من تا ما و جمعیت", "درس ۳ ـ جامعه، فرهنگ و جهان اجتماعی", "درس ۳ ـ لایه‌های فرهنگ، فرهنگ عمومی و خرده‌فرهنگ", "درس ۳ ـ الزام‌ها، فرصت و محدودیت، فرهنگ دنیوی و معنوی", "درس ۴ ـ فرهنگ آرمانی و فرهنگ واقعی", "درس ۴ ـ فرهنگ حق و باطل و ابزار شناخت", "درس ۵ ـ تعریف و ابعاد هویت", "درس ۵ ـ تناسب ابعاد هویت و خودآگاهی"],fizik:["همه", "فصل ۱ ـ شناخت حرکت", "فصل ۱ ـ نمودارهای حرکت", "فصل ۱ ـ حرکت با شتاب ثابت و سقوط آزاد", "فصل ۲ ـ قوانین نیوتن و نیروهای خاص", "فصل ۲ ـ اصطکاک، هوک، مقاومت شاره و تکانه", "فصل ۲ ـ حرکت دایره‌ای و گرانش", "فصل ۳ ـ نوسان و موج"],hendese:["همه", "فصل ۱ ـ ماتریس و اعمال روی ماتریس‌ها", "فصل ۱ ـ دترمینان، وارون و دستگاه", "فصل ۲ ـ مقاطع مخروطی و مکان هندسی", "فصل ۲ ـ دایره و وضعیت‌ها"],gosaste:["همه", "فصل ۱ ـ استدلال ریاضی", "فصل ۱ ـ بخش‌پذیری و قضیه تقسیم", "فصل ۱ ـ هم‌نهشتی و باقی‌مانده", "فصل ۱ ـ معادله هم‌نهشتی و سیاله", "فصل ۲ ـ مفاهیم و درجه گراف", "فصل ۲ ـ گراف‌های خاص و مکمل", "فصل ۲ ـ مسیر، دور، همبندی و قضیه مجموع درجه‌ها"],zaban:["همه", "درس ۱ ـ واژگان و مکالمه", "درس ۱ ـ خوانداری و هم‌نشینی‌ها", "درس ۱ ـ دستور و نگارش", "درس ۲ ـ واژگان و مکالمه", "درس ۲ ـ خوانداری و خانوادهٔ واژگان", "درس ۲ ـ دستور و نگارش"],farsi:["همه", "فصل ۱ ـ درس ۱ شکر نعمت ـ قلمرو فکری", "فصل ۱ ـ درس ۱ شکر نعمت ـ قلمرو ادبی و آرایه‌ها", "فصل ۱ ـ درس ۱ شکر نعمت ـ قلمرو زبانی و دستور", "فصل ۱ ـ گنج حکمت گمان ـ قلمرو فکری و زبانی", "فصل ۱ ـ درس ۲ مست و هشیار ـ قلمرو فکری", "فصل ۱ ـ درس ۲ مست و هشیار ـ قلمرو زبانی و ادبی", "فصل ۱ ـ شعرخوانی در مکتب حقایق ـ قلمرو فکری و ادبی", "فصل ۲ ـ درس ۳ آزادی ـ قلمرو فکری", "فصل ۲ ـ درس ۳ آزادی و دفتر زمانه ـ قلمرو زبانی", "فصل ۲ ـ درس ۳ دفتر زمانه ـ قلمرو فکری و ادبی", "فصل ۲ ـ گنج حکمت خاکریز ـ قلمرو فکری", "فصل ۲ ـ فارسی واژه‌ها ـ قلمرو زبانی", "فصل ۲ ـ درس ۵ دماوندیه ـ قلمرو فکری", "فصل ۲ ـ درس ۵ دماوندیه ـ قلمرو زبانی و ادبی", "فصل ۲ ـ روان‌خوانی جاسوسی که الاغ بود ـ قلمرو فکری", "فصل ۳ ـ درس ۶ نی‌نامه ـ قلمرو فکری", "فصل ۳ ـ درس ۶ نی‌نامه ـ قلمرو ادبی و زبانی", "فصل ۳ ـ گنج حکمت آفتاب جمال حق ـ قلمرو فکری", "فصل ۳ ـ درس ۷ در حقیقت عشق ـ قلمرو فکری", "فصل ۳ ـ درس ۷ در حقیقت عشق ـ دستور و آرایه‌ها", "فصل ۳ ـ شعرخوانی صبح ستاره‌باران ـ قلمرو فکری و ادبی", "فصل ۴ ـ درس ۸ از پاریز تا پاریس ـ قلمرو فکری", "فصل ۴ ـ درس ۸ از پاریز تا پاریس ـ قلمرو ادبی و زبانی", "فصل ۴ ـ گنج حکمت سه مرکب زندگی ـ قلمرو فکری", "فصل ۴ ـ درس ۹ کویر ـ قلمرو فکری", "فصل ۴ ـ دستور وابسته‌های وابسته ـ قلمرو زبانی", "فصل ۴ ـ روان‌خوانی بوی جوی مولیان ـ قلمرو فکری"],salamat:["همه", "درس ۱ ـ تعریف سلامت", "درس ۱ ـ بهداشت و پیشگیری", "درس ۱ ـ ابعاد سلامت", "درس ۱ ـ عوامل مؤثر", "درس ۲ ـ سبک زندگی", "درس ۲ ـ خودمراقبتی", "درس ۲ ـ گام‌های برنامه‌ریزی", "درس ۳ ـ مواد مغذی", "درس ۳ ـ هرم غذایی", "درس ۳ ـ تعادل تنوع تناسب", "درس ۳ ـ عادت غذایی", "درس ۳ ـ ریزمغذی‌ها"],negaresh:["همه", "درس ۱ ـ خاطره‌نگاری: تعریف و موضوع", "درس ۱ ـ راوی، زاویهٔ دید و شروع مناسب", "درس ۱ ـ سادگی زبان، گفتار به نوشتار و چرا خاطره می‌نویسیم", "سازه ـ مثل‌نویسی", "درس ۲ ـ نثر ادبی (۱): متن زبانی و متن ادبی", "درس ۲ ـ خیال و احساس و انتخاب واژه‌های مناسب", "درس ۲ ـ کاربرد نثر ادبی در زندگی روزمره", "سازه ـ شعرگردانی: شعر فخرالدین عراقی", "درس ۳ ـ قطعهٔ ادبی و «چراغ سبز» قیصر امین‌پور", "درس ۳ ـ ویژگی‌های قطعهٔ ادبی، «زمستان… بهار!» و «نماز»", "سازه ـ حکایت‌نگاری: حکایت سعدی", "بارم امتحان، نشانه‌های نگارشی، املا و استراتژی تولید متن"],modiriyat:["همه", "درس ۱ ـ هویت و آرمان", "درس ۲ ـ آزادی و میل", "درس ۳ ـ دوستی‌های مختلط", "درس ۴ ـ عقل و آزادی", "درس ۵ ـ حیا و بی‌اعتنایی", "درس ۶ ـ خویشتنداری", "درس ۷ ـ احساس گناه", "درس ۸ ـ قطع رابطه", "درس ۹ ـ اصول تعامل دو جنس", "درس ۱۰ ـ رابطهٔ عمیق و صمیمی زن و مرد", "درس ۱۱ ـ نامزدی"]};
 var CATS=CATS_BY.dini;
-var cardsBy={salamat:null,farsi:null,zaban:null,gosaste:null,hendese:null,fizik:null,hoviyat:null,dini:null,arabi:null,shimi:null,hesaban:null};
+var cardsBy={modiriyat:null,negaresh:null,salamat:null,farsi:null,zaban:null,gosaste:null,hendese:null,fizik:null,hoviyat:null,dini:null,arabi:null,shimi:null,hesaban:null};
 var curSubject="dini";
 var cards=(window.__SHAB_CARDS&&window.__SHAB_CARDS.length)?window.__SHAB_CARDS:SAMPLE;
 var KEY="dars-shabemtehan-v1";
 var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 var state={cat:"همه",phase:1,queue:[],idx:0,flipped:false,wrong:{},done:0,total:0,finished:false};
 function persist(){try{localStorage.setItem(KEY+"-"+curSubject,JSON.stringify({wrong:Object.keys(state.wrong),cat:state.cat}))}catch(e){}}
-function setSubject(id){curSubject=id;CATS=CATS_BY[id]||CATS_BY.dini;cards=(cardsBy[id]&&cardsBy[id].length)?cardsBy[id]:SAMPLE;try{saved=JSON.parse(localStorage.getItem(KEY+"-"+id)||(id==="dini"?localStorage.getItem(KEY):null)||"{}")}catch(e){saved={}}state.cat="همه";var ft=document.getElementById("shabFlashTitle");if(ft)ft.textContent={dini:"📝 فلش‌کارت‌های دینی",arabi:"📝 فلش‌کارت‌های عربی",shimi:"📝 فلش‌کارت‌های شیمی",hesaban:"📝 فلش‌کارت‌های حسابان",hoviyat:"📝 فلش‌کارت‌های هویت اجتماعی",fizik:"📝 فلش‌کارت‌های فیزیک ۳",hendese:"📝 فلش‌کارت‌های هندسه ۳",gosaste:"📝 فلش‌کارت‌های ریاضیات گسسته",zaban:"📝 فلش‌کارت‌های زبان انگلیسی ۳",farsi:"📝 فلش‌کارت‌های فارسی ۳",salamat:"📝 فلش‌کارت‌های سلامت و بهداشت"}[id]||"📝 فلش‌کارت‌ها";reset(1)}
+function setSubject(id){curSubject=id;CATS=CATS_BY[id]||CATS_BY.dini;cards=(cardsBy[id]&&cardsBy[id].length)?cardsBy[id]:SAMPLE;try{saved=JSON.parse(localStorage.getItem(KEY+"-"+id)||(id==="dini"?localStorage.getItem(KEY):null)||"{}")}catch(e){saved={}}state.cat="همه";var ft=document.getElementById("shabFlashTitle");if(ft)ft.textContent={dini:"📝 فلش‌کارت‌های دینی",arabi:"📝 فلش‌کارت‌های عربی",shimi:"📝 فلش‌کارت‌های شیمی",hesaban:"📝 فلش‌کارت‌های حسابان",hoviyat:"📝 فلش‌کارت‌های هویت اجتماعی",fizik:"📝 فلش‌کارت‌های فیزیک ۳",hendese:"📝 فلش‌کارت‌های هندسه ۳",gosaste:"📝 فلش‌کارت‌های ریاضیات گسسته",zaban:"📝 فلش‌کارت‌های زبان انگلیسی ۳",farsi:"📝 فلش‌کارت‌های فارسی ۳",salamat:"📝 فلش‌کارت‌های سلامت و بهداشت",negaresh:"📝 فلش‌کارت‌های نگارش ۳",modiriyat:"📝 فلش‌کارت‌های مدیریت خانواده"}[id]||"📝 فلش‌کارت‌ها";reset(1)}
 function pool(){return cards.filter(function(c){return state.cat==="همه"||c.cat===state.cat})}
 function reset(phase){
  state.phase=phase||1;state.queue=pool().slice();state.idx=0;state.flipped=false;state.done=0;state.total=state.queue.length;state.finished=false;
@@ -3601,7 +3631,7 @@ function renderSubjects(){
   return '<button class="shab-subj'+(s.on?" active":"")+'" data-sid="'+s.id+'"'+(s.on?"":" disabled")+'>'+
    '<span><b>'+esc(s.title)+'</b><small>'+esc(s.sub)+'</small></span><span class="sj-chip">'+esc(s.chip)+'</span></button>';
  }).join("");
- [["dini","shabDini"],["arabi","shabArabi"],["shimi","shabShimi"],["hesaban","shabHesaban"],["hoviyat","shabHoviyat"],["fizik","shabFizik"],["hendese","shabHendese"],["gosaste","shabGosaste"],["zaban","shabZaban"],["farsi","shabFarsi"],["salamat","shabSalamat"]].forEach(function(pr){
+ [["dini","shabDini"],["arabi","shabArabi"],["shimi","shabShimi"],["hesaban","shabHesaban"],["hoviyat","shabHoviyat"],["fizik","shabFizik"],["hendese","shabHendese"],["gosaste","shabGosaste"],["zaban","shabZaban"],["farsi","shabFarsi"],["salamat","shabSalamat"],["negaresh","shabNegaresh"],["modiriyat","shabModiriyat"]].forEach(function(pr){
   box.querySelectorAll("[data-sid='"+pr[0]+"']").forEach(function(b){b.addEventListener("click",function(){haptic();setSubject(pr[0]);document.getElementById(pr[1]).scrollIntoView({behavior:"smooth",block:"start"})})});
  });
 }
@@ -3711,7 +3741,7 @@ function init(){
  if(list&&window.MutationObserver){new MutationObserver(function(){injectEntry()}).observe(list,{childList:true})}
  injectEntry();
  /* داده واقعی کارت‌ها اگر فایلش باشد، بدون تغییر کد جایگزین نمونه می‌شود */
- ["dini","arabi","shimi","hesaban","hoviyat","fizik","hendese","gosaste","zaban","farsi","salamat"].forEach(function(sid){try{fetch("shab-"+sid+".json?v="+(typeof APP_VERSION!=="undefined"?APP_VERSION:"1")).then(function(r){return r.ok?r.json():null}).then(function(d){
+ ["dini","arabi","shimi","hesaban","hoviyat","fizik","hendese","gosaste","zaban","farsi","salamat","negaresh","modiriyat"].forEach(function(sid){try{fetch("shab-"+sid+".json?v="+(typeof APP_VERSION!=="undefined"?APP_VERSION:"1")).then(function(r){return r.ok?r.json():null}).then(function(d){
    var arr=d&&(d.cards||d);if(arr&&arr.length){cardsBy[sid]=arr;if(curSubject===sid){cards=arr;reset(1)}}
  }).catch(function(){})}catch(e){}});
  window.__shab={open:openShab,close:closeShab,setSubject:setSubject,setCards:function(a){if(a&&a.length){cards=a;reset(1)}},state:function(){return{phase:state.phase,cat:state.cat,total:state.total,done:state.done,wrong:Object.keys(state.wrong)}}};
@@ -3859,6 +3889,10 @@ document.addEventListener("click",function(e){
  var vFarsi=e.target.closest&&e.target.closest("#shabMenuVoicesFarsi");
  var fSalamat=e.target.closest&&e.target.closest("#shabMenuFlashSalamat");
  var vSalamat=e.target.closest&&e.target.closest("#shabMenuVoicesSalamat");
+ var fNegaresh=e.target.closest&&e.target.closest("#shabMenuFlashNegaresh");
+ var vNegaresh=e.target.closest&&e.target.closest("#shabMenuVoicesNegaresh");
+ var fModiriyat=e.target.closest&&e.target.closest("#shabMenuFlashModiriyat");
+ var vModiriyat=e.target.closest&&e.target.closest("#shabMenuVoicesModiriyat");
  var b=e.target.closest&&e.target.closest("#shabFullBack");
  var sv=e.target.closest&&e.target.closest("[data-shab-voice]");
  if(sv){
@@ -3896,6 +3930,10 @@ document.addEventListener("click",function(e){
  else if(vFarsi){e.preventDefault();openPanel("shabVoicesPanelFarsi","🎧 ویس‌های شب امتحانی فارسی ۳")}
  else if(fSalamat){e.preventDefault();if(window.__shab&&window.__shab.setSubject)window.__shab.setSubject("salamat");openPanel("shabFlashPanel","📝 فلش‌کارت‌های سلامت و بهداشت")}
  else if(vSalamat){e.preventDefault();openPanel("shabVoicesPanelSalamat","🎧 ویس‌های شب امتحانی سلامت و بهداشت")}
+ else if(fNegaresh){e.preventDefault();if(window.__shab&&window.__shab.setSubject)window.__shab.setSubject("negaresh");openPanel("shabFlashPanel","📝 فلش‌کارت‌های نگارش ۳")}
+ else if(vNegaresh){e.preventDefault();openPanel("shabVoicesPanelNegaresh","🎧 ویس‌های شب امتحانی نگارش ۳")}
+ else if(fModiriyat){e.preventDefault();if(window.__shab&&window.__shab.setSubject)window.__shab.setSubject("modiriyat");openPanel("shabFlashPanel","📝 فلش‌کارت‌های مدیریت خانواده")}
+ else if(vModiriyat){e.preventDefault();openPanel("shabVoicesPanelModiriyat","🎧 ویس‌های شب امتحانی مدیریت خانواده")}
  else if(b){e.preventDefault();closePanel(false)}
 });
 window.__shabFull={open:openPanel,close:function(){closePanel(false)}};

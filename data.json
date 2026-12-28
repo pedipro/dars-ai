@@ -1167,6 +1167,34 @@
            ]
           }
          ]
+        },
+        {
+         "id": "term1-modiriyat",
+         "number": 12,
+         "title": "مدیریت خانواده — درس ۱ تا ۱۱",
+         "sections": [
+          {
+           "id": "term1-modiriyat-s1",
+           "number": 1,
+           "title": "شب امتحانی ترم اول",
+           "description": "هویت و سبک زندگی، شیوه‌های ارتباط با جنس مکمل",
+           "audios": []
+          }
+         ]
+        },
+        {
+         "id": "term1-negaresh",
+         "number": 13,
+         "title": "نگارش ۳ — درس ۱ تا ۳",
+         "sections": [
+          {
+           "id": "term1-negaresh-s1",
+           "number": 1,
+           "title": "شب امتحانی ترم اول",
+           "description": "خاطره‌نگاری، نثر ادبی، قطعه ادبی",
+           "audios": []
+          }
+         ]
         }
        ]
       },
