@@ -1221,7 +1221,22 @@
            "number": 1,
            "title": "شب امتحانی ترم اول",
            "description": "خاطره‌نگاری، نثر ادبی، قطعه ادبی",
-           "audios": []
+           "audios": [
+            {
+             "id": "shab-negaresh-1-frequent-questions",
+             "type": "shab",
+             "title": "شب امتحانی نگارش ۳ ۱ — سؤال‌های پرتکرار",
+             "file": "audio/shab-negaresh-1-frequent-questions.ogg",
+             "duration": 2597
+            },
+            {
+             "id": "shab-negaresh-2-frequent-notes",
+             "type": "shab",
+             "title": "شب امتحانی نگارش ۳ ۲ — نکته‌های پرتکرار ترم اول",
+             "file": "audio/shab-negaresh-2-frequent-notes.ogg",
+             "duration": 2008
+            }
+           ]
           }
          ]
         }
