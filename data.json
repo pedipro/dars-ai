@@ -1099,6 +1099,20 @@
              "title": "درس جامع فصل 4 — بهداشت در دوران نوجوانی — قسمت 2",
              "file": "audio/ch4-salamat-comp-p2.ogg",
              "duration": 561
+            },
+            {
+             "id": "shab-salamat-1-frequent-questions",
+             "type": "shab",
+             "title": "شب امتحانی سلامت و بهداشت ۱ — سؤال‌های پرتکرار",
+             "file": "audio/shab-salamat-1-frequent-questions.ogg",
+             "duration": 2649
+            },
+            {
+             "id": "shab-salamat-2-frequent-notes",
+             "type": "shab",
+             "title": "شب امتحانی سلامت و بهداشت ۲ — نکته‌های پرتکرار ترم اول",
+             "file": "audio/shab-salamat-2-frequent-notes.ogg",
+             "duration": 2712
             }
            ]
           }
