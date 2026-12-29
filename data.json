@@ -675,6 +675,20 @@
              "title": "درس جامع فصل 4 — ادبیات سفر و زندگی — قسمت 2",
              "file": "audio/ch4-farsi-comp-p2.ogg",
              "duration": 521
+            },
+            {
+             "id": "shab-farsi-1-frequent-questions",
+             "type": "shab",
+             "title": "شب امتحانی فارسی ۳ ۱ — سؤال‌های پرتکرار",
+             "file": "audio/shab-farsi-1-frequent-questions.ogg",
+             "duration": 2749
+            },
+            {
+             "id": "shab-farsi-2-frequent-notes",
+             "type": "shab",
+             "title": "شب امتحانی فارسی ۳ ۲ — نکته‌های پرتکرار ترم اول",
+             "file": "audio/shab-farsi-2-frequent-notes.ogg",
+             "duration": 2652
             }
            ]
           }
